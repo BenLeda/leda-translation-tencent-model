@@ -1,6 +1,6 @@
 import asyncio
 
-from app.hunyuan_provider import HunyuanTranslationProvider
+from app.hunyuan_provider import HUNYUAN_BASE_URL, HunyuanTranslationProvider
 from app.translation_provider import ProviderTranslationRequest
 
 
@@ -17,9 +17,9 @@ class StubClient:
 
 def build():
     provider = HunyuanTranslationProvider(
-        api_url="https://api.hunyuan.cloud.tencent.com/v1",
+        api_url=HUNYUAN_BASE_URL,
         api_key="test",
-        model="hunyuan-mt-7b",
+        model="hy-mt3-pro",
         timeout_seconds=5,
     )
     stub = StubClient()
@@ -43,9 +43,12 @@ def test_prompt_carries_tone_and_approved_terms():
     system, user = stub.calls[0]
     assert out == "ok"
     assert user == request.text
-    assert "short apology" in system          # 语气进了 prompt
+    assert "apology" in system                # 语气进了 prompt
     assert "发网 => wig net" in system        # 术语进了 prompt
     assert "English" in system
+    # 曾经因为「plus one clear next step」这句，模型给一句缺货自动补了一句
+    # 原文没有的追问，所以这条禁令必须在 prompt 里。
+    assert "one-sentence source stays one sentence" in system
 
 
 def test_prompt_keeps_feedback_from_review():

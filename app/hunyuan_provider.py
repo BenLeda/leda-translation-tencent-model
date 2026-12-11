@@ -22,16 +22,17 @@ _LANGUAGE_NAMES = {
 _TONE_RULES = {
     "direct": (
         "Quote, spec, stock or lead-time reply. Lead with the answer and the "
-        "number, then at most one supporting sentence. No small talk."
+        "number. No small talk. Say only what the source says."
     ),
     "neutral-business": (
-        "Default business reply. Plain statement plus one clear next step. "
-        "Courteous but not chatty."
+        "Default business reply. State it plainly and stop. Courteous but not "
+        "chatty. Do not append a follow-up question or a suggested next step "
+        "unless the source already contains one."
     ),
     "apologetic": (
-        "Complaint, delay, wrong item or refund. Open with a short apology, "
-        "confirm the facts, then state the next step. Never invent a "
-        "compensation amount, refund or delivery date."
+        "Complaint, delay, wrong item or refund. If the source apologizes, keep "
+        "the apology first, then the facts, then whatever next step the source "
+        "states. Never invent a compensation, refund, delivery date or offer."
     ),
 }
 
@@ -43,6 +44,7 @@ Hard rules:
 - Keep every number, price, size, SKU, link, email, placeholder like [T0] and product code exactly as written.
 - Use the approved terms below exactly when the source uses their Chinese equivalent.
 - Do not add facts, promises, discounts, lead times, apologies or guarantees that are not in the source.
+- Do not add sentences, closing lines, offers or follow-up questions the source does not contain. A one-sentence source stays one sentence.
 - Do not drop information.
 - Return only the translation: no quotes, no notes, no explanations.
 
