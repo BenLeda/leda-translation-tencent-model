@@ -169,9 +169,9 @@ def test_provider_is_not_configured_without_credentials():
 
 
 def test_repr_masks_credentials():
-    provider = AliyunMTProvider(access_key_id="LTAI5t66QWY4", access_key_secret="topsecret")
+    provider = AliyunMTProvider(access_key_id="AKIDTESTSAMPLE", access_key_secret="topsecret")
     text = repr(provider)
-    assert "LTAI5t" in text
+    assert "AKIDTESTS" in text
     assert "topsecret" not in text
 
 
