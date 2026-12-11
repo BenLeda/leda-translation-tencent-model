@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
+.Codex/
 
 # 评测跑批产物（体积大、可复现，本地保留不进库）
 eval/cross_eval_*.json
