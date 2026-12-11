@@ -87,7 +87,31 @@
     background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer;
   }
   .copy:hover { color: var(--ink); }
+  .session { margin: 14px 2px 0; font-size: 12px; color: var(--muted); }
   footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-size: 12px; }
+  .gate {
+    position: fixed; inset: 0; background: rgba(22, 24, 29, .45);
+    display: flex; align-items: center; justify-content: center; z-index: 20; padding: 20px;
+  }
+  .gate[hidden] { display: none; }
+  .gate-box {
+    background: var(--card); border-radius: 16px; padding: 26px;
+    width: min(420px, 100%); box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+  }
+  .gate-box h2 { margin: 0 0 8px; font-size: 18px; }
+  .gate-box p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .gate-box input { width: 100%; }
+  .gate-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .gate-err { color: var(--warn); font-size: 12px; flex: 1; }
+  .gate-box button {
+    border: 0; border-radius: 10px; padding: 10px 22px; font: inherit; font-weight: 600;
+    color: var(--accent-ink); background: var(--accent); cursor: pointer;
+  }
+  .link-btn {
+    background: none; border: 0; padding: 0; margin-left: 14px;
+    color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; text-decoration: none;
+  }
+  .link-btn:hover { color: var(--ink); }
   @media (max-width: 760px) {
     main { padding: 14px; }
     .results { grid-template-columns: 1fr; }
@@ -98,7 +122,10 @@
 <body>
 <header>
   <div class="brand">假发客服翻译<span class="tag">双引擎对照</span></div>
-  <a href="/docs" target="_blank" rel="noreferrer">接口文档</a>
+  <div>
+    <button class="link-btn" id="change-key">换口令</button>
+    <a href="/docs" target="_blank" rel="noreferrer">接口文档</a>
+  </div>
 </header>
 
 <main>
@@ -116,7 +143,7 @@
     </div>
     <p class="hint" id="tone-hint">语气不用选：投诉、延误、退款这类会自动按致歉处理，报价、库存按直接处理，其余按常规商务。</p>
 
-    <textarea id="text" maxlength="1500" placeholder="粘一句话进来，中文、英文、西语、葡语、法语、德语、日语、韩语、俄语、阿语、泰语、越南语都能互译"></textarea>
+    <textarea id="text" maxlength="1500" placeholder="粘一句话进来。目前只开中文、英文、西语三种，因为只有这三套术语库；其他语种等词库补齐再放出来。"></textarea>
 
     <div class="actions">
       <span id="count" class="count">0 / 1500</span>
@@ -126,21 +153,31 @@
 
   <section class="results">
     <article class="card">
-      <h2>阿里云<span class="sub">机翻 + 术语锁定 + 润色（两次调用）</span><span class="ms" id="ms-aliyun">—</span></h2>
+      <h2>阿里云<span class="sub">机翻 + 术语锁定（润色默认关，按需开）</span><span class="ms" id="ms-aliyun">—</span></h2>
       <div class="out placeholder" id="out-aliyun">等待输入</div>
-      <div class="foot"><span class="pill" id="say-aliyun">润色：待定</span><button class="copy" data-arm="aliyun">复制</button></div>
+      <div class="foot"><span class="pill" id="say-aliyun">润色：已关闭</span><span class="pill" id="cost-aliyun">花费 —</span><button class="copy" data-arm="aliyun">复制</button></div>
     </article>
     <article class="card">
       <h2>腾讯 Hy-MT3<span class="sub">一次出译文（语气写在提示词里）</span><span class="ms" id="ms-tencent">—</span></h2>
       <div class="out placeholder" id="out-tencent">等待输入</div>
-      <div class="foot"><span class="pill" id="say-tencent">单次调用</span><button class="copy" data-arm="tencent">复制</button></div>
+      <div class="foot"><span class="pill" id="say-tencent">单次调用</span><span class="pill" id="cost-tencent">花费 —</span><button class="copy" data-arm="tencent">复制</button></div>
     </article>
   </section>
+  <p class="session" id="session" hidden></p>
 </main>
 
 <footer>
   两条链路用同一份术语库和同一套保护规则，差别只在最后一步：阿里先机翻再润色，腾讯直接按提示词出译文。结果仅供内部对照，正式发给客户前请人工过一眼。
 </footer>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-box" id="gate-form">
+    <h2>输入访问口令</h2>
+    <p>向管理员要 X-API-Key。输一次，这台浏览器会记住，下次打开直接进，不用再输。</p>
+    <input id="key-input" type="password" placeholder="X-API-Key" autocomplete="off">
+    <div class="gate-row"><span class="gate-err" id="gate-err"></span><button type="submit">进入</button></div>
+  </form>
+</div>
 
 <script>
 (function () {
@@ -152,6 +189,62 @@
   var countEl = document.getElementById('count');
   var swapEl = document.getElementById('swap');
   var result = { aliyun: '', tencent: '' };
+
+  var KEY_STORAGE = 'wig_demo_key';
+  var gate = document.getElementById('gate');
+  var gateForm = document.getElementById('gate-form');
+  var keyInput = document.getElementById('key-input');
+  var gateErr = document.getElementById('gate-err');
+
+  function getKey() {
+    try { return localStorage.getItem(KEY_STORAGE) || ''; } catch (err) { return ''; }
+  }
+  function setKey(value) {
+    try { localStorage.setItem(KEY_STORAGE, value); } catch (err) { /* 隐私模式下存不了，也能用一次 */ }
+  }
+  function clearKey() {
+    try { localStorage.removeItem(KEY_STORAGE); } catch (err) { /* ignore */ }
+  }
+  function showGate(message) {
+    gateErr.textContent = message || '';
+    gate.hidden = false;
+    keyInput.focus();
+  }
+  function closeGate() {
+    gate.hidden = true;
+    gateErr.textContent = '';
+    keyInput.value = '';
+  }
+
+  gateForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var value = keyInput.value.trim();
+    if (!value) { gateErr.textContent = '口令不能为空。'; return; }
+    var submit = gateForm.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    submit.textContent = '校验中';
+    // 随手验一下：口令错就当场提示，不让人输完话再吃一个 401。
+    fetch('/v1/compare/auth', { headers: { 'X-API-Key': value } })
+      .then(function (r) {
+        if (r.ok) {
+          setKey(value);
+          closeGate();
+          return;
+        }
+        if (r.status === 401) { gateErr.textContent = '口令不对，向管理员确认后再试。'; return; }
+        gateErr.textContent = '服务暂时不可用，稍后再试。';
+      })
+      .catch(function () { gateErr.textContent = '连不上服务，检查网络后再试。'; })
+      .then(function () {
+        submit.disabled = false;
+        submit.textContent = '进入';
+      });
+  });
+  document.getElementById('change-key').addEventListener('click', function () {
+    clearKey();
+    showGate('已清除口令，请输入新的。');
+  });
+  if (!getKey()) { showGate(''); }
 
   function option(value, label) {
     var el = document.createElement('option');
@@ -188,22 +281,43 @@
     sourceEl.value = to;
   });
 
-  function setArm(arm, text, ms, error, polished) {
+  var session = { runs: 0, cost: 0, ms: [] };
+
+  function fmtCost(value) {
+    var yuan = typeof value === 'number' ? value : 0;
+    if (yuan >= 0.01) { return '花费 ¥' + yuan.toFixed(3); }
+    if (yuan >= 0.0001) { return '花费 ¥' + yuan.toFixed(4); }
+    return '花费 ¥' + yuan.toFixed(6);
+  }
+
+  function renderSession() {
+    var el = document.getElementById('session');
+    if (!session.runs) { el.hidden = true; return; }
+    var avg = session.ms.reduce(function (a, b) { return a + b; }, 0) / session.ms.length;
+    el.hidden = false;
+    el.textContent = '本次打开累计 ' + session.runs + ' 次 · 两条链路合计 ' +
+      fmtCost(session.cost) + ' · 平均 ' + (avg / 1000).toFixed(2) + 's';
+  }
+
+  function setArm(arm, text, ms, error, polished, cost) {
     var out = document.getElementById('out-' + arm);
     var badge = document.getElementById('ms-' + arm);
     var say = document.getElementById('say-' + arm);
+    var costEl = document.getElementById('cost-' + arm);
     if (error) {
       out.className = 'out err';
       out.textContent = error;
       badge.textContent = ms ? (ms / 1000).toFixed(2) + 's' : '—';
       say.textContent = '失败';
+      costEl.textContent = '花费 —';
       result[arm] = '';
       return;
     }
     out.className = 'out';
     out.textContent = text;
     badge.textContent = (ms / 1000).toFixed(2) + 's';
-    say.textContent = arm === 'aliyun' ? (polished ? '润色：已应用' : '润色：未改动') : '单次调用';
+    say.textContent = arm === 'aliyun' ? (polished ? '润色：已应用' : '润色：未开启') : '单次调用';
+    costEl.textContent = fmtCost(cost);
     result[arm] = text;
   }
 
@@ -213,6 +327,7 @@
       out.className = 'out placeholder';
       out.textContent = '翻译中…';
       document.getElementById('ms-' + arm).textContent = '—';
+      document.getElementById('cost-' + arm).textContent = '花费 —';
     });
   }
 
@@ -229,15 +344,22 @@
     reset();
     fetch('/v1/compare', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-API-Key': getKey() },
       body: JSON.stringify({
         text: text,
         source_language: sourceEl.value,
         target_language: targetEl.value
       })
     })
-      .then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body }; }); })
+      .then(function (r) {
+        return r.json().then(function (body) { return { ok: r.ok, status: r.status, body: body }; });
+      })
       .then(function (res) {
+        if (res.status === 401) {
+          clearKey();
+          showGate('口令不对或已失效，请重新输入。');
+          return;
+        }
         if (!res.ok) {
           var msg = (res.body && res.body.error && res.body.error.message) || '请求失败，请稍后重试。';
           setArm('aliyun', '', 0, msg);
@@ -245,8 +367,14 @@
           return;
         }
         (res.body.arms || []).forEach(function (arm) {
-          setArm(arm.arm, arm.text, arm.latency_ms, arm.ok ? '' : arm.error, arm.polished);
+          setArm(arm.arm, arm.text, arm.latency_ms, arm.ok ? '' : arm.error, arm.polished, arm.cost_cny);
+          if (arm.ok) {
+            session.runs += 1;
+            session.cost += typeof arm.cost_cny === 'number' ? arm.cost_cny : 0;
+            session.ms.push(arm.latency_ms || 0);
+          }
         });
+        renderSession();
         var labels = {
           'direct': '直接（报价 / 库存）',
           'neutral-business': '常规商务',

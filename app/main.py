@@ -15,6 +15,7 @@ from app.compare_service import LANGUAGES, CompareService
 from app.config import settings
 from app.glossary_service import GlossaryService
 from app.hunyuan_provider import HUNYUAN_BASE_URL, HunyuanTranslationProvider
+from app.language_detector import LanguageDetector
 from app.llm_client import OpenAICompatibleChatClient, build_chat_client
 from app.polish_agent import PolishAgent
 from app.protected_entities import load_protected_names
@@ -79,8 +80,10 @@ def _build_compare_service() -> CompareService:
         )
 
     # 润色走单独的网关：TRANSLATION_* 那组凭据属于腾讯 Hy-MT，不能共用。
+    # 默认关闭：业务确认客服不会刻意措辞，润色反而会加上本人没说的话。
+    # 要开就同时设 POLISH_ENABLED=1 和 POLISH_API_KEY。
     compare_polish = PolishAgent(None, enabled=False)
-    if settings.polish_api_key:
+    if settings.polish_enabled and settings.polish_api_key:
         compare_polish = PolishAgent(
             OpenAICompatibleChatClient(
                 api_url=settings.polish_api_url or "https://router.requesty.ai/v1",
@@ -288,15 +291,30 @@ async def compare_languages() -> dict:
     return {"languages": LANGUAGES}
 
 
-@app.post("/v1/compare")
+@app.get("/v1/compare/auth", dependencies=[Depends(require_api_key)])
+async def compare_auth() -> dict:
+    """页面拿来校验口令对不对，只回一句话，不调用任何模型。"""
+    return {"ok": True}
+
+
+@app.post("/v1/compare", dependencies=[Depends(require_api_key)])
 async def compare_translate(payload: CompareRequest, request: Request) -> JSONResponse:
-    # 这个接口给页面用，不带 API Key，所以先卡语种、长度和频率。
+    # 口令归 require_api_key 管，这里只管语种和频率。
     if payload.source_language != "auto" and payload.source_language not in LANGUAGES:
         raise TranslationServiceError("unsupported_language", "不支持的源语言。", 422)
     if payload.target_language not in LANGUAGES:
         raise TranslationServiceError("unsupported_language", "不支持的目标语言。", 422)
     if payload.source_language == payload.target_language:
         raise TranslationServiceError("same_language", "源语言和目标语言不能相同。", 422)
+    if payload.source_language == "auto":
+        detected = LanguageDetector().detect(payload.text)
+        if detected.language not in LANGUAGES:
+            message = (
+                "无法可靠识别这段话的语种，请手动选择源语言。"
+                if detected.language == "unknown"
+                else "目前只维护中文、英语、西语三套术语库，其他语种先不开放。"
+            )
+            raise TranslationServiceError("language_not_supported", message, 422)
     caller_ip = request.client.host if request.client else "unknown"
     if not _demo_allowed(caller_ip):
         raise TranslationServiceError(

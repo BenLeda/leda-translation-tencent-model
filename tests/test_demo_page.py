@@ -15,13 +15,20 @@ def test_demo_page_serves_the_comparison_ui():
     assert "/v1/compare" in response.text
 
 
-def test_language_catalog_covers_the_major_markets():
+def test_language_catalog_follows_the_glossary():
     response = client.get("/v1/compare/languages")
 
     assert response.status_code == 200
     languages = response.json()["languages"]
-    for code in ("zh-CN", "en", "es", "pt", "fr", "de", "ja", "ko", "ru", "ar"):
-        assert code in languages
+    # 有术语库的才放出来；模型能翻多少种不算数。
+    assert set(languages) == {"zh-CN", "en", "es"}
+
+
+def test_gate_check_endpoint_answers_without_calling_a_model():
+    response = client.get("/v1/compare/auth")
+
+    assert response.status_code == 200
+    assert response.json() == {"ok": True}
 
 
 def test_same_language_pair_is_rejected_before_calling_a_provider():
@@ -56,6 +63,7 @@ def test_compare_returns_both_engines_with_latency(monkeypatch):
                     "latency_ms": 820,
                     "error": "",
                     "polished": True,
+                    "cost_cny": 0.000123,
                     "detected_language": "zh-CN",
                     "terms": [],
                 },
@@ -66,6 +74,7 @@ def test_compare_returns_both_engines_with_latency(monkeypatch):
                     "latency_ms": 640,
                     "error": "",
                     "polished": False,
+                    "cost_cny": 0.000045,
                     "detected_language": "zh-CN",
                     "terms": [],
                 },
@@ -83,4 +92,5 @@ def test_compare_returns_both_engines_with_latency(monkeypatch):
     body = response.json()
     assert [arm["arm"] for arm in body["arms"]] == ["aliyun", "tencent"]
     assert all(arm["latency_ms"] > 0 for arm in body["arms"])
+    assert all(arm["cost_cny"] > 0 for arm in body["arms"])
     assert body["detected_language"] == "zh-CN"

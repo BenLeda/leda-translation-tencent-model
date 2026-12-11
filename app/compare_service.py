@@ -10,6 +10,7 @@ import time
 from dataclasses import asdict, dataclass, field
 
 from app.glossary_service import GlossaryService
+from app.llm_client import read_usage, reset_usage
 from app.polish_agent import PolishAgent
 from app.review_agent import ReviewAgent
 from app.translation_provider import TranslationProvider
@@ -18,28 +19,19 @@ from app.translation_service import TranslationService, TranslationServiceError
 # 对照页是给人看的，宁可早报错也别让人干等。
 ARM_TIMEOUT_SECONDS = 25.0
 
-# 页面下拉框和后端校验共用这一份清单，避免前端能选、后端却报不支持。
+# 语种清单跟着术语库走，不跟着模型走：Hy-MT 能翻 30 多种，但我们的词库只有
+# 中/英/西三列，列出来的语种必须有词库兜着，否则就是在给客户看裸翻。
 LANGUAGES: dict[str, str] = {
     "zh-CN": "中文（简体）",
-    "zh-TW": "中文（繁體）",
     "en": "English",
     "es": "Español",
-    "pt": "Português",
-    "fr": "Français",
-    "de": "Deutsch",
-    "it": "Italiano",
-    "ru": "Русский",
-    "ja": "日本語",
-    "ko": "한국어",
-    "ar": "العربية",
-    "tr": "Türkçe",
-    "vi": "Tiếng Việt",
-    "th": "ไทย",
-    "id": "Bahasa Indonesia",
-    "ms": "Bahasa Melayu",
-    "nl": "Nederlands",
-    "pl": "Polski",
 }
+
+# 成本口径：阿里通用版 ¥58/百万字符；腾讯 Hy-MT3 输入 ¥0.5、输出 ¥2 每百万 token；
+# 润色模型按百万 token ¥0.1 / ¥0.5 估。
+ALIYUN_CNY_PER_CHAR = 58 / 1_000_000
+TENCENT_CNY_PER_TOKEN = (0.5 / 1_000_000, 2.0 / 1_000_000)
+POLISH_CNY_PER_TOKEN = (0.1 / 1_000_000, 0.5 / 1_000_000)
 
 # 语气不该让人选：客服打那句话的时候，心里想的是「我在道歉」还是「我在报价」，
 # 文字里本来就有信号。这里只做粗判，判不准就按常规商务。
@@ -78,6 +70,9 @@ class ArmResult:
     error: str = ""
     polished: bool = False
     detected_language: str = ""
+    tokens_in: int = 0
+    tokens_out: int = 0
+    cost_cny: float = 0.0
     terms: list[dict] = field(default_factory=list)
 
     def as_dict(self) -> dict:
@@ -153,6 +148,8 @@ class CompareService:
         target_language: str,
         tone: str | None,
     ) -> ArmResult:
+        # 每个任务自己的用量计数器，先清零，跑完读回来算钱。
+        reset_usage()
         started = time.perf_counter()
 
         def elapsed() -> int:
@@ -171,6 +168,7 @@ class CompareService:
             return ArmResult(arm, False, "", elapsed(), exc.message)
         except Exception:  # noqa: BLE001 - 页面只展示一句人话
             return ArmResult(arm, False, "", elapsed(), "翻译失败，请稍后重试。")
+        usage = read_usage()
         return ArmResult(
             arm,
             True,
@@ -178,5 +176,21 @@ class CompareService:
             elapsed(),
             polished=result.polish_applied,
             detected_language=result.detected_language,
+            tokens_in=usage["in"],
+            tokens_out=usage["out"],
+            cost_cny=round(self._cost(arm, len(text), usage), 6),
             terms=result.glossary_terms,
+        )
+
+    @staticmethod
+    def _cost(arm: str, source_chars: int, usage: dict) -> float:
+        model_cost = (
+            usage["in"] * POLISH_CNY_PER_TOKEN[0]
+            + usage["out"] * POLISH_CNY_PER_TOKEN[1]
+        )
+        if arm == "aliyun":
+            return source_chars * ALIYUN_CNY_PER_CHAR + model_cost
+        return (
+            usage["in"] * TENCENT_CNY_PER_TOKEN[0]
+            + usage["out"] * TENCENT_CNY_PER_TOKEN[1]
         )

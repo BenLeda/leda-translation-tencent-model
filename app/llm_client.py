@@ -1,11 +1,37 @@
 from __future__ import annotations
 
 import asyncio
+from contextvars import ContextVar
 from typing import Protocol
 
 import httpx
 
 from app.errors import ProviderError
+
+
+# 每次调用模型的 token 用量记在 contextvar 里：asyncio 下每个任务有独立上下文，
+# 两条链路并发跑也不会互相覆盖。页面靠它算单次花费。
+USAGE: ContextVar[dict] = ContextVar("llm_usage", default={"in": 0, "out": 0})
+
+
+def reset_usage() -> None:
+    USAGE.set({"in": 0, "out": 0})
+
+
+def read_usage() -> dict:
+    return dict(USAGE.get())
+
+
+def _record_usage(usage: object) -> None:
+    if not isinstance(usage, dict):
+        return
+    current = USAGE.get()
+    USAGE.set(
+        {
+            "in": current["in"] + int(usage.get("prompt_tokens") or 0),
+            "out": current["out"] + int(usage.get("completion_tokens") or 0),
+        }
+    )
 
 
 class ChatClient(Protocol):
@@ -160,7 +186,8 @@ class OpenAICompatibleChatClient:
             ) from exc
 
         try:
-            content = response.json()["choices"][0]["message"]["content"]
+            data = response.json()
+            content = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise ProviderError(
                 f"{self.error_prefix}_invalid_response",
@@ -173,6 +200,7 @@ class OpenAICompatibleChatClient:
                 "模型没有返回有效文本。",
                 502,
             )
+        _record_usage(data.get("usage"))
         return content.strip()
 
 
