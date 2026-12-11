@@ -101,6 +101,9 @@ TENCENT_API_KEY=... TENCENT_MODEL=... TENCENT_BASE_URL=... ./.venv/Scripts/pytho
 
 ## 同事怎么用（3 步，不用装环境）
 
+> 只是想自己试翻译效果，直接开根路径的对照页（见上面「对照页」一节），19 种语言任意互译，不用拿 Key。
+> 下面这段是给程序对接的 `/v1/translate`：它只接受中、英、西三种语言，方向由 source_language 和 target_language 决定——客户来信可以翻成中文，中文回复也可以翻成外语，同一套接口来回用，不是单向的。
+
 1. 向管理员拿 **`X-API-Key`**。Key 不在仓库里，单独发送。
 2. 直接发请求。不需要 clone 代码，也不需要本地装 Python：
 
