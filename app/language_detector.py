@@ -25,6 +25,15 @@ _ENGLISH_HINTS = {
     "that", "has", "have", "wig", "hair", "lace", "price", "how", "much",
     "thanks", "hello", "can", "want", "need", "shipping", "color", "size",
 }
+# 德语靠三个信号：变音字母/ß、德语专属虚词、行业词。英语和西语几乎不会命中
+# der/die/das/und/ist/nicht 这几个词，所以按词计分就够用。
+_GERMAN_HINTS = {
+    "der", "die", "das", "und", "ist", "nicht", "mit", "für", "wir", "sie",
+    "haben", "hat", "ein", "eine", "einen", "einem", "von", "auf", "den",
+    "dem", "des", "zu", "im", "gibt", "bitte", "danke", "wie", "viel",
+    "kann", "sind", "möchte", "bestellen", "lieferung", "perücke", "haare",
+    "preis", "farbe", "größe", "noch", "auch", "aber", "oder", "wenn",
+}
 
 
 @dataclass(frozen=True)
@@ -34,7 +43,7 @@ class DetectionResult:
 
 
 class LanguageDetector:
-    """A conservative detector for the MVP's three supported languages."""
+    """A conservative detector for the languages the glossary covers."""
 
     def detect(self, text: str) -> DetectionResult:
         stripped = text.strip()
@@ -64,19 +73,24 @@ class LanguageDetector:
 
         spanish_score = sum(word in _SPANISH_HINTS for word in words)
         english_score = sum(word in _ENGLISH_HINTS for word in words)
+        german_score = sum(word in _GERMAN_HINTS for word in words)
         spanish_score += sum(char in "áéíóúüñ¿¡" for char in stripped) * 2
+        german_score += sum(char in "äöüßÄÖÜ" for char in stripped) * 3
 
-        if spanish_score == 0 and english_score == 0:
+        if spanish_score == 0 and english_score == 0 and german_score == 0:
             # 聊天里的短回复（Ok、Thank you、Please pass to human）没有特征词，
             # 按英文交给模型；置信度低于存储阈值，调用方会收到警告，不会把它
             # 记成客户语种。直接拒绝对客服场景伤害更大。
             return DetectionResult("en", 0.45)
-        if spanish_score == english_score:
+
+        scores = {"es": spanish_score, "en": english_score, "de": german_score}
+        order = sorted(scores.values(), reverse=True)
+        if order[0] == order[1]:
             return DetectionResult("unknown", 0.50)
 
-        language = "es" if spanish_score > english_score else "en"
-        winning = max(spanish_score, english_score)
-        losing = min(spanish_score, english_score)
+        language = max(scores, key=lambda code: scores[code])
+        winning = order[0]
+        losing = order[1]
         confidence = 0.62 + min(0.35, (winning - losing) * 0.08 + winning * 0.04)
         return DetectionResult(language, round(min(confidence, 0.99), 4))
 

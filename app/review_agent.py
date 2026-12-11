@@ -50,8 +50,10 @@ _PUNCT_RE = re.compile(r"[\s\W_]+", re.UNICODE)
 _LENGTH_BOUNDS_BY_DIRECTION = {
     ("zh-CN", "en"): (0.5, 6.0),
     ("zh-CN", "es"): (0.5, 6.0),
+    ("zh-CN", "de"): (0.5, 6.0),
     ("en", "zh-CN"): (0.15, 2.5),
     ("es", "zh-CN"): (0.15, 2.5),
+    ("de", "zh-CN"): (0.15, 2.5),
 }
 
 
@@ -219,6 +221,26 @@ class ReviewAgent:
             if self._term_present(candidates, translated_text, normalized_translation, target_language):
                 continue
 
+            # 长短术语重叠：原文「蕾丝边的」里同时命中「蕾丝边」和「蕾丝」，
+            # 译文用的是长术语的译法（Lace-Kante）时，短术语不该再被挑一次。
+            # 英文靠子串碰巧躲过了这个坑，德语（Lace-Kante 不含 Lace-Basis）
+            # 会天天误报，所以在比较之前先把被长术语覆盖的情况排除掉。
+            longer_sources = [
+                str(other.get("source") or "").strip()
+                for other in glossary_terms
+                if str(other.get("source") or "").strip()
+                and str(other.get("source") or "").strip() != source
+                and source in str(other.get("source") or "")
+            ]
+            if longer_sources and self._any_term_present(
+                glossary_terms,
+                longer_sources,
+                translated_text,
+                normalized_translation,
+                target_language,
+            ):
+                continue
+
             leak = self._find_source_leak(source, translated_text, target_language)
             if leak:
                 issues.append(
@@ -238,6 +260,29 @@ class ReviewAgent:
                     )
                 )
         return issues
+
+    def _any_term_present(
+        self,
+        glossary_terms,
+        sources: list[str],
+        translated_text: str,
+        normalized_translation: str,
+        target_language: str,
+    ) -> bool:
+        wanted = set(sources)
+        for other in glossary_terms:
+            if str(other.get("source") or "").strip() not in wanted:
+                continue
+            candidates = [
+                part.strip()
+                for part in str(other.get("translation") or "").split("/")
+                if part.strip()
+            ]
+            if candidates and self._term_present(
+                candidates, translated_text, normalized_translation, target_language
+            ):
+                return True
+        return False
 
     @staticmethod
     def _term_present(

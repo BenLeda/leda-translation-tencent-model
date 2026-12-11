@@ -21,6 +21,37 @@ def test_clean_translation_passes():
     assert result.needs_human is False
 
 
+def test_german_term_overlap_is_not_double_checked():
+    # 「蕾丝边」和「蕾丝」在原文里重叠，译文用了长术语的规范译法就行，
+    # 不该再报「蕾丝 未使用 Lace-Basis」。
+    result = review(
+        "这款假发是蕾丝边的，起订量50顶",
+        "Diese Perücke hat eine Lace-Kante, Mindestbestellmenge 50 Stück.",
+        "zh-CN",
+        "de",
+        terms=[
+            {"source": "蕾丝边", "translation": "Lace-Kante"},
+            {"source": "蕾丝", "translation": "Lace-Basis"},
+            {"source": "起订量", "translation": "Mindestbestellmenge"},
+        ],
+    )
+
+    assert result.passed is True
+
+
+def test_german_missing_term_is_still_reported():
+    result = review(
+        "这款假发是蕾丝边的",
+        "Diese Perücke hat eine Spitze.",
+        "zh-CN",
+        "de",
+        terms=[{"source": "蕾丝边", "translation": "Lace-Kante"}],
+    )
+
+    assert result.passed is False
+    assert [issue.type for issue in result.issues] == ["term"]
+
+
 def test_dropped_entity_is_flagged_and_needs_human():
     result = review(
         "这款 13x4 报价 199 美元",
