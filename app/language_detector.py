@@ -6,6 +6,15 @@ from dataclasses import dataclass
 
 _WORD_RE = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ']+")
 _CJK_RE = re.compile(r"[\u3400-\u9fff]")
+# 非拉丁文字只靠字符集就能定，不用猜词频。假名要在汉字之前判，
+# 否则「こんにちは」里的汉字会把它错认成中文。
+_KANA_RE = re.compile(r"[ぁ-んァ-ヶ]")
+_HANGUL_RE = re.compile(r"[가-힣]")
+_CYRILLIC_RE = re.compile(r"[Ѐ-ӿ]")
+_ARABIC_RE = re.compile(r"[ؠ-ي]")
+_THAI_RE = re.compile(r"[฀-๿]")
+# 越南语在这几个字母上和西语、葡语都不重叠，可以直接认。
+_VIETNAMESE_RE = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯ]")
 _SPANISH_HINTS = {
     "el", "la", "los", "las", "un", "una", "de", "del", "para", "por",
     "con", "sin", "que", "es", "esta", "este", "tiene", "peluca", "cabello",
@@ -31,6 +40,17 @@ class LanguageDetector:
         stripped = text.strip()
         if not stripped:
             return DetectionResult("unknown", 0.0)
+
+        for pattern, language in (
+            (_KANA_RE, "ja"),
+            (_HANGUL_RE, "ko"),
+            (_CYRILLIC_RE, "ru"),
+            (_ARABIC_RE, "ar"),
+            (_THAI_RE, "th"),
+            (_VIETNAMESE_RE, "vi"),
+        ):
+            if pattern.search(stripped):
+                return DetectionResult(language, 0.90)
 
         cjk_count = len(_CJK_RE.findall(stripped))
         letters = sum(char.isalpha() for char in stripped)

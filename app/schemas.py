@@ -37,6 +37,23 @@ class GlossaryTerm(BaseModel):
     translation: str
 
 
+class CompareRequest(BaseModel):
+    """对照页用的请求：源语言可以留空表示自动识别，目标语言必填。"""
+
+    text: str = Field(min_length=1, max_length=1500)
+    source_language: str = "auto"
+    target_language: str
+    tone: ToneCode | None = None
+
+    @field_validator("text")
+    @classmethod
+    def text_must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("text must not be blank")
+        return value
+
+
 class TranslateResponse(BaseModel):
     translation: str
     detected_language: str

@@ -132,6 +132,10 @@ class Settings:
     # translation; anything past 1.6x points at invented content.
     polish_max_growth: float = _as_float("POLISH_MAX_GROWTH", 1.60)
     polish_reasoning_effort: str = os.getenv("POLISH_REASONING_EFFORT", "none")
+    # 对照页要同时跑「机翻+润色」，润色模型走单独的网关，不能复用
+    # TRANSLATION_*（那组是腾讯 Hy-MT 的凭据）。留空表示不启用润色。
+    polish_api_url: str = os.getenv("POLISH_API_URL", "").strip()
+    polish_api_key: str = os.getenv("POLISH_API_KEY", "").strip()
     # 短句润色和机翻几乎一样，跳过它省一次调用。
     polish_min_chars: int = _as_int("POLISH_MIN_CHARS", 0)
     # 客服话术重复率高，同样的输入直接复用上次结果。
