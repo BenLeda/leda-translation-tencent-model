@@ -24,10 +24,20 @@
 ```
 TRANSLATION_PROVIDER=hunyuan
 TRANSLATION_API_KEY=<腾讯云 API Key>
-TRANSLATION_MODEL=hunyuan-mt-7b
+TRANSLATION_MODEL=hy-mt3-pro
 ```
 
-基础地址默认 `https://api.hunyuan.cloud.tencent.com/v1`，换别的地域时再用 `TRANSLATION_API_URL` 覆盖。
+基础地址默认 `https://tokenhub.tencentmaas.com/v1`（TokenHub 官方文档 product/1823/132252），一般不用改。
+
+模型档位：`hy-mt3-pro` 旗舰、`hy-mt3-plus` 轻量、`hy-mt3-lite` 最便宜；上一代是 `hy-mt2-*`。老的 `hunyuan-translation` / `hunyuan-translation-lite` 接口 **2026-12-21 下线**，不要用。
+
+腾讯还有一条专用翻译接口 `/v1/api/translations`，和通用 `chat/completions` 的区别是：
+
+- 支持 `glossary_ids` 引用**持久化术语库**（通过「术语库管理」接口创建，最多 10 个库），术语不用再塞 prompt
+- 支持 `references` 传最多 10 条术语/句对做即时参考
+- 支持 `context` 传上下文，长对话连贯性更好
+
+当前 provider 走的是 `chat/completions` + prompt 内嵌术语；等横评确认模型可用后，再决定要不要切到 `translations` 端点和术语库，那样术语命中会更稳。
 
 ## 怎么和阿里线横评
 

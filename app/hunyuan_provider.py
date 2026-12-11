@@ -9,7 +9,9 @@ from app.errors import ProviderError
 from app.llm_client import OpenAICompatibleChatClient
 from app.translation_provider import ProviderTranslationRequest
 
-HUNYUAN_BASE_URL = "https://api.hunyuan.cloud.tencent.com/v1"
+# TokenHub 官方文档（cloud.tencent.com/document/product/1823/132252）给出的地址。
+# 老的 api.hunyuan.cloud.tencent.com 是旧控制台入口，2026-12-21 停服。
+HUNYUAN_BASE_URL = "https://tokenhub.tencentmaas.com/v1"
 
 _LANGUAGE_NAMES = {
     "en": "English",
