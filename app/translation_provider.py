@@ -203,7 +203,7 @@ def build_translation_provider(settings) -> TranslationProvider | None:
         return HunyuanTranslationProvider(
             api_url=settings.translation_api_url.strip() or HUNYUAN_BASE_URL,
             api_key=api_key,
-            model=settings.translation_model or "hunyuan-mt-7b",
+            model=settings.translation_model or "hy-mt3-pro",
             timeout_seconds=settings.translation_timeout_seconds,
             temperature=settings.translation_temperature,
         )
