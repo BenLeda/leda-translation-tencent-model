@@ -522,4 +522,13 @@ compose.yaml              本地/服务器容器启动配置
 
 ## 词库说明
 
-词库从 `resources/raw_skill/resources/*.md` 构建。当前审计结果见 `reports/glossary_audit.md`：889 条主术语，829 条可直接使用，60 条需要业务确认。需要修改译法时，应修改原始 Markdown 后重新运行构建脚本，而不是手工改生成的 JSON。
+词库从 `resources/raw_skill/resources/*.md` 构建，再用 `scripts/merge_de_glossary.py` 并入德语产品术语。当前 911 条主术语，其中 850 条可用、27 条带德语。德语来源只有产品信息一份，覆盖远小于中/英/西，所以页面先不放德语；要开德语，先把词库那一列补齐。
+
+重建顺序（顺序不能反，构建脚本会重写 glossary.json）：
+
+```bash
+python scripts/build_glossary.py
+python scripts/merge_de_glossary.py <德语术语文件>
+```
+
+「50顶」这类量词在 `app/unit_normalizer.py` 里统一换成「50件」再锁定成 `50 pieces / 50 piezas / 50 Stück`，避免引擎译成 50 tops。

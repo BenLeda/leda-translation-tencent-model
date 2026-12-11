@@ -14,6 +14,7 @@ from app.text_protector import (
     text_contains_term,
     tighten_cjk_spacing,
 )
+from app.unit_normalizer import normalize_units, quantity_terms
 from app.translation_provider import (
     ProviderError,
     ProviderTranslationRequest,
@@ -131,7 +132,11 @@ class TranslationService:
         if detected == target_language:
             return TranslationResult(text, detected, confidence, [], warnings)
 
-        terms = self.glossary.find_terms(text, detected, target_language)
+        if detected == "zh-CN":
+            text = normalize_units(text)
+        terms = quantity_terms(text, target_language) + self.glossary.find_terms(
+            text, detected, target_language
+        )
         exact = self.glossary.exact_translation(text, detected, target_language)
         if exact:
             # A dictionary hit is already the approved wording; polishing or

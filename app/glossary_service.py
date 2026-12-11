@@ -11,11 +11,11 @@ class GlossaryService:
     def __init__(self, path: Path):
         self.path = path
         self.entries: list[dict] = []
-        self._indexes: dict[str, dict[str, dict]] = {"zh-CN": {}, "en": {}, "es": {}}
+        self._indexes: dict[str, dict[str, dict]] = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
         self.reload()
 
     def reload(self) -> None:
-        self._indexes = {"zh-CN": {}, "en": {}, "es": {}}
+        self._indexes = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
         if not self.path.exists():
             self.entries = []
             return

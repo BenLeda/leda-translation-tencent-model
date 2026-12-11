@@ -8,3 +8,6 @@ __pycache__/
 # 评测跑批产物（体积大、可复现，本地保留不进库）
 eval/cross_eval_*.json
 
+# 合并前的词库备份，只留本地
+resources/cleaned/*.before-*.json
+
