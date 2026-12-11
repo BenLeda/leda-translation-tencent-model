@@ -1,0 +1,5217 @@
+{
+  "summary": {
+    "raw_rows": 1133,
+    "rows_missing_languages": 17,
+    "exact_duplicate_groups": 173,
+    "english_conflict_groups": 60,
+    "suspicious_entries": 2,
+    "canonical_entries": 889,
+    "ready_entries": 829,
+    "needs_review_entries": 60
+  },
+  "missing": [
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Custom hair system",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 10,
+        "section": "1.1 主要产品类型 (Core Systems & Products)",
+        "zh-CN": "定制假发"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "ear tabs",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 59,
+        "section": "2.1 基底类型 (Base Types)",
+        "zh-CN": "耳片"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "silicone strips",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 60,
+        "section": "2.1 基底类型 (Base Types)",
+        "zh-CN": "硅胶条"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hair Inspira",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 576,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hair Inspira（品牌名）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Adam Thin",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 577,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Adam Thin（产品系列）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Adam Afro",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 578,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Adam Afro（产品系列）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "UTS Two",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 579,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "UTS Two（产品型号）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "UTS Three",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 580,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "UTS Three（产品型号）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Micro Swiss Men",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 581,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "男士微瑞士系列"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Women's Fiber",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 582,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "女士纤维系列"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hi-Shampoo",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 583,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hi洗发水（产品名）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hi-Conditioner",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 584,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hi护发素（产品名）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hi Leave-in",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 585,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hi免洗护发素（产品名）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hi-Protector",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 586,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hi保护剂（产品名）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hi-Track Safe",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 587,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hi-Track Safe（产品名）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hi-Sport",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 588,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hi运动系列（产品名）"
+      }
+    },
+    {
+      "missing_languages": [
+        "es"
+      ],
+      "entry": {
+        "en": "Hi-Peeling",
+        "es": "",
+        "category": "",
+        "source_file": "Hair Inspira.md",
+        "source_line": 589,
+        "section": "附录：常见品牌与产品名称 (Brands & Products)",
+        "zh-CN": "Hi去角质（产品名）"
+      }
+    }
+  ],
+  "duplicates": [
+    {
+      "entry": {
+        "zh-CN": "印度顺发",
+        "en": "Indian Remy Hair",
+        "es": "Cabello Remy indio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 53,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 396,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "顺发",
+        "en": "Remy human hair",
+        "es": "Cabello humano Remy"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 54,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 397,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "丝滑发质",
+        "en": "Silky Texture",
+        "es": "Textura sedosa"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 65,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 468,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "护发素",
+        "en": "Conditioner",
+        "es": "Acondicionador"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 98,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 601,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 264,
+          "section": "6.3 护理产品 (Care Products)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "可逆的",
+        "en": "Reversible",
+        "es": "Reversible"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 135,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 241,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 801,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 569,
+          "section": "14.4 特殊术语 (Special Terms)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "自然黑",
+        "en": "Natural Black",
+        "es": "Negro natural"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 157,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 477,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "深棕色",
+        "en": "Dark Brown",
+        "es": "Castaño oscuro"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 159,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 478,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "中棕色",
+        "en": "Medium Brown",
+        "es": "Castaño medio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 160,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 479,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "浅棕色",
+        "en": "Light Brown",
+        "es": "Castaño claro"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 161,
+          "section": "table-1"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 480,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "无胶假发",
+        "en": "Glueless Wig",
+        "es": "Peluca sin pegamento"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 279,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 531,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "医疗假发",
+        "en": "Medical Wig",
+        "es": "Peluca médica"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 283,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 305,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "男士假发",
+        "en": "Wigs for men",
+        "es": "Pelucas para hombre"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 300,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 33,
+          "section": "1.2 按性别分类 (By Gender)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "女士假发",
+        "en": "Wigs for women",
+        "es": "Pelucas para mujer"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 301,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 34,
+          "section": "1.2 按性别分类 (By Gender)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "单丝网",
+        "en": "Monofilament",
+        "es": "Monofilamento"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 340,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 58,
+          "section": "2.1 基底类型 (Base Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "真丝顶",
+        "en": "Silk Top",
+        "es": "Top de seda"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 346,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 544,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "仿皮肤底",
+        "en": "Skin Base",
+        "es": "Base de piel"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 348,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 547,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "预剪蕾丝",
+        "en": "Pre-cut Lace",
+        "es": "Encaje precortado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 353,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 524,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "漂结",
+        "en": "Bleached Knots",
+        "es": "Nudos decolorados"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 355,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 511,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 529,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "固定分缝",
+        "en": "Fixed Part",
+        "es": "Raya fija"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 360,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 538,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "自由分缝",
+        "en": "Free Part",
+        "es": "Raya libre"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 386,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 537,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 625,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "头发",
+        "en": "Hair",
+        "es": "Cabello / Pelo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 387,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 98,
+          "section": "3.1 头发类型 (Hair Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "人发",
+        "en": "Human hair",
+        "es": "Cabello humano"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 388,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 99,
+          "section": "3.1 头发类型 (Hair Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "印度发",
+        "en": "Indian hair",
+        "es": "Cabello indio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 389,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 425,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 112,
+          "section": "3.2 头发来源 (Hair Origin)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "顺发 / Remy发 / 雷米发",
+        "en": "Remy hair",
+        "es": "Cabello Remy / Pelo Remy"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 392,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 102,
+          "section": "3.1 头发类型 (Hair Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "合成发 / 化纤发",
+        "en": "Synthetic hair",
+        "es": "Pelo sintético"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 393,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 103,
+          "section": "3.1 头发类型 (Hair Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "中国发",
+        "en": "Chinese Hair",
+        "es": "Cabello chino"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 426,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 113,
+          "section": "3.2 头发来源 (Hair Origin)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "欧洲发",
+        "en": "European Hair",
+        "es": "Cabello europeo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 430,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 111,
+          "section": "3.2 头发来源 (Hair Origin)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "毛鳞片",
+        "en": "Cuticle",
+        "es": "Cutícula"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 433,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 120,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "毛鳞片完整 / 完整毛鳞片",
+        "en": "Intact cuticle",
+        "es": "Cutícula intacta"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 434,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 121,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "无毛鳞片",
+        "en": "Non-cuticle",
+        "es": "Sin cutícula"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 435,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 122,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "中等密度",
+        "en": "Medium density",
+        "es": "Densidad media"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 436,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 445,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 125,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "低密度",
+        "en": "Light density",
+        "es": "Densidad ligera"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 437,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 126,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "粗细度 / 粗细",
+        "en": "Thickness",
+        "es": "Grosor"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 438,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 127,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "发丝粗细",
+        "en": "Hair caliber",
+        "es": "Calibre del cabello"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 439,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 128,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "长度 / 发长",
+        "en": "Length / Hair length",
+        "es": "Longitud del cabello"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 440,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 129,
+          "section": "3.3 头发特征 (Hair Characteristics)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "直发",
+        "en": "Straight Hair",
+        "es": "Cabello liso"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 453,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 137,
+          "section": "3.4 头发质地 (Hair Texture)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "卷发",
+        "en": "Curly Hair",
+        "es": "Cabello rizado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 464,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 138,
+          "section": "3.4 头发质地 (Hair Texture)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "双结",
+        "en": "Double Knot",
+        "es": "Nudo doble"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 509,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 181,
+          "section": "4.2 植发与结扣 (Implantation & Knotting)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "注入式植发",
+        "en": "Injected Hair",
+        "es": "Cabello inyectado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 513,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 546,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "深分缝",
+        "en": "Deep Part",
+        "es": "Raya profunda"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 541,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 626,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "Great White粘合剂",
+        "en": "Great White",
+        "es": "Great White"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 578,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 226,
+          "section": "5.3 粘合剂特性与品牌 (Adhesive Features & Brands)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "Track Safe粘合剂",
+        "en": "Track Safe",
+        "es": "Track Safe"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 579,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 227,
+          "section": "5.3 粘合剂特性与品牌 (Adhesive Features & Brands)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "软性粘合剂",
+        "en": "Soft bond",
+        "es": "Soft Bond"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 580,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 228,
+          "section": "5.3 粘合剂特性与品牌 (Adhesive Features & Brands)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "防水的",
+        "en": "Waterproof",
+        "es": "Waterproof"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 581,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 229,
+          "section": "5.3 粘合剂特性与品牌 (Adhesive Features & Brands)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "低致敏性的 / 低过敏性的",
+        "en": "Hypoallergenic",
+        "es": "Hipoalergénico"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 582,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 230,
+          "section": "5.3 粘合剂特性与品牌 (Adhesive Features & Brands)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "定期维护 / 保养",
+        "en": "Periodic maintenance",
+        "es": "Mantenimiento periódico"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 583,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 238,
+          "section": "6.1 维护保养 (Maintenance)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "维护保养",
+        "en": "Maintenance",
+        "es": "Mantenimiento"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 584,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 239,
+          "section": "6.1 维护保养 (Maintenance)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "护理",
+        "en": "Care",
+        "es": "Cuidado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 585,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 240,
+          "section": "6.1 维护保养 (Maintenance)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "重新调整",
+        "en": "Readjustment",
+        "es": "Reajuste"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 586,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 241,
+          "section": "6.1 维护保养 (Maintenance)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "修复 / 重塑",
+        "en": "Restructure",
+        "es": "Reestructurar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 590,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 249,
+          "section": "6.2 护理操作 (Care Actions)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "保湿",
+        "en": "Hydration",
+        "es": "Hidratación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 591,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 252,
+          "section": "6.2 护理操作 (Care Actions)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "营养",
+        "en": "Nutrition",
+        "es": "Nutrición"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 592,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 253,
+          "section": "6.2 护理操作 (Care Actions)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "造型 / 发型",
+        "en": "Styling / Hairstyle",
+        "es": "Peinado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 593,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 254,
+          "section": "6.2 护理操作 (Care Actions)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "干燥 / 吹干",
+        "en": "Drying",
+        "es": "Secado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 594,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 255,
+          "section": "6.2 护理操作 (Care Actions)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "洗发水",
+        "en": "Shampoo",
+        "es": "Champú"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 596,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 261,
+          "section": "6.3 护理产品 (Care Products)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "假发专用洗发水",
+        "en": "Shampoo for hair prosthesis",
+        "es": "Champú para prótesis capilar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 597,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 262,
+          "section": "6.3 护理产品 (Care Products)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "头皮",
+        "en": "Scalp",
+        "es": "Cuero cabelludo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 605,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 272,
+          "section": "6.4 头皮护理 (Scalp Care)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "头皮去角质",
+        "en": "Scalp peeling",
+        "es": "Peeling para cuero cabelludo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 608,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 275,
+          "section": "6.4 头皮护理 (Scalp Care)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "头发护理",
+        "en": "Hair treatment",
+        "es": "Tratamiento capilar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 611,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 278,
+          "section": "6.4 头皮护理 (Scalp Care)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "丝滑质感",
+        "en": "Silky Finish",
+        "es": "Acabado sedoso"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 631,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 639,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "自然质感",
+        "en": "Natural Texture",
+        "es": "Textura natural"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 632,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 640,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "蓬松卷感",
+        "en": "Bouncy Curls",
+        "es": "Rizos elásticos"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 633,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 641,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "水波光泽",
+        "en": "Water Shine / Glossy Wave (market phrasing)",
+        "es": "Brillo efecto agua / ondas brillantes"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 634,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 642,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "哑光质感",
+        "en": "Matte Finish",
+        "es": "Acabado mate"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 635,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 643,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "光泽感",
+        "en": "Shine / Luster",
+        "es": "Brillo / lustre"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 636,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 644,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "软糯垂坠",
+        "en": "Soft Drape / Flow",
+        "es": "Caída suave"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 637,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 645,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "弹性卷度",
+        "en": "Springy Curl",
+        "es": "Rizo elástico"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 638,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 646,
+          "section": "table-2"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "脱发",
+        "en": "Alopecia / Hair loss",
+        "es": "Alopecia"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 653,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 362,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "雄激素性脱发",
+        "en": "Androgenetic alopecia",
+        "es": "Alopecia androgenética / androgénica"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 654,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 363,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "斑秃",
+        "en": "Alopecia areata",
+        "es": "Alopecia areata"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 655,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 364,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "弥漫性脱发",
+        "en": "Diffuse alopecia",
+        "es": "Alopecia difusa"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 656,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 365,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "牵引性脱发",
+        "en": "Traction alopecia",
+        "es": "Alopecia por tracción"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 657,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 366,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "瘢痕性脱发",
+        "en": "Cicatricial alopecia",
+        "es": "Alopecia cicatricial"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 658,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 367,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "化疗后脱发",
+        "en": "Post-chemotherapy alopecia",
+        "es": "Alopecia posquimio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 659,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 368,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "前额发量稀疏",
+        "en": "Receding hairline",
+        "es": "Frontal despoblado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 660,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 369,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "秃头",
+        "en": "Baldness",
+        "es": "Calvicie"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 661,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 370,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "缺发",
+        "en": "Hair loss / Lack of hair",
+        "es": "Falta de cabello"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 662,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 371,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "掉发 / 脱发",
+        "en": "Hair loss",
+        "es": "Pérdida de cabello / Caída del cabello"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 663,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 372,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "脱发程度",
+        "en": "Degree of alopecia",
+        "es": "Grado de alopecia"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 665,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 373,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "稀疏",
+        "en": "Hair thinning",
+        "es": "Despoblación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 666,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 374,
+          "section": "8.2 脱发类型 (Alopecia Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "毛囊",
+        "en": "Hair follicle",
+        "es": "Folículo piloso"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 670,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 380,
+          "section": "8.3 毛发生理 (Hair Physiology)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "发根",
+        "en": "Root",
+        "es": "Raíz"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 671,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 381,
+          "section": "8.3 毛发生理 (Hair Physiology)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "发尖",
+        "en": "Tip / End",
+        "es": "Punta"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 672,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 382,
+          "section": "8.3 毛发生理 (Hair Physiology)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "鳞片",
+        "en": "Scales",
+        "es": "Escamas"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 673,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 383,
+          "section": "8.3 毛发生理 (Hair Physiology)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "皮层",
+        "en": "Cortex",
+        "es": "Corteza"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 674,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 384,
+          "section": "8.3 毛发生理 (Hair Physiology)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "假发制作",
+        "en": "Wigmaking / Hairpiece making",
+        "es": "Posticería"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 675,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 392,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "高级假发制作",
+        "en": "Advanced wigmaking",
+        "es": "Posticería avanzada"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 676,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 393,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "咨询",
+        "en": "Consultation / Advisory",
+        "es": "Asesoramiento"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 677,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 394,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "应用 / 安装",
+        "en": "Application / Attachment",
+        "es": "Aplicación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 679,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 396,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "整合",
+        "en": "Integration",
+        "es": "Integración"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 680,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 397,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "适配",
+        "en": "Adaptation / Adjustment",
+        "es": "Adaptación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 681,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 398,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "造型",
+        "en": "Styling",
+        "es": "Estilización"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 682,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 399,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "发型设计",
+        "en": "Hair styling",
+        "es": "Estilo de peinado / Styling"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 683,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 400,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "剪裁 / 理发 / 剪发",
+        "en": "Cut / Haircut",
+        "es": "Corte / Corte de cabello"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 684,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 401,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "检查",
+        "en": "Review / Check-up",
+        "es": "Revisión"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 685,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 402,
+          "section": "9.1 服务类型 (Service Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "专业发型师",
+        "en": "Specialized stylist",
+        "es": "Estilista especializado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 696,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 408,
+          "section": "9.2 专业人员 (Professionals)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "造型师",
+        "en": "Stylist",
+        "es": "Estilista"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 697,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 409,
+          "section": "9.2 专业人员 (Professionals)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "专家",
+        "en": "Expert / Specialist",
+        "es": "Experto"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 698,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 410,
+          "section": "9.2 专业人员 (Professionals)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "专业人士",
+        "en": "Professional",
+        "es": "Profesional"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 699,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 411,
+          "section": "9.2 专业人员 (Professionals)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "专家",
+        "en": "Specialist",
+        "es": "Especialista"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 700,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 412,
+          "section": "9.2 专业人员 (Professionals)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "制造商",
+        "en": "Manufacturer",
+        "es": "Fabricante"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 701,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 413,
+          "section": "9.2 专业人员 (Professionals)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "颜色样本",
+        "en": "Color sample",
+        "es": "Muestra de color"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 709,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 420,
+          "section": "9.3 服务流程 (Process)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "订单",
+        "en": "Order",
+        "es": "Pedido"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 711,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 422,
+          "section": "9.3 服务流程 (Process)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "委托 / 订单",
+        "en": "Commission / Order",
+        "es": "Encargo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 712,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 423,
+          "section": "9.3 服务流程 (Process)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "流程",
+        "en": "Protocol",
+        "es": "Protocolo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 713,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 424,
+          "section": "9.3 服务流程 (Process)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "剃发",
+        "en": "Shaving",
+        "es": "Rasurado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 714,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 425,
+          "section": "9.3 服务流程 (Process)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "工作室",
+        "en": "Studio",
+        "es": "Estudio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 717,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 435,
+          "section": "10.1 场所 (Places)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "中心",
+        "en": "Center",
+        "es": "Centro"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 718,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 436,
+          "section": "10.1 场所 (Places)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "头发诊所",
+        "en": "Hair clinic",
+        "es": "Clínica capilar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 719,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 437,
+          "section": "10.1 场所 (Places)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "作坊",
+        "en": "Workshop",
+        "es": "Taller"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 720,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 438,
+          "section": "10.1 场所 (Places)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "实验室",
+        "en": "Laboratory",
+        "es": "Laboratorio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 721,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 439,
+          "section": "10.1 场所 (Places)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "工厂",
+        "en": "Factory",
+        "es": "Fábrica"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 722,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 440,
+          "section": "10.1 场所 (Places)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "梳子",
+        "en": "Comb",
+        "es": "Peine"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 723,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 446,
+          "section": "10.2 工具与设备 (Tools)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "刷子",
+        "en": "Brush",
+        "es": "Cepillo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 724,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 447,
+          "section": "10.2 工具与设备 (Tools)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "吹风机",
+        "en": "Hair dryer",
+        "es": "Secador"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 725,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 448,
+          "section": "10.2 工具与设备 (Tools)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "直发器",
+        "en": "Flat iron",
+        "es": "Plancha"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 726,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 449,
+          "section": "10.2 工具与设备 (Tools)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "卷发器",
+        "en": "Curling iron",
+        "es": "Rizador"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 727,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 450,
+          "section": "10.2 工具与设备 (Tools)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "剪刀",
+        "en": "Scissors",
+        "es": "Tijeras"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 728,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 451,
+          "section": "10.2 工具与设备 (Tools)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "客户",
+        "en": "Client / Customer",
+        "es": "Cliente"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 742,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 459,
+          "section": "11.1 客户类型 (Client Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "使用者",
+        "en": "User",
+        "es": "Usuario"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 743,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 460,
+          "section": "11.1 客户类型 (Client Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "见证 / 评价",
+        "en": "Testimonial",
+        "es": "Testimonio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 744,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 461,
+          "section": "11.1 客户类型 (Client Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "意见 / 评论",
+        "en": "Opinion / Review",
+        "es": "Opinión"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 745,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 462,
+          "section": "11.1 客户类型 (Client Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "体验",
+        "en": "Experience",
+        "es": "Experiencia"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 746,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 463,
+          "section": "11.1 客户类型 (Client Types)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "需求",
+        "en": "Needs",
+        "es": "Necesidades"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 749,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 469,
+          "section": "11.2 需求描述 (Needs)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "偏好",
+        "en": "Preferences",
+        "es": "Preferencias"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 750,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 470,
+          "section": "11.2 需求描述 (Needs)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "期望",
+        "en": "Expectations",
+        "es": "Expectativas"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 751,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 471,
+          "section": "11.2 需求描述 (Needs)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "生活方式",
+        "en": "Lifestyle",
+        "es": "Estilo de vida"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 752,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 472,
+          "section": "11.2 需求描述 (Needs)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "发型偏好",
+        "en": "Hairstyle preference",
+        "es": "Estilo de peinado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 753,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 473,
+          "section": "11.2 需求描述 (Needs)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "个人形象",
+        "en": "Personal image",
+        "es": "Imagen personal"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 754,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 474,
+          "section": "11.2 需求描述 (Needs)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "自信",
+        "en": "Confidence",
+        "es": "Confianza"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 755,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 475,
+          "section": "11.2 需求描述 (Needs)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "结果",
+        "en": "Result",
+        "es": "Resultado"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 757,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 481,
+          "section": "11.3 结果描述 (Results)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "前后对比",
+        "en": "Before and after",
+        "es": "Antes y después"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 758,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 482,
+          "section": "11.3 结果描述 (Results)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "转变",
+        "en": "Transformation",
+        "es": "Transformación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 759,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 483,
+          "section": "11.3 结果描述 (Results)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "满意度",
+        "en": "Satisfaction",
+        "es": "Satisfacción"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 760,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 484,
+          "section": "11.3 结果描述 (Results)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "价格",
+        "en": "Price",
+        "es": "Precio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 761,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 492,
+          "section": "12.1 价格相关 (Pricing)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "成本",
+        "en": "Cost",
+        "es": "Coste"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 762,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 493,
+          "section": "12.1 价格相关 (Pricing)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "投资",
+        "en": "Investment",
+        "es": "Inversión"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 763,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 494,
+          "section": "12.1 价格相关 (Pricing)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "可负担的",
+        "en": "Affordable",
+        "es": "Asequible"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 764,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 495,
+          "section": "12.1 价格相关 (Pricing)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "套装",
+        "en": "Pack / Package",
+        "es": "Pack"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 765,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 496,
+          "section": "12.1 价格相关 (Pricing)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "单位",
+        "en": "Unit",
+        "es": "Unidad"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 766,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 497,
+          "section": "12.1 价格相关 (Pricing)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "在线购买",
+        "en": "Online purchase",
+        "es": "Compra online"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 769,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 504,
+          "section": "12.2 销售渠道 (Sales Channels)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "商店",
+        "en": "Store / Shop",
+        "es": "Tienda"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 770,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 505,
+          "section": "12.2 销售渠道 (Sales Channels)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "产品",
+        "en": "Products",
+        "es": "Productos"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 771,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 506,
+          "section": "12.2 销售渠道 (Sales Channels)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "课程",
+        "en": "Course",
+        "es": "Curso"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 772,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 512,
+          "section": "十三、教育培训术语 (Education)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "制作课程",
+        "en": "Manufacturing course",
+        "es": "Curso de confección"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 773,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 513,
+          "section": "十三、教育培训术语 (Education)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "高级假发制作课程",
+        "en": "Advanced wigmaking course",
+        "es": "Curso de posticería avanzada"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 774,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 514,
+          "section": "十三、教育培训术语 (Education)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "培训",
+        "en": "Training",
+        "es": "Formación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 775,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 515,
+          "section": "十三、教育培训术语 (Education)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "教程",
+        "en": "Tutorial",
+        "es": "Tutorial"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 776,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 516,
+          "section": "十三、教育培训术语 (Education)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "技巧",
+        "en": "Technique",
+        "es": "Técnica"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 777,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 517,
+          "section": "十三、教育培训术语 (Education)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "运动",
+        "en": "Sports",
+        "es": "Deporte"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 778,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 525,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "健身房",
+        "en": "Gym",
+        "es": "Gimnasio"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 779,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 526,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "游泳",
+        "en": "Swimming",
+        "es": "Nadar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 780,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 527,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "游泳池",
+        "en": "Pool",
+        "es": "Piscina"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 781,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 528,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "海滩",
+        "en": "Beach",
+        "es": "Playa"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 782,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 529,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "淋浴",
+        "en": "Shower",
+        "es": "Ducha"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 783,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 530,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "头盔",
+        "en": "Helmet",
+        "es": "Casco"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 784,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 531,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "帽子",
+        "en": "Cap",
+        "es": "Gorra"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 785,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 532,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "游乐设施",
+        "en": "Attractions",
+        "es": "Atracciones"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 786,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 533,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "汗水",
+        "en": "Sweat",
+        "es": "Sudor"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 787,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 534,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "出汗",
+        "en": "Sweating",
+        "es": "Sudación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 788,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 535,
+          "section": "14.1 活动与使用 (Activities)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "酸性pH值",
+        "en": "Acidic pH",
+        "es": "pH ácido"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 789,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 541,
+          "section": "14.2 物理化学特性 (Properties)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "氧化",
+        "en": "Oxidation",
+        "es": "Oxidación"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 790,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 542,
+          "section": "14.2 物理化学特性 (Properties)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "加工",
+        "en": "Processing",
+        "es": "Procesamiento"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 791,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 543,
+          "section": "14.2 物理化学特性 (Properties)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "化学的",
+        "en": "Chemical",
+        "es": "Químico"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 792,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 544,
+          "section": "14.2 物理化学特性 (Properties)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "湿度 / 潮湿",
+        "en": "Humidity / Moisture",
+        "es": "Humedad"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 793,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 545,
+          "section": "14.2 物理化学特性 (Properties)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "温度",
+        "en": "Temperature",
+        "es": "Temperatura"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 794,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 546,
+          "section": "14.2 物理化学特性 (Properties)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "热量",
+        "en": "Heat",
+        "es": "Calor"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 795,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 547,
+          "section": "14.2 物理化学特性 (Properties)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "研发与创新",
+        "en": "R&D&I (Research, Development and Innovation)",
+        "es": "I+D+i (Investigación, Desarrollo e innovación)"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 796,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 564,
+          "section": "14.4 特殊术语 (Special Terms)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "头发系统",
+        "en": "Hair system",
+        "es": "Prótesis capilar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 797,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 565,
+          "section": "14.4 特殊术语 (Special Terms)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "假发系统",
+        "en": "Hair system",
+        "es": "Prótesis capilar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 798,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 566,
+          "section": "14.4 特殊术语 (Special Terms)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "库存 / 现货",
+        "en": "Stock / Ready-made",
+        "es": "Stock"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 799,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 567,
+          "section": "14.4 特殊术语 (Special Terms)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "定制vs标准",
+        "en": "Custom vs Standard",
+        "es": "A medida vs Estándar"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 800,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 568,
+          "section": "14.4 特殊术语 (Special Terms)"
+        }
+      ]
+    },
+    {
+      "entry": {
+        "zh-CN": "非侵入性的",
+        "en": "Non-invasive",
+        "es": "No invasivo"
+      },
+      "occurrences": [
+        {
+          "file": "Hair Industry Knowledge.md",
+          "line": 802,
+          "section": "table-2"
+        },
+        {
+          "file": "Hair Inspira.md",
+          "line": 570,
+          "section": "14.4 特殊术语 (Special Terms)"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "normalized_english": "hand-tied weft",
+      "english": "Hand-tied Weft",
+      "variants": [
+        {
+          "en": "Hand-tied Weft",
+          "es": "Cortina cosida a mano",
+          "category": "产品类型",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 6,
+          "section": "table-1",
+          "zh-CN": "手绑发帘"
+        },
+        {
+          "en": "Hand-Tied Weft",
+          "es": "Trama anudada a mano",
+          "category": "植发与结扣 (Implantation & Knotting)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 520,
+          "section": "table-2",
+          "zh-CN": "手工发帘"
+        }
+      ]
+    },
+    {
+      "normalized_english": "machine weft",
+      "english": "Machine Weft",
+      "variants": [
+        {
+          "en": "Machine Weft",
+          "es": "Cortina cosida a máquina",
+          "category": "产品类型",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 7,
+          "section": "table-1",
+          "zh-CN": "机织发帘"
+        },
+        {
+          "en": "Machine Weft",
+          "es": "Trama a máquina",
+          "category": "植发与结扣 (Implantation & Knotting)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 519,
+          "section": "table-2",
+          "zh-CN": "机器发帘"
+        }
+      ]
+    },
+    {
+      "normalized_english": "flat weft",
+      "english": "Flat Weft",
+      "variants": [
+        {
+          "en": "Flat Weft",
+          "es": "Cortina plana",
+          "category": "产品类型",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 9,
+          "section": "table-1",
+          "zh-CN": "平织发帘"
+        },
+        {
+          "en": "Flat Weft",
+          "es": "Trama plana",
+          "category": "植发与结扣 (Implantation & Knotting)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 521,
+          "section": "table-2",
+          "zh-CN": "平发帘"
+        }
+      ]
+    },
+    {
+      "normalized_english": "stock / ready-made",
+      "english": "Stock / Ready-made",
+      "variants": [
+        {
+          "en": "Stock / Ready-made",
+          "es": "En stock / listo para usar",
+          "category": "产品类型",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 24,
+          "section": "table-1",
+          "zh-CN": "现货 / 成品"
+        },
+        {
+          "en": "Stock / Ready-made",
+          "es": "Stock",
+          "category": "特殊术语 (Special Terms)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 799,
+          "section": "table-2",
+          "zh-CN": "库存 / 现货"
+        },
+        {
+          "en": "Stock / Ready-made",
+          "es": "Stock",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 567,
+          "section": "14.4 特殊术语 (Special Terms)",
+          "zh-CN": "库存 / 现货"
+        }
+      ]
+    },
+    {
+      "normalized_english": "blending cut",
+      "english": "Blending Cut",
+      "variants": [
+        {
+          "en": "Blending Cut",
+          "es": "Corte de integración",
+          "category": "安装方法",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 44,
+          "section": "table-1",
+          "zh-CN": "衔接修剪"
+        },
+        {
+          "en": "Blending Cut",
+          "es": "Corte de integración",
+          "category": "专业服务",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 207,
+          "section": "table-1",
+          "zh-CN": "衔接修剪服务"
+        }
+      ]
+    },
+    {
+      "normalized_english": "virgin hair",
+      "english": "Virgin Hair",
+      "variants": [
+        {
+          "en": "Virgin Hair",
+          "es": "Cabello virgen",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 45,
+          "section": "table-1",
+          "zh-CN": "处女发"
+        },
+        {
+          "en": "Virgin Hair",
+          "es": "Cabello virgen",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 409,
+          "section": "table-2",
+          "zh-CN": "原生发 / 未染发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "remy hair",
+      "english": "Remy Hair",
+      "variants": [
+        {
+          "en": "Remy Hair",
+          "es": "Cabello Remy",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 46,
+          "section": "table-1",
+          "zh-CN": "瑞米发"
+        },
+        {
+          "en": "Remy hair",
+          "es": "Cabello Remy / Pelo Remy",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 392,
+          "section": "table-2",
+          "zh-CN": "顺发 / Remy发 / 雷米发"
+        },
+        {
+          "en": "Remy Hair",
+          "es": "Cabello Remy",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 413,
+          "section": "table-2",
+          "zh-CN": "Remy发"
+        },
+        {
+          "en": "Remy hair",
+          "es": "Cabello Remy / Pelo Remy",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 102,
+          "section": "3.1 头发类型 (Hair Types)",
+          "zh-CN": "顺发 / Remy发 / 雷米发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "non-remy hair",
+      "english": "Non-Remy Hair",
+      "variants": [
+        {
+          "en": "Non-Remy Hair",
+          "es": "Cabello no Remy",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 47,
+          "section": "table-1",
+          "zh-CN": "非瑞米发"
+        },
+        {
+          "en": "Non-Remy Hair",
+          "es": "Cabello no Remy",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 414,
+          "section": "table-2",
+          "zh-CN": "非Remy发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "human hair",
+      "english": "Human Hair",
+      "variants": [
+        {
+          "en": "Human Hair",
+          "es": "Cabello humano",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 51,
+          "section": "table-1",
+          "zh-CN": "真人发"
+        },
+        {
+          "en": "Human hair",
+          "es": "Cabello humano",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 388,
+          "section": "table-2",
+          "zh-CN": "人发"
+        },
+        {
+          "en": "Human hair",
+          "es": "Cabello humano",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 99,
+          "section": "3.1 头发类型 (Hair Types)",
+          "zh-CN": "人发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "synthetic hair",
+      "english": "Synthetic Hair",
+      "variants": [
+        {
+          "en": "Synthetic Hair",
+          "es": "Cabello sintético",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 52,
+          "section": "table-1",
+          "zh-CN": "化纤发"
+        },
+        {
+          "en": "Synthetic hair",
+          "es": "Pelo sintético",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 393,
+          "section": "table-2",
+          "zh-CN": "合成发 / 化纤发"
+        },
+        {
+          "en": "Synthetic hair",
+          "es": "Pelo sintético",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 103,
+          "section": "3.1 头发类型 (Hair Types)",
+          "zh-CN": "合成发 / 化纤发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "chinese virgin/remy hair",
+      "english": "Chinese virgin/remy hair",
+      "variants": [
+        {
+          "en": "Chinese virgin/remy hair",
+          "es": "Cabello chino virgen/Remy",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 55,
+          "section": "table-1",
+          "zh-CN": "中国细条辫发"
+        },
+        {
+          "en": "Chinese virgin/remy hair",
+          "es": "Cabello virgen/Remy chino",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 398,
+          "section": "table-2",
+          "zh-CN": "中国细条辫发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "double drawn hair",
+      "english": "Double Drawn Hair",
+      "variants": [
+        {
+          "en": "Double Drawn Hair",
+          "es": "Cabello de doble grosor",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 58,
+          "section": "table-1",
+          "zh-CN": "双层齐发"
+        },
+        {
+          "en": "Double Drawn Hair",
+          "es": "Cabello doble drawn",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 415,
+          "section": "table-2",
+          "zh-CN": "双层发 / 双抽发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "single drawn hair",
+      "english": "Single Drawn Hair",
+      "variants": [
+        {
+          "en": "Single Drawn Hair",
+          "es": "Cabello de grosor natural",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 59,
+          "section": "table-1",
+          "zh-CN": "单层自然发"
+        },
+        {
+          "en": "Single Drawn Hair",
+          "es": "Cabello single drawn",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 416,
+          "section": "table-2",
+          "zh-CN": "单层发 / 单抽发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "raw hair",
+      "english": "Raw Hair",
+      "variants": [
+        {
+          "en": "Raw Hair",
+          "es": "Cabello crudo",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 60,
+          "section": "table-1",
+          "zh-CN": "原生发"
+        },
+        {
+          "en": "Raw Hair",
+          "es": "Cabello crudo",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 410,
+          "section": "table-2",
+          "zh-CN": "原剪发 / 捆绑发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "ethically sourced",
+      "english": "Ethically Sourced",
+      "variants": [
+        {
+          "en": "Ethically Sourced",
+          "es": "De origen ético",
+          "category": "原材料",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 71,
+          "section": "table-1",
+          "zh-CN": "伦理采购的"
+        },
+        {
+          "en": "ethically sourced",
+          "es": "De origen ético",
+          "category": "特殊术语 (Special Terms)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 803,
+          "section": "table-2",
+          "zh-CN": "符合道德规范的来源"
+        }
+      ]
+    },
+    {
+      "normalized_english": "color ring",
+      "english": "Color Ring",
+      "variants": [
+        {
+          "en": "Color Ring",
+          "es": "Muestrario de colores en anilla",
+          "category": "工具与配件",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 72,
+          "section": "table-1",
+          "zh-CN": "色环"
+        },
+        {
+          "en": "color ring",
+          "es": "Anillo de color / Color ring",
+          "category": "工具与设备 (Tools)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 730,
+          "section": "table-2",
+          "zh-CN": "色板"
+        }
+      ]
+    },
+    {
+      "normalized_english": "color chart",
+      "english": "Color Chart",
+      "variants": [
+        {
+          "en": "Color Chart",
+          "es": "Carta de colores",
+          "category": "工具与配件",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 73,
+          "section": "table-1",
+          "zh-CN": "色卡"
+        },
+        {
+          "en": "Color chart",
+          "es": "Tabla de colores / Color ring",
+          "category": "服务流程 (Process)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 710,
+          "section": "table-2",
+          "zh-CN": "色卡"
+        },
+        {
+          "en": "Color chart",
+          "es": "Chart de colores",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 421,
+          "section": "9.3 服务流程 (Process)",
+          "zh-CN": "色卡"
+        }
+      ]
+    },
+    {
+      "normalized_english": "leave-in conditioner",
+      "english": "Leave-in Conditioner",
+      "variants": [
+        {
+          "en": "Leave-in Conditioner",
+          "es": "Acondicionador sin enjuague",
+          "category": "护理产品",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 100,
+          "section": "table-1",
+          "zh-CN": "免洗护发素"
+        },
+        {
+          "en": "Leave-in conditioner",
+          "es": "Acondicionador sin aclarado",
+          "category": "护理产品 (Care Products)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 603,
+          "section": "table-2",
+          "zh-CN": "免洗护发素"
+        },
+        {
+          "en": "Leave-in conditioner",
+          "es": "Hi Leave-in / Acondicionador sin aclarado",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 266,
+          "section": "6.3 护理产品 (Care Products)",
+          "zh-CN": "Hi免洗护发素 / 免洗护发素"
+        }
+      ]
+    },
+    {
+      "normalized_english": "split ends",
+      "english": "Split Ends",
+      "variants": [
+        {
+          "en": "Split Ends",
+          "es": "Puntas abiertas",
+          "category": "问题与解决方案",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 120,
+          "section": "table-1",
+          "zh-CN": "分叉"
+        },
+        {
+          "en": "Split Ends",
+          "es": "Puntas abiertas",
+          "category": "质量问题",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 223,
+          "section": "table-1",
+          "zh-CN": "发尾分叉"
+        }
+      ]
+    },
+    {
+      "normalized_english": "color fading",
+      "english": "Color Fading",
+      "variants": [
+        {
+          "en": "Color Fading",
+          "es": "Pérdida de color",
+          "category": "问题与解决方案",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 124,
+          "section": "table-1",
+          "zh-CN": "褪色"
+        },
+        {
+          "en": "Color fading",
+          "es": "Pérdida de color / Desvanecimiento",
+          "category": "服务类型 (Service Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 689,
+          "section": "table-2",
+          "zh-CN": "褪色"
+        }
+      ]
+    },
+    {
+      "normalized_english": "brassiness",
+      "english": "Brassiness",
+      "variants": [
+        {
+          "en": "Brassiness",
+          "es": "Reflejos cobrizos no deseados",
+          "category": "问题与解决方案",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 125,
+          "section": "table-1",
+          "zh-CN": "泛黄发铜"
+        },
+        {
+          "en": "Brassiness",
+          "es": "Tonos anaranjados",
+          "category": "质量问题",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 232,
+          "section": "table-1",
+          "zh-CN": "偏黄偏橘"
+        }
+      ]
+    },
+    {
+      "normalized_english": "non-invasive",
+      "english": "Non-invasive",
+      "variants": [
+        {
+          "en": "Non-invasive",
+          "es": "No invasivo",
+          "category": "效果描述",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 136,
+          "section": "table-1",
+          "zh-CN": "无创的 / 非侵入式的"
+        },
+        {
+          "en": "Non-invasive",
+          "es": "No invasivo",
+          "category": "特殊术语 (Special Terms)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 802,
+          "section": "table-2",
+          "zh-CN": "非侵入性的"
+        },
+        {
+          "en": "Non-invasive",
+          "es": "No invasivo",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 570,
+          "section": "14.4 特殊术语 (Special Terms)",
+          "zh-CN": "非侵入性的"
+        }
+      ]
+    },
+    {
+      "normalized_english": "soft texture",
+      "english": "Soft Texture",
+      "variants": [
+        {
+          "en": "Soft Texture",
+          "es": "Textura suave",
+          "category": "效果描述",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 144,
+          "section": "table-1",
+          "zh-CN": "柔软质感"
+        },
+        {
+          "en": "Soft Texture",
+          "es": "Textura suave",
+          "category": "头发质地 (Hair Texture)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 475,
+          "section": "table-2",
+          "zh-CN": "柔软发质"
+        }
+      ]
+    },
+    {
+      "normalized_english": "platinum blonde",
+      "english": "Platinum Blonde",
+      "variants": [
+        {
+          "en": "Platinum Blonde",
+          "es": "Rubio platino",
+          "category": "颜色与纹理",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 164,
+          "section": "table-1",
+          "zh-CN": "铂金色"
+        },
+        {
+          "en": "Platinum Blonde",
+          "es": "Rubio platino",
+          "category": "头发颜色（Hair Color）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 484,
+          "section": "table-2",
+          "zh-CN": "铂金金色"
+        }
+      ]
+    },
+    {
+      "normalized_english": "ombre",
+      "english": "Ombre",
+      "variants": [
+        {
+          "en": "Ombre",
+          "es": "Degradado",
+          "category": "颜色与纹理",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 165,
+          "section": "table-1",
+          "zh-CN": "渐变色"
+        },
+        {
+          "en": "Ombre",
+          "es": "Ombré",
+          "category": "头发颜色（Hair Color）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 500,
+          "section": "table-2",
+          "zh-CN": "渐变色"
+        }
+      ]
+    },
+    {
+      "normalized_english": "balayage",
+      "english": "Balayage",
+      "variants": [
+        {
+          "en": "Balayage",
+          "es": "Balayage",
+          "category": "颜色与纹理",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 166,
+          "section": "table-1",
+          "zh-CN": "挑染渐层"
+        },
+        {
+          "en": "Balayage",
+          "es": "Balayage",
+          "category": "头发颜色（Hair Color）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 503,
+          "section": "table-2",
+          "zh-CN": "手扫染"
+        }
+      ]
+    },
+    {
+      "normalized_english": "body wave",
+      "english": "Body Wave",
+      "variants": [
+        {
+          "en": "Body Wave",
+          "es": "Onda natural",
+          "category": "颜色与纹理",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 169,
+          "section": "table-1",
+          "zh-CN": "大波浪"
+        },
+        {
+          "en": "Body Wave",
+          "es": "Ondas body wave",
+          "category": "头发曲度（Hair Curl）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 458,
+          "section": "table-2",
+          "zh-CN": "大波浪"
+        }
+      ]
+    },
+    {
+      "normalized_english": "loose wave",
+      "english": "Loose Wave",
+      "variants": [
+        {
+          "en": "Loose Wave",
+          "es": "Onda suelta",
+          "category": "颜色与纹理",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 170,
+          "section": "table-1",
+          "zh-CN": "松散波浪"
+        },
+        {
+          "en": "Loose Wave",
+          "es": "Ondas sueltas",
+          "category": "头发曲度（Hair Curl）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 459,
+          "section": "table-2",
+          "zh-CN": "松散波浪"
+        }
+      ]
+    },
+    {
+      "normalized_english": "deep wave",
+      "english": "Deep Wave",
+      "variants": [
+        {
+          "en": "Deep Wave",
+          "es": "Onda profunda",
+          "category": "颜色与纹理",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 171,
+          "section": "table-1",
+          "zh-CN": "深波浪"
+        },
+        {
+          "en": "Deep Wave",
+          "es": "Ondas profundas",
+          "category": "头发曲度（Hair Curl）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 460,
+          "section": "table-2",
+          "zh-CN": "深波浪"
+        }
+      ]
+    },
+    {
+      "normalized_english": "water wave",
+      "english": "Water Wave",
+      "variants": [
+        {
+          "en": "Water Wave",
+          "es": "Onda al agua",
+          "category": "颜色与纹理",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 172,
+          "section": "table-1",
+          "zh-CN": "水波纹"
+        },
+        {
+          "en": "Water Wave",
+          "es": "Ondas water wave",
+          "category": "头发曲度（Hair Curl）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 461,
+          "section": "table-2",
+          "zh-CN": "水波纹"
+        }
+      ]
+    },
+    {
+      "normalized_english": "full head",
+      "english": "Full Head",
+      "variants": [
+        {
+          "en": "Full Head",
+          "es": "Cabeza completa",
+          "category": "长度与重量",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 194,
+          "section": "table-1",
+          "zh-CN": "全头用量"
+        },
+        {
+          "en": "Full head",
+          "es": "Cabeza completa",
+          "category": "脱发类型 (Alopecia Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 669,
+          "section": "table-2",
+          "zh-CN": "全头"
+        }
+      ]
+    },
+    {
+      "normalized_english": "r&d&i (research, development and innovation)",
+      "english": "R&D&I (Research, Development and Innovation)",
+      "variants": [
+        {
+          "en": "R&D&I (Research, Development and Innovation)",
+          "es": "I+D+i (Investigación, Desarrollo e Innovación)",
+          "category": "专业服务",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 216,
+          "section": "table-1",
+          "zh-CN": "研发创新"
+        },
+        {
+          "en": "R&D&I (Research, Development and Innovation)",
+          "es": "I+D+i (Investigación, Desarrollo e innovación)",
+          "category": "特殊术语 (Special Terms)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 796,
+          "section": "table-2",
+          "zh-CN": "研发与创新"
+        },
+        {
+          "en": "R&D&I (Research, Development and Innovation)",
+          "es": "I+D+i (Investigación, Desarrollo e innovación)",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 564,
+          "section": "14.4 特殊术语 (Special Terms)",
+          "zh-CN": "研发与创新"
+        }
+      ]
+    },
+    {
+      "normalized_english": "custom vs standard",
+      "english": "Custom vs Standard",
+      "variants": [
+        {
+          "en": "Custom vs Standard",
+          "es": "Personalizado vs estándar",
+          "category": "专业服务",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 217,
+          "section": "table-1",
+          "zh-CN": "定制款 vs 标准款"
+        },
+        {
+          "en": "Custom vs Standard",
+          "es": "A medida vs Estándar",
+          "category": "特殊术语 (Special Terms)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 800,
+          "section": "table-2",
+          "zh-CN": "定制vs标准"
+        },
+        {
+          "en": "Custom vs Standard",
+          "es": "A medida vs Estándar",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 568,
+          "section": "14.4 特殊术语 (Special Terms)",
+          "zh-CN": "定制vs标准"
+        }
+      ]
+    },
+    {
+      "normalized_english": "crown",
+      "english": "Crown",
+      "variants": [
+        {
+          "en": "Crown",
+          "es": "Coronilla",
+          "category": "头部区域",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 247,
+          "section": "table-1",
+          "zh-CN": "头顶区"
+        },
+        {
+          "en": "Crown",
+          "es": "Corona",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 350,
+          "section": "8.1 头部区域 (Head Areas)",
+          "zh-CN": "头顶"
+        }
+      ]
+    },
+    {
+      "normalized_english": "side part",
+      "english": "Side Part",
+      "variants": [
+        {
+          "en": "Side Part",
+          "es": "Raya lateral",
+          "category": "头部区域",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 259,
+          "section": "table-1",
+          "zh-CN": "侧分线"
+        },
+        {
+          "en": "Side Part",
+          "es": "Raya lateral",
+          "category": "工艺特点 (Construction Features)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 540,
+          "section": "table-2",
+          "zh-CN": "侧分"
+        }
+      ]
+    },
+    {
+      "normalized_english": "crown topper",
+      "english": "Crown Topper",
+      "variants": [
+        {
+          "en": "Crown Topper",
+          "es": "Topper para la coronilla",
+          "category": "主要产品类型 (Core Systems & Products)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 293,
+          "section": "table-2",
+          "zh-CN": "头顶增发片"
+        },
+        {
+          "en": "Crown Topper",
+          "es": "Topper para coronilla",
+          "category": "基底类型及构造 (Base Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 384,
+          "section": "table-2",
+          "zh-CN": "冠顶补发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "clip-in topper",
+      "english": "Clip-in Topper",
+      "variants": [
+        {
+          "en": "Clip-in Topper",
+          "es": "Topper clip-in",
+          "category": "主要产品类型 (Core Systems & Products)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 296,
+          "section": "table-2",
+          "zh-CN": "夹式头顶补发"
+        },
+        {
+          "en": "Clip-in Topper",
+          "es": "Topper clip-in",
+          "category": "基底类型及构造 (Base Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 373,
+          "section": "table-2",
+          "zh-CN": "夹式固定"
+        }
+      ]
+    },
+    {
+      "normalized_english": "hair prosthesis for men",
+      "english": "Hair prosthesis for men",
+      "variants": [
+        {
+          "en": "Hair prosthesis for men",
+          "es": "Prótesis capilares para hombre",
+          "category": "按性别分类 (By Gender)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 298,
+          "section": "table-2",
+          "zh-CN": "男士发块"
+        },
+        {
+          "en": "Hair prosthesis for men",
+          "es": "Prótesis capilares para hombre",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 31,
+          "section": "1.2 按性别分类 (By Gender)",
+          "zh-CN": "男士假发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "hair prosthesis for women",
+      "english": "Hair prosthesis for women",
+      "variants": [
+        {
+          "en": "Hair prosthesis for women",
+          "es": "Prótesis capilares para mujer",
+          "category": "按性别分类 (By Gender)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 299,
+          "section": "table-2",
+          "zh-CN": "女士发块"
+        },
+        {
+          "en": "Hair prosthesis for women",
+          "es": "Prótesis capilares para mujer",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 32,
+          "section": "1.2 按性别分类 (By Gender)",
+          "zh-CN": "女士假发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "stretch cap",
+      "english": "Stretch Cap",
+      "variants": [
+        {
+          "en": "Stretch Cap",
+          "es": "Gorra elástica",
+          "category": "基底类型及构造 (Base Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 312,
+          "section": "table-2",
+          "zh-CN": "弹力网帽"
+        },
+        {
+          "en": "Stretch Cap",
+          "es": "Gorra elástica",
+          "category": "工艺特点 (Construction Features)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 554,
+          "section": "table-2",
+          "zh-CN": "弹性网帽"
+        }
+      ]
+    },
+    {
+      "normalized_english": "french lace",
+      "english": "French Lace",
+      "variants": [
+        {
+          "en": "French Lace",
+          "es": "Encaje francés",
+          "category": "基底类型及构造 (Base Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 334,
+          "section": "table-2",
+          "zh-CN": "法式蕾丝"
+        },
+        {
+          "en": "French Lace",
+          "es": "French Lace",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 69,
+          "section": "2.2 特殊基底与技术 (Special Bases & Techniques)",
+          "zh-CN": "法国网 / 法国蕾丝"
+        }
+      ]
+    },
+    {
+      "normalized_english": "bleached knots",
+      "english": "Bleached Knots",
+      "variants": [
+        {
+          "en": "Bleached Knots",
+          "es": "Nudos decolorados",
+          "category": "基底类型及构造 (Base Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 355,
+          "section": "table-2",
+          "zh-CN": "漂结"
+        },
+        {
+          "en": "Bleached Knots",
+          "es": "Nudos decolorados",
+          "category": "植发与结扣 (Implantation & Knotting)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 511,
+          "section": "table-2",
+          "zh-CN": "漂结"
+        },
+        {
+          "en": "Bleached Knots",
+          "es": "Nudos decolorados",
+          "category": "工艺特点 (Construction Features)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 529,
+          "section": "table-2",
+          "zh-CN": "漂结"
+        },
+        {
+          "en": "Bleached knots",
+          "es": "Nudos decolorados",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 74,
+          "section": "2.2 特殊基底与技术 (Special Bases & Techniques)",
+          "zh-CN": "漂染打结处 / 漂白结"
+        }
+      ]
+    },
+    {
+      "normalized_english": "invisible knots",
+      "english": "Invisible Knots",
+      "variants": [
+        {
+          "en": "Invisible Knots",
+          "es": "Nudos invisibles",
+          "category": "基底类型及构造 (Base Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 357,
+          "section": "table-2",
+          "zh-CN": "结点隐形"
+        },
+        {
+          "en": "Invisible Knots",
+          "es": "Nudos invisibles",
+          "category": "工艺特点 (Construction Features)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 530,
+          "section": "table-2",
+          "zh-CN": "隐形结"
+        }
+      ]
+    },
+    {
+      "normalized_english": "ear tabs",
+      "english": "Ear Tabs",
+      "variants": [
+        {
+          "en": "Ear Tabs",
+          "es": "Patillas",
+          "category": "基底类型及构造 (Base Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 370,
+          "section": "table-2",
+          "zh-CN": "耳扣/耳边片"
+        },
+        {
+          "en": "ear tabs",
+          "es": "",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 59,
+          "section": "2.1 基底类型 (Base Types)",
+          "zh-CN": "耳片"
+        }
+      ]
+    },
+    {
+      "normalized_english": "european hair",
+      "english": "European hair",
+      "variants": [
+        {
+          "en": "European hair",
+          "es": "Cabello europeo",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 391,
+          "section": "table-2",
+          "zh-CN": "欧洲处女发 / 欧洲原生发"
+        },
+        {
+          "en": "European Hair",
+          "es": "Cabello europeo",
+          "category": "头发来源 (Hair Origin)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 430,
+          "section": "table-2",
+          "zh-CN": "欧洲发"
+        },
+        {
+          "en": "European hair",
+          "es": "Cabello europeo",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 111,
+          "section": "3.2 头发来源 (Hair Origin)",
+          "zh-CN": "欧洲发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "synthetic fiber",
+      "english": "Synthetic Fiber",
+      "variants": [
+        {
+          "en": "Synthetic Fiber",
+          "es": "Fibra sintética",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 402,
+          "section": "table-2",
+          "zh-CN": "合成纤维"
+        },
+        {
+          "en": "Synthetic fiber",
+          "es": "Fibra sintética",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 104,
+          "section": "3.1 头发类型 (Hair Types)",
+          "zh-CN": "合成纤维 / 化纤"
+        }
+      ]
+    },
+    {
+      "normalized_english": "single donor hair",
+      "english": "Single Donor Hair",
+      "variants": [
+        {
+          "en": "Single Donor Hair",
+          "es": "Cabello de un solo donante",
+          "category": "头发类型 (Hair Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 411,
+          "section": "table-2",
+          "zh-CN": "单一供体头发"
+        },
+        {
+          "en": "Single donor hair",
+          "es": "De un solo donante / Cabello de coleta",
+          "category": "头发来源 (Hair Origin)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 421,
+          "section": "table-2",
+          "zh-CN": "单一头颅采集发"
+        },
+        {
+          "en": "Single donor hair",
+          "es": "One head",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 114,
+          "section": "3.2 头发来源 (Hair Origin)",
+          "zh-CN": "单一头颅采集发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "light density",
+      "english": "Light density",
+      "variants": [
+        {
+          "en": "Light density",
+          "es": "Densidad ligera",
+          "category": "头发特征 (Hair Characteristics)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 437,
+          "section": "table-2",
+          "zh-CN": "低密度"
+        },
+        {
+          "en": "Light Density",
+          "es": "Densidad ligera",
+          "category": "头发密度（Hair Density）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 444,
+          "section": "table-2",
+          "zh-CN": "轻密度"
+        },
+        {
+          "en": "Light density",
+          "es": "Densidad ligera",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 126,
+          "section": "3.3 头发特征 (Hair Characteristics)",
+          "zh-CN": "低密度"
+        }
+      ]
+    },
+    {
+      "normalized_english": "natural texture",
+      "english": "Natural Texture",
+      "variants": [
+        {
+          "en": "Natural Texture",
+          "es": "Textura natural",
+          "category": "头发质地 (Hair Texture)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 469,
+          "section": "table-2",
+          "zh-CN": "自然发质"
+        },
+        {
+          "en": "Natural Texture",
+          "es": "Textura natural",
+          "category": "美学术语分类（Aesthetic Terms）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 632,
+          "section": "table-2",
+          "zh-CN": "自然质感"
+        },
+        {
+          "en": "Natural Texture",
+          "es": "Textura natural",
+          "category": "美学术语分类（Aesthetic Terms）",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 640,
+          "section": "table-2",
+          "zh-CN": "自然质感"
+        }
+      ]
+    },
+    {
+      "normalized_english": "single knot",
+      "english": "Single Knot",
+      "variants": [
+        {
+          "en": "Single Knot",
+          "es": "Nudo simple",
+          "category": "植发与结扣 (Implantation & Knotting)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 508,
+          "section": "table-2",
+          "zh-CN": "单结"
+        },
+        {
+          "en": "Single knot",
+          "es": "Nudo sencillo",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 180,
+          "section": "4.2 植发与结扣 (Implantation & Knotting)",
+          "zh-CN": "单结"
+        }
+      ]
+    },
+    {
+      "normalized_english": "injected hair",
+      "english": "Injected Hair",
+      "variants": [
+        {
+          "en": "Injected Hair",
+          "es": "Cabello inyectado",
+          "category": "植发与结扣 (Implantation & Knotting)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 513,
+          "section": "table-2",
+          "zh-CN": "注入式植发"
+        },
+        {
+          "en": "Injected Hair",
+          "es": "Cabello inyectado",
+          "category": "工艺特点 (Construction Features)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 546,
+          "section": "table-2",
+          "zh-CN": "注入式植发"
+        },
+        {
+          "en": "Injected hair",
+          "es": "Injected / Cabello inyectado",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 75,
+          "section": "2.2 特殊基底与技术 (Special Bases & Techniques)",
+          "zh-CN": "钩针注入式（无结）/ 注射式植发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "scalp protector",
+      "english": "Scalp protector",
+      "variants": [
+        {
+          "en": "Scalp protector",
+          "es": "Protector de cuero cabelludo",
+          "category": "头皮护理 (Scalp Care)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 606,
+          "section": "table-2",
+          "zh-CN": "头皮保护剂"
+        },
+        {
+          "en": "Scalp protector",
+          "es": "Scalp Protector",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 273,
+          "section": "6.4 头皮护理 (Scalp Care)",
+          "zh-CN": "头皮保护剂"
+        }
+      ]
+    },
+    {
+      "normalized_english": "fitting / application",
+      "english": "Fitting / Application",
+      "variants": [
+        {
+          "en": "Fitting / Application",
+          "es": "Fitting / Prueba",
+          "category": "服务类型 (Service Types)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 678,
+          "section": "table-2",
+          "zh-CN": "试戴 / 应用"
+        },
+        {
+          "en": "Fitting / Application",
+          "es": "Fitting",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 395,
+          "section": "9.1 服务类型 (Service Types)",
+          "zh-CN": "试戴 / 应用"
+        }
+      ]
+    },
+    {
+      "normalized_english": "order form",
+      "english": "Order form",
+      "variants": [
+        {
+          "en": "Order form",
+          "es": "Formulario de pedido",
+          "category": "服务流程 (Process)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 708,
+          "section": "table-2",
+          "zh-CN": "订单表"
+        },
+        {
+          "en": "Order form",
+          "es": "Order form",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 419,
+          "section": "9.3 服务流程 (Process)",
+          "zh-CN": "订单表"
+        }
+      ]
+    },
+    {
+      "normalized_english": "online shop",
+      "english": "Online shop",
+      "variants": [
+        {
+          "en": "Online shop",
+          "es": "Tienda online",
+          "category": "销售渠道 (Sales Channels)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 768,
+          "section": "table-2",
+          "zh-CN": "在线商店"
+        },
+        {
+          "en": "Online shop",
+          "es": "Shop online",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 503,
+          "section": "12.2 销售渠道 (Sales Channels)",
+          "zh-CN": "在线商店"
+        }
+      ]
+    },
+    {
+      "normalized_english": "hair system",
+      "english": "Hair system",
+      "variants": [
+        {
+          "en": "Hair system",
+          "es": "Prótesis capilar",
+          "category": "特殊术语 (Special Terms)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 797,
+          "section": "table-2",
+          "zh-CN": "头发系统"
+        },
+        {
+          "en": "Hair system",
+          "es": "Prótesis capilar",
+          "category": "特殊术语 (Special Terms)",
+          "source_file": "Hair Industry Knowledge.md",
+          "source_line": 798,
+          "section": "table-2",
+          "zh-CN": "假发系统"
+        },
+        {
+          "en": "Hair system",
+          "es": "Prótesis capilar",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 565,
+          "section": "14.4 特殊术语 (Special Terms)",
+          "zh-CN": "头发系统"
+        },
+        {
+          "en": "Hair system",
+          "es": "Prótesis capilar",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 566,
+          "section": "14.4 特殊术语 (Special Terms)",
+          "zh-CN": "假发系统"
+        }
+      ]
+    },
+    {
+      "normalized_english": "custom-made hair prosthesis",
+      "english": "Custom-made hair prosthesis",
+      "variants": [
+        {
+          "en": "Custom-made hair prosthesis",
+          "es": "Prótesis capilar a medida",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 9,
+          "section": "1.1 主要产品类型 (Core Systems & Products)",
+          "zh-CN": "定制补发系统 / 定制假发"
+        },
+        {
+          "en": "Custom-made hair prosthesis",
+          "es": "Prótesis capilar a medida",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 40,
+          "section": "1.3 按用途分类 (By Usage)",
+          "zh-CN": "定制假发"
+        }
+      ]
+    },
+    {
+      "normalized_english": "hi-shampoo",
+      "english": "Hi-Shampoo",
+      "variants": [
+        {
+          "en": "Hi-Shampoo",
+          "es": "Hi-Shampoo",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 263,
+          "section": "6.3 护理产品 (Care Products)",
+          "zh-CN": "Hi洗发水"
+        },
+        {
+          "en": "Hi-Shampoo",
+          "es": "",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 583,
+          "section": "附录：常见品牌与产品名称 (Brands & Products)",
+          "zh-CN": "Hi洗发水（产品名）"
+        }
+      ]
+    },
+    {
+      "normalized_english": "hi-conditioner",
+      "english": "Hi-Conditioner",
+      "variants": [
+        {
+          "en": "Hi-Conditioner",
+          "es": "Hi-Conditioner",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 265,
+          "section": "6.3 护理产品 (Care Products)",
+          "zh-CN": "Hi护发素"
+        },
+        {
+          "en": "Hi-Conditioner",
+          "es": "",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 584,
+          "section": "附录：常见品牌与产品名称 (Brands & Products)",
+          "zh-CN": "Hi护发素（产品名）"
+        }
+      ]
+    },
+    {
+      "normalized_english": "hi-peeling",
+      "english": "Hi-Peeling",
+      "variants": [
+        {
+          "en": "Hi-Peeling",
+          "es": "Hi-Peeling",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 276,
+          "section": "6.4 头皮护理 (Scalp Care)",
+          "zh-CN": "Hi去角质产品"
+        },
+        {
+          "en": "Hi-Peeling",
+          "es": "",
+          "category": "",
+          "source_file": "Hair Inspira.md",
+          "source_line": 589,
+          "section": "附录：常见品牌与产品名称 (Brands & Products)",
+          "zh-CN": "Hi去角质（产品名）"
+        }
+      ]
+    }
+  ],
+  "suspicious": [
+    {
+      "type": "semantic_mismatch",
+      "message": "Conditioner is mapped to 洗发水",
+      "entry": {
+        "en": "High-Performance Conditioner",
+        "es": "Champú de alto rendimiento",
+        "category": "护理产品 (Care Products)",
+        "source_file": "Hair Industry Knowledge.md",
+        "source_line": 600,
+        "section": "table-2",
+        "zh-CN": "高效洗发水"
+      }
+    },
+    {
+      "type": "spelling",
+      "message": "prodessional may be professional",
+      "entry": {
+        "en": "prodessional hair system brand",
+        "es": "Marca profesional de sistemas capilares",
+        "category": "专业人员 (Professionals)",
+        "source_file": "Hair Industry Knowledge.md",
+        "source_line": 706,
+        "section": "table-2",
+        "zh-CN": "专业假发品牌"
+      }
+    }
+  ]
+}

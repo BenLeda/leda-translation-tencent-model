@@ -1,0 +1,460 @@
+# 腾讯混元翻译实验（一次出译文）
+
+这个仓库只做一件事：验证「腾讯混元 Hy-MT 一次出译文」能不能替代「阿里机翻 + 术语锁定 + 润色」那条三步链路。
+
+两条线是并行的，不是替代关系：
+
+| | 阿里线（另一个仓库） | 本仓库（腾讯线） |
+| --- | --- | --- |
+| 步骤 | 机翻 → 占位符还原 → 润色模型 → 评审 | 一个 prompt 直接出译文 |
+| 术语怎么保证 | 占位符锁定，引擎看不到原词 | 术语表写进 prompt，靠模型遵守 |
+| 语气怎么保证 | 独立的润色模型 + 护栏 | 语气要求写进同一个 prompt |
+| 失败兜底 | 评审不过重译 / 退回机翻 | 目前只有超时重试 |
+
+## 这条线怎么工作
+
+`TRANSLATION_PROVIDER=hunyuan` 时，服务把中文原文、命中的术语表、语气基线拼成一个 prompt，发给混元，拿回来的就是可以直接发给客户的译文。没有占位符还原，也没有第二次模型调用。
+
+术语表和语气都写在 system prompt 里，具体措辞见 `app/hunyuan_provider.py`。为了避免重复付费，这条链路不要再开 `POLISH_ENABLED`。
+
+## 怎么配置
+
+`.env` 三行：
+
+```
+TRANSLATION_PROVIDER=hunyuan
+TRANSLATION_API_KEY=<腾讯云 API Key>
+TRANSLATION_MODEL=hunyuan-mt-7b
+```
+
+基础地址默认 `https://api.hunyuan.cloud.tencent.com/v1`，换别的地域时再用 `TRANSLATION_API_URL` 覆盖。
+
+## 怎么和阿里线横评
+
+两边必须跑同一批题、同一个温度、同样的输入：
+
+- `eval/eval_set.json`：114 条，客户来信（英/西）→ 中文，测「看得懂」
+- `eval/eval_zh.json`：30 条中文客服话术 → 英/西，测「发得对」，这条才是腾讯线的主战场
+
+命令：
+
+```bash
+./.venv/Scripts/python.exe scripts/cross_eval.py --arms aliyun_locked,aliyun_polish --cases eval/eval_zh.json
+TENCENT_API_KEY=... TENCENT_MODEL=... TENCENT_BASE_URL=... ./.venv/Scripts/python.exe scripts/cross_eval.py --arms tencent_single --cases eval/eval_zh.json
+```
+
+## 横评看八个维度
+
+| 维度 | 怎么判 | 谁判 |
+| --- | --- | --- |
+| 术语准确率 | 词库命中的术语，译文里是否出现指定译法 | 自动 |
+| 实体保真 | 数字、尺寸、SKU、链接、邮箱是否逐字保留 | 自动 |
+| 语言正确 | 目标语言是否混入中文或第三种语言 | 自动 |
+| 幻觉/增译 | 是否出现原文没有的承诺、折扣、交期 | 规则 + 人工复核 |
+| 语气达标 | 报价是否干脆、道歉是否先致歉后给方案 | 人工，30 条盲评 |
+| 延迟 | 端到端 p50 / p95，含重试 | 自动 |
+| 成本 | 每千条多少钱（按输入输出 token 计） | 自动 |
+| 稳定性 | 同一句跑 3 次，译文差异多大、失败率多少 | 自动 |
+
+判定口径：自动项用同一套脚本算，人工项抽 30 条、两个人盲评，不一致的由你定。每家跑 3 次取中位数，避免单次抖动。
+
+## 现在的状态
+
+- 代码和评测脚本已就绪，缺腾讯的 API Key 和模型名
+- 已知风险：混元对超长文本可能截断；prompt 里术语超过 40 条会挤占上下文，命中率可能下降
+- 这条线还没有兜底，混元超时或报错时请求会失败，横评时要单独统计失败率
+
+---
+
+# 假发行业多语种翻译 API
+
+面向 WhatsApp、邮箱、Facebook、Instagram 等客户消息 Agent 的无状态翻译服务，首期支持简体中文、英文和西班牙文。
+
+## 同事怎么用（3 步，不用装环境）
+
+1. 向管理员拿 **`X-API-Key`**。Key 不在仓库里，单独发送。
+2. 直接发请求。不需要 clone 代码，也不需要本地装 Python：
+
+```bash
+curl -X POST "http://104.223.73.3:8000/v1/translate" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: 你的内部Key" \
+  -d '{"text":"Does this wig have HD lace?","source_language":"auto","target_language":"zh-CN"}'
+```
+
+3. 从返回里取 `translation` 作为中文结果；`detected_language` 用于记住客户语种；`glossary_terms` 列出命中的行业术语，可用来核对译法。
+
+服务已经在团队服务器上常驻：`http://104.223.73.3:8000`，容器重启策略为 `unless-stopped`，不依赖任何人的电脑开机。仓库里的代码用于备份、本地调试和自建实例；只想调用的话，看这一节就够了。
+
+
+## 能力与边界
+
+- 客户消息自动识别语种后翻译成简体中文。
+- 中文回复翻译成调用方指定的客户语言。
+- 支持 `zh-CN`、`en`、`es` 和纯文本。
+- 保护链接、邮箱、数字、价格、尺寸和 SKU，避免模型改写关键信息。
+- 内置假发行业术语约束，优先使用词库中的标准译法。
+- 不连接聊天渠道、不生成销售回复、不发送消息、不保存客户会话。
+- 客户首次可靠语种由调用方保存；服务只返回 `detected_language` 和 `language_confidence`。
+
+## 最快启动
+
+仓库中已包含构建好的 `resources/cleaned/glossary.json`，克隆后不需要先构建词库。
+
+### 方式一：Docker Compose
+
+```powershell
+git clone https://github.com/leda-company-ai-branch/ai-auto-translate.git
+cd ai-auto-translate\wig-translation-api
+Copy-Item .env.example .env
+```
+
+编辑 `.env`，至少确认以下配置：
+
+```dotenv
+APP_ENV=development
+API_KEY=replace-with-internal-api-key
+TRANSLATION_PROVIDER=glossary_only
+```
+
+需要通用句子翻译时，从下面三种方式中选一种填写（详见「选择模型服务」）：
+
+```dotenv
+# A. OpenAI 官方
+TRANSLATION_PROVIDER=openai
+TRANSLATION_API_KEY=sk-your-openai-key
+TRANSLATION_MODEL=gpt-4.1-mini
+```
+
+```dotenv
+# B. OpenRouter
+TRANSLATION_PROVIDER=openrouter
+TRANSLATION_API_KEY=sk-or-v1-your-openrouter-key
+TRANSLATION_MODEL=openai/gpt-4.1-mini
+```
+
+```dotenv
+# C. 公司现有网关或其他 OpenAI-compatible 地址
+TRANSLATION_PROVIDER=openai_compatible
+TRANSLATION_API_URL=https://approved-provider.example/v1
+TRANSLATION_API_KEY=replace-with-provider-key
+TRANSLATION_MODEL=approved-model-name
+```
+
+然后启动：
+
+```powershell
+docker compose up --build
+```
+
+### 方式二：本地 Python
+
+```powershell
+git clone https://github.com/leda-company-ai-branch/ai-auto-translate.git
+cd ai-auto-translate\wig-translation-api
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+启动后可访问：
+
+- 健康检查：`GET http://127.0.0.1:8000/health`
+- Swagger 文档：`GET http://127.0.0.1:8000/docs`
+- OpenAPI 文件：`GET http://127.0.0.1:8000/openapi.json`
+
+`/health` 会分别返回 `glossary_ready`、`general_translation_ready` 和总体的 `translation_ready`。默认 `glossary_only` 模式下词库可查询，`translation_ready` 为 `true`；只有配置模型后 `general_translation_ready` 才会变为 `true`。
+
+## 选择模型服务：OpenAI 或 OpenRouter
+
+服务内置两家托管服务的地址预设，只需要改 `TRANSLATION_PROVIDER`、Key 和模型名，不必再填 `TRANSLATION_API_URL`。
+
+| 提供器 | 默认地址 | Key 格式 | 模型名示例 |
+| --- | --- | --- | --- |
+| `openai` | `https://api.openai.com/v1` | `sk-...` | `gpt-4.1-mini` |
+| `openrouter` | `https://openrouter.ai/api/v1` | `sk-or-v1-...` | `openai/gpt-4.1-mini` |
+| `openai_compatible` | 由 `TRANSLATION_API_URL` 指定 | 取决于网关，可为空 | 取决于网关 |
+
+### 方式 A：OpenAI 官方 API
+
+在 [OpenAI Platform](https://platform.openai.com/api-keys) 创建 Key，然后写入 `.env`：
+
+```dotenv
+TRANSLATION_PROVIDER=openai
+TRANSLATION_API_KEY=sk-your-openai-key
+TRANSLATION_MODEL=gpt-4.1-mini
+```
+
+### 方式 B：OpenRouter
+
+在 [OpenRouter Keys](https://openrouter.ai/keys) 创建 Key，然后写入 `.env`：
+
+```dotenv
+TRANSLATION_PROVIDER=openrouter
+TRANSLATION_API_KEY=sk-or-v1-your-openrouter-key
+TRANSLATION_MODEL=openai/gpt-4.1-mini
+OPENROUTER_SITE_URL=https://your-company.example
+OPENROUTER_APP_NAME=Wig Translation API
+```
+
+OpenRouter 的模型名必须带厂商前缀，且要在自己账号的模型列表中可用；可在 [模型列表](https://openrouter.ai/models) 查询。`OPENROUTER_SITE_URL` 和 `OPENROUTER_APP_NAME` 是可选的应用标识头，便于在 OpenRouter 后台区分调用来源。
+
+### 方式 C：公司网关或自建兼容接口
+
+如果公司已有统一网关（任何 OpenAI 形状的 `POST /chat/completions` 服务），用 `openai_compatible` 并显式填写 `TRANSLATION_API_URL`，例如 `https://your-gateway.example/v1`。该模式不强制要求 Key，适合内网无鉴权的兼容服务。
+
+补充说明：
+
+- 三种方式都是 OpenAI 形状的 `POST /chat/completions` 调用，切换只需改 `.env` 并重启服务。
+- `openai` 和 `openrouter` 缺少 Key 时服务仍能启动，但 `/health` 的 `general_translation_ready` 为 `false`，通用句子翻译返回 `503 translation_provider_not_configured`。
+- 默认不发送 `temperature`，以兼容不接受该参数的新模型；确需固定输出时设置 `TRANSLATION_TEMPERATURE=0`。
+- 真实 Key 只放在 `.env` 或部署平台的 Secret 中，不要提交到仓库。
+- 若返回 `502 translation_provider_http_error` 且消息为 HTTP 401，通常是 Key 失效、复制不完整，或 Key 与地址不匹配（OpenAI Key 不能用于 OpenRouter，反之亦然）。
+
+## 调用 API
+
+所有 `POST /v1/translate` 和 `POST /v1/agent/translate` 请求都要带 Key，两种写法都认：
+
+```text
+X-API-Key: wgt_live_xxx
+Authorization: Bearer wgt_live_xxx
+```
+
+不带 Key 返回 401 `missing_api_key`，带错返回 401 `invalid_api_key`。`/health` 和 `/docs` 不需要 Key。
+
+### 签发和管理 Key
+
+一个调用方一条 Key，写在 `.env` 的 `API_KEYS` 里，格式 `name:key`，逗号分隔：
+
+```text
+API_KEYS=libra:wgt_live_7f3c...,ben:wgt_live_b91d...
+```
+
+- 加一个调用方：追加一条，重启服务，不影响其他人。
+- 停掉某个调用方：删掉他那条，重启，其余 Key 仍然有效。
+- `API_KEYS` 为空 = 完全不校验。只在本机开发时这么用，对外地址必须填。
+- 旧的单个 `API_KEY` 仍然生效，等价于 `API_KEYS=default:<值>`，便于老部署平滑过渡。
+- 生成一条新 Key：`python -c "import secrets;print('wgt_live_'+secrets.token_urlsafe(24))"`
+
+### 客户消息翻译成中文
+
+```bash
+curl -X POST "http://127.0.0.1:8000/v1/translate" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: 你的内部Key" \
+  -d '{
+    "text": "¿Esta peluca tiene encaje HD?",
+    "source_language": "auto",
+    "target_language": "zh-CN"
+  }'
+```
+
+### 中文回复翻译回客户语言
+
+```bash
+curl -X POST "http://127.0.0.1:8000/v1/translate" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: 你的内部Key" \
+  -d '{
+    "text": "这款假发使用高清蕾丝。",
+    "source_language": "zh-CN",
+    "target_language": "es"
+  }'
+```
+
+### PowerShell 调用
+
+```powershell
+$headers = @{
+    "X-API-Key" = "你的内部Key"
+}
+$body = @{
+    text = "¿Esta peluca tiene encaje HD?"
+    source_language = "auto"
+    target_language = "zh-CN"
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+    -Method Post `
+    -Uri "http://127.0.0.1:8000/v1/translate" `
+    -Headers $headers `
+    -ContentType "application/json" `
+    -Body $body
+```
+
+### 响应结构
+
+```json
+{
+  "translation": "这款假发有高清蕾丝吗？",
+  "detected_language": "es",
+  "language_confidence": 0.94,
+  "target_language": "zh-CN",
+  "glossary_terms": [
+    {
+      "source": "HD lace",
+      "translation": "高清蕾丝"
+    }
+  ],
+  "warnings": [],
+  "tone": "plain",
+  "polish_applied": false,
+  "needs_human": false,
+  "review": {
+    "passed": true,
+    "needs_human": false,
+    "issues": []
+  }
+}
+```
+
+`language_confidence` 低于 `LANGUAGE_CONFIDENCE_THRESHOLD` 时会返回警告。调用方只应保存达到阈值、且属于支持语种的首次检测结果。
+
+`tone` 为 `plain` 表示这次没有做语气对齐（润色关闭、方向不支持或被守卫拦下），返回的就是机翻原文。`needs_human=true` 表示评审没通过，建议人工看一眼再发。
+
+## Agent 对接流程
+
+```text
+客户外语消息
+  -> POST /v1/translate，target_language=zh-CN
+  -> 销售 Agent 生成中文回复
+  -> POST /v1/translate，target_language=已保存的客户语言
+  -> 返回客户语言回复并交给渠道 Agent 发送
+```
+
+## 翻译质量流水线（润色 + 评审）
+
+机翻之后还有两步，都可以单独关掉：
+
+```text
+术语匹配 -> 占位符锁定 -> 机翻 -> 回填 -> [润色] -> 在线规则评审 -> 返回
+                                                   |
+                                      术语类：确定性替换后复检
+                                      语义/语种/长度：带问题重译一次
+                                      仍不通过：回退机翻原文 + needs_human
+```
+
+- **润色**（`app/polish_agent.py`）：只处理中文→英/西，只改语气不改事实。三档 tone：`direct`（报价、规格、库存、交期）、`neutral-business`（默认）、`apologetic`（投诉、延误、错发）。800ms 超时、原文超 200 字、长度增幅超 30%、丢了数字或 SKU、换了术语、多出承诺——任何一条命中就直接退回机翻并标 `tone=plain`。默认关闭（`POLISH_ENABLED=false`）。
+- **评审**（`app/review_agent.py`）：纯规则、不调模型、单条低于 10ms。查实体、术语、语种、长度比、否定、承诺、同语回显，结果放在 `review.issues`。术语漏译且源词还留在译文里时给确定性替换，其余交给重译一次或兜底。
+
+两步都不阻塞返回：润色失败退机翻，评审失败标记人工，不返回半修好的结果。
+
+## 配置项
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `APP_ENV` | `development` | 运行环境标识 |
+| `API_KEY` | 空 | 内部调用 Key；部署到共享环境时必须设置 |
+| `LANGUAGE_CONFIDENCE_THRESHOLD` | `0.80` | 是否可靠保存客户语种的阈值 |
+| `MAX_TEXT_LENGTH` | `10000` | 单次请求最大字符数 |
+| `TRANSLATION_PROVIDER` | `glossary_only` | `glossary_only`、`openai`、`openrouter` 或 `openai_compatible` |
+| `TRANSLATION_API_URL` | 空 | 模型基础地址或完整 chat-completions 地址；`openai`/`openrouter` 可留空使用内置地址 |
+| `TRANSLATION_API_KEY` | 空 | 模型服务 Key |
+| `TRANSLATION_MODEL` | 空 | 模型名称；OpenRouter 需带厂商前缀 |
+| `TRANSLATION_TIMEOUT_SECONDS` | `30` | 模型请求超时秒数 |
+| `TRANSLATION_TEMPERATURE` | 空 | 可选采样温度；留空则不发送该参数 |
+| `OPENROUTER_SITE_URL` | 空 | 可选，OpenRouter 应用来源标识 |
+| `OPENROUTER_APP_NAME` | `Wig Translation API` | 可选，OpenRouter 应用名称标识 |
+| `GLOSSARY_PATH` | `resources/cleaned/glossary.json` | 词库路径 |
+| `REVIEW_ENABLED` | `true` | 是否开启译后规则评审 |
+| `REVIEW_LENGTH_MIN` | `0.4` | 译文/原文长度比下限 |
+| `REVIEW_LENGTH_MAX` | `2.5` | 译文/原文长度比上限 |
+| `POLISH_ENABLED` | `false` | 是否开启译后语气润色（仅中文→英/西） |
+| `POLISH_MODEL` | 空 | 润色用的模型；留空则复用 `TRANSLATION_MODEL` |
+| `POLISH_TIMEOUT_SECONDS` | `0.8` | 润色超时，超时直接用机翻结果 |
+| `POLISH_MAX_CHARS` | `200` | 原文超过该长度跳过润色 |
+| `POLISH_MAX_GROWTH` | `1.30` | 润色后长度增幅上限，超过判为编造 |
+
+应用启动时会自动读取项目根目录的 `.env`，但真实进程环境变量优先。`.env` 已被 Git 忽略，不会上传；请只提交 `.env.example`。
+
+## 错误结构
+
+错误统一返回：
+
+```json
+{
+  "error": {
+    "code": "language_not_confident",
+    "message": "无法可靠识别文本语言，请传入明确的 source_language 或提供更完整文本。",
+    "request_id": "request-id"
+  }
+}
+```
+
+常见状态码：
+
+- `401`：`X-API-Key` 缺失或无效。
+- `413`：文本超过长度限制。
+- `422`：请求参数或语种不可靠。
+- `502`：模型返回无效结果，或未保留关键占位符。
+- `503`：未配置通用翻译模型，或模型暂不可用。
+- `504`：模型请求超时。
+
+## 部署给团队使用
+
+### 当前线上实例
+
+| 项目 | 值 |
+| --- | --- |
+| 服务地址 | `http://104.223.73.3:8000` |
+| 健康检查 | `GET http://104.223.73.3:8000/health` |
+| 翻译接口 | `POST http://104.223.73.3:8000/v1/translate` |
+| 鉴权 | 需要 `X-API-Key`，向管理员获取，不写入仓库 |
+| 运行方式 | Ubuntu 26.04、2 核 4 GiB、Docker Compose 常驻，容器重启策略为 `unless-stopped` |
+
+该实例目前只开 HTTP，Key 会明文经过网络，仅适合内部或受信任环境。需要长期对外共享时，应在容器前加 Caddy/Nginx 反向代理并启用 HTTPS。
+
+### 更新线上代码
+
+```bash
+ssh ubuntu@104.223.73.3 -p 50999
+cd ~/apps/wig-translation-api-repo
+git pull --ff-only
+cd wig-translation-api
+sudo docker compose up -d --build
+curl -s http://127.0.0.1:8000/health
+```
+
+服务器的 `.env` 单独维护并设为 `chmod 600`，`git pull` 不会覆盖它。
+
+### 上线检查清单
+
+1. `GET /health` 返回 `status: ok`、`glossary_ready: true`、`translation_ready: true`。
+2. 用真实模型各跑一条英文→中文、中文→英文，确认 `translation` 非空且 `glossary_terms` 命中术语。
+3. 确认不带 Key、或 Key 错误时返回 401。
+4. 确认重启策略：`sudo docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' wig-translation-api-api-1`。
+5. 同事的仓库访问权限在 GitHub 仓库 `Settings > Collaborators` 中邀请其 GitHub 账号。
+
+### 通用要求
+
+- 真实 Key 只放在 `.env` 或部署平台 Secret 中，不要提交到仓库。
+- 当前线上实例已开启鉴权，Key 只发给需要调用的人，不写进仓库和群公告。
+- 需要 HTTPS 时，在容器前加反向代理，代理到 `127.0.0.1:8000`。
+
+## 项目结构
+
+```text
+app/                      FastAPI、语种检测、术语、文本保护、模型适配
+examples/call_api.py      Python 调用示例
+resources/raw_skill/      原始行业资料与前辈 Skill
+resources/cleaned/        已构建词库（已纳入仓库）
+reports/                  词库审计结果
+scripts/build_glossary.py 从 Markdown 重建词库
+tests/                    自动化测试
+Dockerfile                容器镜像
+compose.yaml              本地/服务器容器启动配置
+```
+
+## 开发与测试
+
+```powershell
+.\\.venv\\Scripts\\python.exe scripts\\build_glossary.py
+.\\.venv\\Scripts\\python.exe -m pytest -q
+```
+
+当前测试覆盖 API 错误结构、语种检测、术语约束、文本保护、Provider 地址处理和完整翻译服务流程。
+
+## 词库说明
+
+词库从 `resources/raw_skill/resources/*.md` 构建。当前审计结果见 `reports/glossary_audit.md`：889 条主术语，829 条可直接使用，60 条需要业务确认。需要修改译法时，应修改原始 Markdown 后重新运行构建脚本，而不是手工改生成的 JSON。

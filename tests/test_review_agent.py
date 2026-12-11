@@ -1,0 +1,170 @@
+from app.review_agent import ReviewAgent, ReviewIssue
+
+
+def review(source, translated, source_language, target_language, terms=()):
+    return ReviewAgent().review(
+        source, translated, source_language, target_language, terms
+    )
+
+
+def test_clean_translation_passes():
+    result = review(
+        "这款 13x4 报价 199 美元",
+        "This 13x4 wig cap costs $199.",
+        "zh-CN",
+        "en",
+        terms=[{"source": "网帽", "translation": "wig cap"}],
+    )
+
+    assert result.passed is True
+    assert result.issues == ()
+    assert result.needs_human is False
+
+
+def test_dropped_entity_is_flagged_and_needs_human():
+    result = review(
+        "这款 13x4 报价 199 美元",
+        "This wig cap is available now.",
+        "zh-CN",
+        "en",
+    )
+
+    assert result.passed is False
+    assert "entity" in result.issue_types
+    assert result.needs_human is True
+    assert any("199" in issue.detail for issue in result.issues)
+
+
+def test_currency_rewrite_still_counts_as_preserved():
+    result = review("报价 $199", "The price is 199 USD.", "zh-CN", "en")
+
+    assert result.passed is True
+
+
+def test_untranslated_term_gets_a_deterministic_fix():
+    result = review(
+        "这款网帽的密度是多少",
+        "This 网帽 density?",
+        "zh-CN",
+        "en",
+        terms=[{"source": "网帽", "translation": "wig cap"}],
+    )
+
+    term_issues = [issue for issue in result.issues if issue.type == "term"]
+    assert len(term_issues) == 1
+    assert term_issues[0].fix == {"find": "网帽", "replace": "wig cap"}
+    assert result.needs_human is False
+
+
+def test_missing_term_without_leak_needs_human():
+    result = review(
+        "这款网帽的密度是多少",
+        "What is the density of this hat?",
+        "zh-CN",
+        "en",
+        terms=[{"source": "网帽", "translation": "wig cap"}],
+    )
+
+    term_issues = [issue for issue in result.issues if issue.type == "term"]
+    assert len(term_issues) == 1
+    assert term_issues[0].fix is None
+    assert result.needs_human is True
+
+
+def test_term_with_multiple_variants_matches_any_variant():
+    result = review(
+        "这批货是高清蕾丝",
+        "This batch uses 高清花边.",
+        "zh-CN",
+        "zh-CN",
+        terms=[{"source": "HD lace", "translation": "高清蕾丝 / 高清花边"}],
+    )
+
+    assert "term" not in result.issue_types
+
+
+def test_dropped_negation_is_semantic_issue():
+    result = review(
+        "这个价格不包含运费",
+        "This price includes shipping.",
+        "zh-CN",
+        "en",
+    )
+
+    assert "semantic" in result.issue_types
+    assert any(issue.code == "negation_lost" for issue in result.issues)
+
+
+def test_promise_added_is_flagged_and_needs_human():
+    result = review(
+        "这款有现货",
+        "This one is in stock and we guarantee free shipping.",
+        "zh-CN",
+        "en",
+    )
+
+    assert "promise" in result.issue_types
+    assert result.needs_human is True
+
+
+def test_promise_already_in_source_is_not_reported():
+    result = review(
+        "我们保证质量",
+        "We guarantee the quality of this wig.",
+        "zh-CN",
+        "en",
+    )
+
+    assert "promise" not in result.issue_types
+
+
+def test_length_ratio_out_of_range():
+    source = "这款蕾丝前网假发是十三乘四的尺寸密度一百五长度二十英寸现货可以当天发出"
+    result = review(source, "Okay.", "zh-CN", "en")
+
+    assert "length" in result.issue_types
+
+
+def test_echo_translation_is_flagged():
+    result = review("Hello there", "Hello there", "en", "zh-CN")
+
+    assert "echo" in result.issue_types
+
+
+def test_disabled_reviewer_always_passes():
+    result = ReviewAgent(enabled=False).review(
+        "这款 13x4 报价 199 美元", "nothing here", "zh-CN", "en"
+    )
+
+    assert result.passed is True
+    assert result.issues == ()
+
+
+def test_apply_term_fixes_replaces_and_drops_fixed_issue():
+    agent = ReviewAgent()
+    issue = ReviewIssue(
+        type="term",
+        code="term_untranslated",
+        detail="术语未翻译",
+        fix={"find": "网帽", "replace": "wig cap"},
+    )
+
+    text, remaining = agent.apply_term_fixes("This 网帽 is 13x4.", [issue])
+
+    assert text == "This wig cap is 13x4."
+    assert remaining == []
+
+
+def test_apply_term_fixes_keeps_issue_when_nothing_matched():
+    agent = ReviewAgent()
+    issue = ReviewIssue(
+        type="term",
+        code="term_untranslated",
+        detail="术语未翻译",
+        fix={"find": "网帽", "replace": "wig cap"},
+    )
+
+    text, remaining = agent.apply_term_fixes("This hat is 13x4.", [issue])
+
+    assert text == "This hat is 13x4."
+    assert remaining == [issue]

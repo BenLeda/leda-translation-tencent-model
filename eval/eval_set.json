@@ -1,0 +1,3321 @@
+{
+  "version": 1,
+  "seed": 20261211,
+  "stats": {
+    "total": 114,
+    "origin": {
+      "real": 99,
+      "synthetic": 15
+    },
+    "scene": {
+      "sales": 51,
+      "expansion": 19,
+      "maintenance": 10,
+      "other": 34
+    },
+    "source_language": {
+      "en": 78,
+      "es": 21,
+      "zh-CN": 15
+    },
+    "target_language": {
+      "zh-CN": 99,
+      "en": 8,
+      "es": 7
+    },
+    "with_terms": 84,
+    "with_entities": 46,
+    "source": {
+      "inbound_total": 977,
+      "candidates": 341,
+      "dropped": {
+        "too_short": 595,
+        "language_fr": 7,
+        "language_it": 3,
+        "language_unknown": 1,
+        "language_zh-CN": 6,
+        "quoted_agent_text": 2,
+        "duplicate": 17,
+        "no_latin_letters": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ev-0001",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I need a small 30% Grey 16\" wavy with a 100/120 density",
+      "expected_terms": [
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30%",
+        "16",
+        "100",
+        "120"
+      ],
+      "notes": "场景信号：density；命中术语：Density；含实体：30%、16、100、120"
+    },
+    {
+      "id": "ev-0002",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I run a small hair replacement studio in Toronto, Canada, and I am looking for a new long-term supplier for our alopecia clients. Before placing bulk orders, I always order 1 custom sample piece first to test your Virgin European hair quality and lace craftsmanship. Can we proceed with 1 sample unit for now? Thank you!\"",
+      "expected_terms": [
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        },
+        {
+          "source": "Unit",
+          "translation": "顶",
+          "variants": [
+            "顶"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1"
+      ],
+      "notes": "场景信号：bulk、sample；命中术语：Studio、Lace、Unit；含实体：1"
+    },
+    {
+      "id": "ev-0003",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello it’s James Riley from 🇬🇧 UK 🙌\nI’d like to purchase 2 x FEMALE hair systems: \nAUSTRALIAW #22 or lightest colour blond female hair system in stock, from 10inches ( largest size base possible (female toupee)\nApplication: tape / bonding \nStock Colour range:  #22 / #613 or #60\nPlease update me on your immediate shipping stock. \nI’m an old customer. \nBest \nJames",
+      "expected_terms": [
+        {
+          "source": "Toupee",
+          "translation": "男士假发片",
+          "variants": [
+            "男士假发片"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [
+        "2",
+        "22",
+        "613",
+        "60"
+      ],
+      "notes": "场景信号：size、inch、stock；命中术语：Toupee、Base；含实体：2、22、613、60"
+    },
+    {
+      "id": "ev-0004",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi, my name is AKHONA ❤️ \nI'm from Newcastle and I want to buy wholesale for my business.\n\nI want:\n 1.  1 x Straight frontal wig - 26 inch\n 2.  1 x Straight frontal wig - 24 inch\n 3.  1 x Curly frontal wig - 20 inch \n\nPlease send me:\n 1.  Your stock / wholesale price for these 3?",
+      "expected_terms": [
+        {
+          "source": "Frontal Wig",
+          "translation": "蕾丝前额假发",
+          "variants": [
+            "蕾丝前额假发"
+          ]
+        },
+        {
+          "source": "Straight",
+          "translation": "直发",
+          "variants": [
+            "直发"
+          ]
+        },
+        {
+          "source": "Curly",
+          "translation": "卷发",
+          "variants": [
+            "卷发"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1",
+        "26",
+        "2",
+        "24",
+        "3",
+        "20"
+      ],
+      "notes": "场景信号：wholesale、price、inch、stock；命中术语：Frontal Wig、Straight、Curly、Wig；含实体：1、26、2、24"
+    },
+    {
+      "id": "ev-0005",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello! I'm from Brazil and I'm interested in purchasing your HS25-V hair system.\n\nI need the following specifications:\n\n- Base size: 20 x 25 cm or larger.\n- Ultra-thin transparent skin: 0.03 mm.\n- V-loop technology throughout the entire base.\n- 100% human hair.\n- Natural curly hair.\n- Light to medium density.\n\nMy intention is to cut the large hair system into several smaller frontal hairpieces. Therefore, I need uniform hair direction and density across the entire base, with no visible knots.\n\nWhat is the price for one unit, including shipping to Brazil?\n\nDo you sell directly to individual customers?\n\nPlease send me real photos and videos of the product.\n\nThank you!",
+      "expected_terms": [
+        {
+          "source": "100% human hair",
+          "translation": "100%真人发 / 100%天然头发",
+          "variants": [
+            "100%真人发",
+            "100%天然头发"
+          ]
+        },
+        {
+          "source": "Medium density",
+          "translation": "中等密度",
+          "variants": [
+            "中等密度"
+          ]
+        },
+        {
+          "source": "Curly Hair",
+          "translation": "卷发",
+          "variants": [
+            "卷发"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Curly",
+          "translation": "卷发",
+          "variants": [
+            "卷发"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Unit",
+          "translation": "顶",
+          "variants": [
+            "顶"
+          ]
+        }
+      ],
+      "must_keep": [
+        "HS25-V",
+        "20 x 25",
+        "0.03",
+        "100%"
+      ],
+      "notes": "场景信号：size、price、density；命中术语：100% human hair、Medium density、Curly Hair、Density；含实体：HS25-V、20 x 25、0.03、100%"
+    },
+    {
+      "id": "ev-0006",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "* Base: Full Skin, 0.06 mm\n* Hair technique: Injected Skin (not V-Loop)\n* Color: 1B (natural black)\n* Hair: 100% premium Remy human hair\n* Texture: Slightly wavy, not too straight\n* Density: 130%\n* Hairstyle: Textured French Crop with forward fringe",
+      "expected_terms": [
+        {
+          "source": "Remy human hair",
+          "translation": "顺发",
+          "variants": [
+            "顺发"
+          ]
+        },
+        {
+          "source": "Natural Black",
+          "translation": "自然黑",
+          "variants": [
+            "自然黑"
+          ]
+        },
+        {
+          "source": "Technique",
+          "translation": "技巧",
+          "variants": [
+            "技巧"
+          ]
+        },
+        {
+          "source": "Straight",
+          "translation": "直发",
+          "variants": [
+            "直发"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Texture",
+          "translation": "质感",
+          "variants": [
+            "质感"
+          ]
+        },
+        {
+          "source": "Black",
+          "translation": "黑色",
+          "variants": [
+            "黑色"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [
+        "0.06",
+        "100%",
+        "130%"
+      ],
+      "notes": "场景信号：density、color；命中术语：Remy human hair、Natural Black、Technique、Straight；含实体：0.06、100%、130%"
+    },
+    {
+      "id": "ev-0007",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I run a small hair replacement studio in Toronto, Canada, and I am looking for a new long-term supplier for our alopecia clients. Before placing bulk orders, I always order 1 custom sample piece first to test your Virgin European hair quality and lace craftsmanship.",
+      "expected_terms": [
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1"
+      ],
+      "notes": "场景信号：bulk、sample；命中术语：Studio、Lace；含实体：1"
+    },
+    {
+      "id": "ev-0008",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! Thanks for your reply. I’m a former hair loss stylist at Continental Hair in Toronto, now working independently in North York. I partner with the Canadian Alopecia Areata Foundation (https://www.canaaf.org/), which is where my clients come from, so I don't have a public storefront or website yet.\nRight now, I would like to buy 1 sample kit (bases + hair swatches) along with 1 custom full-cap wig (Small size, 12\" Virgin European hair bob, #1B) to test your quality before placing regular client orders.\n• Name / Practice: Crown & Silk Hair Studio (North York, Toronto)\n• Email: <email>\nCan we proceed with pricing for the sample kit and this first custom wig? Thank you!",
+      "expected_terms": [
+        {
+          "source": "Alopecia areata",
+          "translation": "斑秃",
+          "variants": [
+            "斑秃"
+          ]
+        },
+        {
+          "source": "Hair loss",
+          "translation": "掉发 / 脱发",
+          "variants": [
+            "掉发",
+            "脱发"
+          ]
+        },
+        {
+          "source": "Stylist",
+          "translation": "造型师",
+          "variants": [
+            "造型师"
+          ]
+        },
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ]
+        },
+        {
+          "source": "Cap",
+          "translation": "发帽",
+          "variants": [
+            "发帽"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "https://www.canaaf.org/),",
+        "1",
+        "12"
+      ],
+      "notes": "场景信号：size、sample；命中术语：Alopecia areata、Hair loss、Stylist、Studio；含实体：https://www.canaaf.org/),、1、12"
+    },
+    {
+      "id": "ev-0009",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello Newtimes team,\n\nThank you for your welcome email. I'm following up on my wholesale account request of November 4th for human hair bob wigs (10-12\", natural black, 4x4/5x5 lace, 150-180% density).\n\nCould you send me your wholesale prices for 1, 10 and 30 pieces, the sample price and the shipping cost to Guadeloupe (97100)? I'm ready to order a sample as soon as I have your quote.\n\nThank you in advance,\nLaura\nElyah Beauty – www.elyahbeauty.fr",
+      "expected_terms": [
+        {
+          "source": "Natural Black",
+          "translation": "自然黑",
+          "variants": [
+            "自然黑"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Black",
+          "translation": "黑色",
+          "variants": [
+            "黑色"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [
+        "4x4",
+        "5x5",
+        "10",
+        "12",
+        "150",
+        "180%",
+        "1",
+        "30",
+        "97100"
+      ],
+      "notes": "场景信号：wholesale、price、quote、density；命中术语：Natural Black、Density、Black、Lace；含实体：4x4、5x5、10、12"
+    },
+    {
+      "id": "ev-0010",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I need a men's system 6.5*7...Straight or sligh wave and natural color..\nPlease send photos of different bases",
+      "expected_terms": [
+        {
+          "source": "Straight",
+          "translation": "直发",
+          "variants": [
+            "直发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "6.5",
+        "7"
+      ],
+      "notes": "场景信号：color；命中术语：Straight；含实体：6.5、7"
+    },
+    {
+      "id": "ev-0011",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Dear Newtimes Hair team,\n\nI just came across your page. I would like to purchase a Austrália Model 8 mm size 25 × 18 cm, curl 20-22 mm, density 130%, color #2\n\nIm based in Europe south Portugal. I also saw in your page that you operate in Spain.\n\nCould you kindly let me know the price for this item and shipping costs?\n\nKindest regards,\nMiguel Lopes",
+      "expected_terms": [
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        }
+      ],
+      "must_keep": [
+        "25 × 18",
+        "8",
+        "20",
+        "22",
+        "130%",
+        "2"
+      ],
+      "notes": "场景信号：size、price、density、color；命中术语：Density；含实体：25 × 18、8、20、22"
+    },
+    {
+      "id": "ev-0012",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, I’m interested in purchasing one men’s hair system directly from your factory.\n\nI’m looking for the following specifications:\n\n* Ultra-thin polyurethane skin base, approximately 0.03 mm\n* Full V-loop construction\n* 8×10-inch base\n* 6-inch human hair\n* Light-to-medium density, with a lighter, graduated front hairline\n* 25 mm curl\n* Slightly receded, natural-looking hairline\n* Soft, natural-moving hair without excessive stiffness or bulk\n\nCan you manufacture this exact specification?\n\nPlease provide the price for one unit, production time, shipping cost to California, and photos or videos of similar systems you’ve manufactured.\n\nThank you.",
+      "expected_terms": [
+        {
+          "source": "Front Hairline",
+          "translation": "前额发际线",
+          "variants": [
+            "前额发际线"
+          ]
+        },
+        {
+          "source": "Medium density",
+          "translation": "中等密度",
+          "variants": [
+            "中等密度"
+          ]
+        },
+        {
+          "source": "Skin Base",
+          "translation": "仿皮肤底",
+          "variants": [
+            "仿皮肤底"
+          ]
+        },
+        {
+          "source": "Hairline",
+          "translation": "发际线",
+          "variants": [
+            "发际线"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Front",
+          "translation": "前部",
+          "variants": [
+            "前部"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Unit",
+          "translation": "顶",
+          "variants": [
+            "顶"
+          ]
+        }
+      ],
+      "must_keep": [
+        "8×10",
+        "6-inch",
+        "0.03",
+        "25"
+      ],
+      "notes": "场景信号：bulk、price、inch、density；命中术语：Front Hairline、Medium density、Skin Base、Hairline；含实体：8×10、6-inch、0.03、25"
+    },
+    {
+      "id": "ev-0013",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "10 inches long hair, color #2, PU base, and cap 8x4 inches",
+      "expected_terms": [
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Cap",
+          "translation": "发帽",
+          "variants": [
+            "发帽"
+          ]
+        }
+      ],
+      "must_keep": [
+        "8x4",
+        "10",
+        "2"
+      ],
+      "notes": "场景信号：inch、color；命中术语：Base、Cap；含实体：8x4、10、2"
+    },
+    {
+      "id": "ev-0014",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Indian remy hair colour 1720 with an ash tone. My client requires a fine monofilament base with a one-inch polyethene tape band around the edge indian remy hair colour 1720 with an ash tone. Base size eight inches by ten inches. If possible could the hair at the back be eight inches long. Hair density 120 with a slight wave \nCould you please advise me of the cost and how to make payment \nBest wishes Len Clarke",
+      "expected_terms": [
+        {
+          "source": "Indian Remy Hair",
+          "translation": "印度顺发",
+          "variants": [
+            "印度顺发"
+          ]
+        },
+        {
+          "source": "Hair density",
+          "translation": "头发密度",
+          "variants": [
+            "头发密度"
+          ]
+        },
+        {
+          "source": "Monofilament",
+          "translation": "单丝网",
+          "variants": [
+            "单丝网"
+          ]
+        },
+        {
+          "source": "Slight Wave",
+          "translation": "微卷",
+          "variants": [
+            "微卷"
+          ]
+        },
+        {
+          "source": "Ash Tone",
+          "translation": "灰色调",
+          "variants": [
+            "灰色调"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1720",
+        "120"
+      ],
+      "notes": "场景信号：size、inch、density；命中术语：Indian Remy Hair、Hair density、Monofilament、Slight Wave；含实体：1720、120"
+    },
+    {
+      "id": "ev-0015",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi I’m currently looking for a manufacturer for my luxury wig brand in the US\n\nMy main requirement is a completely natural hairline and middle part with no visible black dots or knots\n\nDo you offer nano laser lace, invisible micro knots or any advanced technique that achieves this result?\n\nMy sample requirements are\n\n100% premium human hair\n26 inches\n180% density\nJet black #1\n13x6 lace\nNatural pre-plucked hairline\nInvisible knots\n\nBefore discussing prices I would like to see an unedited close up video of the hairline and middle part with the lace placed directly on your hand without makeup or concealer\n\nI’m looking for a long term wholesale relationship",
+      "expected_terms": [
+        {
+          "source": "Pre-plucked Hairline",
+          "translation": "预拔发际线",
+          "variants": [
+            "预拔发际线"
+          ]
+        },
+        {
+          "source": "Natural Hairline",
+          "translation": "自然发际线",
+          "variants": [
+            "自然发际线"
+          ]
+        },
+        {
+          "source": "Middle Part",
+          "translation": "中分",
+          "variants": [
+            "中分"
+          ]
+        },
+        {
+          "source": "26 Inches",
+          "translation": "26英寸",
+          "variants": [
+            "26英寸"
+          ]
+        },
+        {
+          "source": "Jet Black",
+          "translation": "乌黑色",
+          "variants": [
+            "乌黑色"
+          ]
+        },
+        {
+          "source": "Technique",
+          "translation": "技巧",
+          "variants": [
+            "技巧"
+          ]
+        },
+        {
+          "source": "Hairline",
+          "translation": "发际线",
+          "variants": [
+            "发际线"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Result",
+          "translation": "结果",
+          "variants": [
+            "结果"
+          ]
+        },
+        {
+          "source": "Black",
+          "translation": "黑色",
+          "variants": [
+            "黑色"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "13x6",
+        "100%",
+        "26",
+        "180%",
+        "1"
+      ],
+      "notes": "场景信号：wholesale、price、inch、density；命中术语：Pre-plucked Hairline、Natural Hairline、Middle Part、26 Inches；含实体：13x6、100%、26、180%"
+    },
+    {
+      "id": "ev-0016",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "\"Hi! Yes, I understand you are B2B . I run a small hair replacement studio in Toronto, Canada, and I am looking for a new long-term supplier for our alopecia clients. Before placing bulk orders, I always order 1 custom sample piece first to test your Virgin European hair quality and lace craftsmanship.",
+      "expected_terms": [
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1"
+      ],
+      "notes": "场景信号：bulk、sample；命中术语：Studio、Lace；含实体：1"
+    },
+    {
+      "id": "ev-0017",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello! I’m a professional barber and barbershop owner in Portugal.\n\nI’m looking for a long-term supplier of premium men’s hair systems, directly from the factory.\n\nI need 100% human hair, natural hairline, thin skin 0.06 mm or high-quality lace, with realistic density.\n\nCould you send me:\n\n* Your best wholesale prices for 1, 5 and 10 units\n* Real videos of the exact products\n* Available samples\n* Shipping costs to Portugal\n* Details about hair quality and expected durability\n\nMy target price is €30–60 per unit, depending on quality.\n\nThank you!",
+      "expected_terms": [
+        {
+          "source": "Natural Hairline",
+          "translation": "自然发际线",
+          "variants": [
+            "自然发际线"
+          ]
+        },
+        {
+          "source": "100% human hair",
+          "translation": "100%真人发 / 100%天然头发",
+          "variants": [
+            "100%真人发",
+            "100%天然头发"
+          ]
+        },
+        {
+          "source": "Durability",
+          "translation": "耐久性 / 耐用性",
+          "variants": [
+            "耐久性",
+            "耐用性"
+          ]
+        },
+        {
+          "source": "Thin skin",
+          "translation": "薄仿皮",
+          "variants": [
+            "薄仿皮"
+          ]
+        },
+        {
+          "source": "Hairline",
+          "translation": "发际线",
+          "variants": [
+            "发际线"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        },
+        {
+          "source": "Unit",
+          "translation": "顶",
+          "variants": [
+            "顶"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100%",
+        "0.06",
+        "1",
+        "5",
+        "10",
+        "€30",
+        "60"
+      ],
+      "notes": "场景信号：wholesale、price、density、available；命中术语：Natural Hairline、100% human hair、Durability、Thin skin；含实体：100%、0.06、1、5"
+    },
+    {
+      "id": "ev-0018",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello! I want to purchase one original Newtimes Hair REGAL N6 customized hair system.\n\nMy exact specifications are:\n\n* French lace front and top\n* Clear PU sides and back\n* 80% front density\n* 90% top density\n* Graduated hairline with slight temple recession\n* Small bleached front knots\n* 100% Remy human hair\n* Color #1B\n* Natural 30mm wave\n\nI practice sports regularly and need a breathable, realistic hair system with visible scalp.\n\nPlease send me real close-up videos, the expected lifespan, customization time and your best price, including shipping to Brazil.\n\nCan you create an Alibaba Trade Assurance order for one customized piece?",
+      "expected_terms": [
+        {
+          "source": "Remy human hair",
+          "translation": "顺发",
+          "variants": [
+            "顺发"
+          ]
+        },
+        {
+          "source": "Breathable",
+          "translation": "透气的",
+          "variants": [
+            "透气的"
+          ]
+        },
+        {
+          "source": "Lace Front",
+          "translation": "前额蕾丝",
+          "variants": [
+            "前额蕾丝"
+          ]
+        },
+        {
+          "source": "Bleached",
+          "translation": "漂白的",
+          "variants": [
+            "漂白的"
+          ]
+        },
+        {
+          "source": "Hairline",
+          "translation": "发际线",
+          "variants": [
+            "发际线"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Sports",
+          "translation": "运动",
+          "variants": [
+            "运动"
+          ]
+        },
+        {
+          "source": "Temple",
+          "translation": "鬓角",
+          "variants": [
+            "鬓角"
+          ]
+        },
+        {
+          "source": "Front",
+          "translation": "前部",
+          "variants": [
+            "前部"
+          ]
+        },
+        {
+          "source": "Scalp",
+          "translation": "头皮",
+          "variants": [
+            "头皮"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [
+        "80%",
+        "90%",
+        "100%"
+      ],
+      "notes": "场景信号：price、density、color；命中术语：Remy human hair、Breathable、Lace Front、Bleached；含实体：80%、90%、100%"
+    },
+    {
+      "id": "ev-0019",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi Niiki, we have a new request from a client: a full thin skin wig (full cap, 100% PU/thin skin base, no lace), long straight human hair, 16\"-20\". Do you make this? Please send:\n1) price for 16\", 18\", 20\"\n2) hair origin (European/Chinese/Indian)\n3) skin thickness and density\n4) cap sizes available (we need about 22-22.5\")\n5) stock or production time\n6) inside photos of the base\nThank you!",
+      "expected_terms": [
+        {
+          "source": "Skin Base",
+          "translation": "仿皮肤底",
+          "variants": [
+            "仿皮肤底"
+          ]
+        },
+        {
+          "source": "Thickness",
+          "translation": "粗细度 / 粗细",
+          "variants": [
+            "粗细度",
+            "粗细"
+          ]
+        },
+        {
+          "source": "Thin skin",
+          "translation": "薄仿皮",
+          "variants": [
+            "薄仿皮"
+          ]
+        },
+        {
+          "source": "Straight",
+          "translation": "直发",
+          "variants": [
+            "直发"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        },
+        {
+          "source": "Cap",
+          "translation": "发帽",
+          "variants": [
+            "发帽"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100%",
+        "16",
+        "20",
+        "1",
+        "18",
+        "2",
+        "3",
+        "4",
+        "22",
+        "22.5",
+        "5",
+        "6"
+      ],
+      "notes": "场景信号：size、price、density、stock；命中术语：Skin Base、Thickness、Thin skin、Straight；含实体：100%、16、20、1"
+    },
+    {
+      "id": "ev-0020",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! I'm Samy, founder of Rosa Bella (https://rosa-bella.com), a hair topper brand 👋 We currently do around 10 orders per day and we're expanding to several markets: we've started selling in Australia, the UK and Germany. I'm looking for a fulfillment partner and would love to work with you. Roughly how much would you charge per piece? Do you have a Shopify integration to process my orders? For invoicing, I'd like to pay before each order at the beginning, then weekly invoices once we're more established. Thanks!",
+      "expected_terms": [
+        {
+          "source": "Hair Topper",
+          "translation": "头顶补发片",
+          "variants": [
+            "头顶补发片"
+          ]
+        },
+        {
+          "source": "Integration",
+          "translation": "整合",
+          "variants": [
+            "整合"
+          ]
+        }
+      ],
+      "must_keep": [
+        "https://rosa-bella.com),",
+        "10"
+      ],
+      "notes": "场景信号：how much；命中术语：Hair Topper、Integration；含实体：https://rosa-bella.com),、10"
+    },
+    {
+      "id": "ev-0021",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! Hope you're doing well.\n\nI'm reaching out to see if you're currently interested in guest posting opportunities to improve your website's SEO and build quality backlinks.\n\nI have access to websites in different niches and can help you with guest post placements at affordable prices.\n\nWould you be interested in seeing the available websites and their details?\n\nThanks!",
+      "expected_terms": [
+        {
+          "source": "Affordable",
+          "translation": "可负担的",
+          "variants": [
+            "可负担的"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：price、available；命中术语：Affordable"
+    },
+    {
+      "id": "ev-0022",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Are there any full-lace French-base hairpieces available?",
+      "expected_terms": [
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：available；命中术语：Base、Lace"
+    },
+    {
+      "id": "ev-0023",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello dear my name is Alanda \nI’m a beginner wig influencer but very consistent and motivated. I’d love the opportunity to collaborate with your brand and create authentic content and bring more views and sale \nWould you be open to sending a free sample?\nIn exchange for a review",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：exchange、influencer、sample；命中术语：Wig"
+    },
+    {
+      "id": "ev-0024",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Do you have a medical wig catalog? And can you do synthetic medical wigs?",
+      "expected_terms": [
+        {
+          "source": "Medical Wig",
+          "translation": "医疗假发",
+          "variants": [
+            "医疗假发"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：catalog、catalog；命中术语：Medical Wig、Wig"
+    },
+    {
+      "id": "ev-0025",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! How are you? 😊\n\nThis is  Iris from Guangzhou Botai company, a wig manufacturer based in China.\n\nWe specialize in both synthetic wigs and human hair wigs. We offer a wide range of styles with competitive factory prices, and we support both small and bulk orders.\n\nI came across your business online and thought our products might be a good fit for your store.\n\nAre you currently looking for new wig suppliers?\n\nI'd be happy to share some of our popular styles with you!",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：bulk、price；命中术语：Wig"
+    },
+    {
+      "id": "ev-0026",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I want a natural hairpiece with curly hair. Do you have any available?",
+      "expected_terms": [
+        {
+          "source": "Curly Hair",
+          "translation": "卷发",
+          "variants": [
+            "卷发"
+          ]
+        },
+        {
+          "source": "Hairpiece",
+          "translation": "发片 / 发块",
+          "variants": [
+            "发片",
+            "发块"
+          ]
+        },
+        {
+          "source": "Curly",
+          "translation": "卷发",
+          "variants": [
+            "卷发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：available；命中术语：Curly Hair、Hairpiece、Curly"
+    },
+    {
+      "id": "ev-0027",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello! I’m interested in selling your products in Argentina. I own a hair and scalp treatment center and would like to offer your hair systems to my clients.\n\nCould you please send me information about your products, wholesale prices, and shipping to Argentina? I’d also like to know about any contraindications, possible skin reactions to the adhesives, and situations in which wearing a hair system is not recommended.",
+      "expected_terms": [
+        {
+          "source": "Scalp",
+          "translation": "头皮",
+          "variants": [
+            "头皮"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：wholesale、price；命中术语：Scalp"
+    },
+    {
+      "id": "ev-0028",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "@<order-id> Let me confirm, so u need length options and base size options APIs both right?",
+      "expected_terms": [
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：size；命中术语：Base"
+    },
+    {
+      "id": "ev-0029",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "We currently offer extension install in our salon, however, we've been purchasing from various websites such as Bombay hair extensions and babe hair extensions. Would love to have an in-house brand as well as a website where others can purchase from us to be installed at our salon or another salon.  I'm looking to not have a lot of stock in my salon as it is a large overhead cost as well as troublesome for us to be shipping for each order",
+      "expected_terms": [
+        {
+          "source": "Hair extensions",
+          "translation": "接发",
+          "variants": [
+            "接发"
+          ]
+        },
+        {
+          "source": "Install",
+          "translation": "佩戴",
+          "variants": [
+            "佩戴"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：stock；命中术语：Hair extensions、Install"
+    },
+    {
+      "id": "ev-0030",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Also the topper (silk base ) we let them come from Vietnam good hair Virgen Remy but again no stock and people do t want to wait 🤝",
+      "expected_terms": [
+        {
+          "source": "Silk Base",
+          "translation": "真丝底",
+          "variants": [
+            "真丝底"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：stock；命中术语：Silk Base、Base"
+    },
+    {
+      "id": "ev-0031",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Thank you. First we need the written quotation (price per 100 g for single and double drawn, U-tip 22 inch / 55 cm, 1 g per strand, shipping to Naples and 100 g sample cost). After we receive it, we can talk with your colleague. Please send the quotation here or to <email> Thank you.",
+      "expected_terms": [],
+      "must_keep": [
+        "100",
+        "22",
+        "55",
+        "1"
+      ],
+      "notes": "场景信号：price、inch、sample；含实体：100、22、55、1"
+    },
+    {
+      "id": "ev-0032",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I’m  a hairstylist in New York starting your own premium extension company. Im interested in:\n100% virgin human hair.\nGenius Wefts.\nFully aligned, intact cuticles.\nThe highest quality available.\nWith my  own brand name, logo and packaging.\nA professional color ring.\nSamples before committing to a large order.",
+      "expected_terms": [],
+      "must_keep": [
+        "100%"
+      ],
+      "notes": "场景信号：color、available、sample；含实体：100%"
+    },
+    {
+      "id": "ev-0033",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Paid Sample one\n0.12 mm\nPoly\nAs shown in \nAbove video",
+      "expected_terms": [],
+      "must_keep": [
+        "0.12"
+      ],
+      "notes": "场景信号：sample；含实体：0.12"
+    },
+    {
+      "id": "ev-0034",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello. This is John from PK Walsh in Norwood Ma. I ordered a Kalani color 4 that was to be shipped from California 2 day air. Did it ship. Was supposed to receive today. 12/10. If it wasn’t shipped can it be shipped next day so I can receive Friday 12/11?",
+      "expected_terms": [],
+      "must_keep": [
+        "4",
+        "2",
+        "12",
+        "10",
+        "11"
+      ],
+      "notes": "场景信号：color；含实体：4、2、12、10"
+    },
+    {
+      "id": "ev-0035",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Hola, soy de Chile. Quiero precio mayorista para Skin Weft / Invisible Tape Inyectada, 100% Remy human hair, 20-22 pulgadas, color 1B / 2, 40 piezas (100g). ¿Me mandas precio, envío DHL a Chile y foto/video real?",
+      "expected_terms": [
+        {
+          "source": "22 pulgadas",
+          "translation": "22英寸",
+          "variants": [
+            "22英寸"
+          ]
+        },
+        {
+          "source": "Precio",
+          "translation": "价格",
+          "variants": [
+            "价格"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100%",
+        "20",
+        "22",
+        "2",
+        "40"
+      ],
+      "notes": "场景信号：mayorista、color、precio；命中术语：22 pulgadas、Precio；含实体：100%、20、22、2"
+    },
+    {
+      "id": "ev-0036",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Hola,yo las coloco y claro,es reventa,pero me avisas interesan  algunos modelos de sus prótesis y claro que necesito tanto calidad como buen precio.",
+      "expected_terms": [
+        {
+          "source": "Precio",
+          "translation": "价格",
+          "variants": [
+            "价格"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：reventa、precio；命中术语：Precio"
+    },
+    {
+      "id": "ev-0037",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Cuál es el precio y necesito fotos e información de cómo poder hacer para obtenerlo aquí en Malabo.\nPor solo hablo español",
+      "expected_terms": [
+        {
+          "source": "Precio",
+          "translation": "价格",
+          "variants": [
+            "价格"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：precio；命中术语：Precio"
+    },
+    {
+      "id": "ev-0038",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Necesito el precio o dirección para vicitarlos en persona en la angles",
+      "expected_terms": [
+        {
+          "source": "Precio",
+          "translation": "价格",
+          "variants": [
+            "价格"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：precio；命中术语：Precio"
+    },
+    {
+      "id": "ev-0039",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Hola les envié los datos para información de precios de las prótesis capilar, soy estelista y tengo peluquería, quisiera saber como funciona y poner en contacto gracias",
+      "expected_terms": [
+        {
+          "source": "Prótesis capilar",
+          "translation": "补发系统 / 假发片 / 假发系统",
+          "variants": [
+            "补发系统",
+            "假发片",
+            "假发系统"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：precio；命中术语：Prótesis capilar"
+    },
+    {
+      "id": "ev-0040",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Hola buenas tardes, quería saber si me podéis enviar catálogo para compra por mayor",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：catálog"
+    },
+    {
+      "id": "ev-0041",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Quisiera el catálogo para saber los margenes.",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：catálog"
+    },
+    {
+      "id": "ev-0042",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "¡Hola! Quisiera recibir información sobre el catálogo de prótesis capilares.",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：catálog"
+    },
+    {
+      "id": "ev-0043",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Puede enviarme la lista de precios al por mayor?",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：al por mayor、precio"
+    },
+    {
+      "id": "ev-0044",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Me pueden ayudar con un catalogo para ver modelos y precios",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：catalog、precio、catalog"
+    },
+    {
+      "id": "ev-0045",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "hola yo soy un particulas megustaria que me mandarais un catalogo con precios pa particulares y saber si pudo comprar la pieza directa mente y si pudiera ser con el pelo ya cortado o mandarme siteneis profesionales por badajoz gracias",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：catalog、precio、catalog"
+    },
+    {
+      "id": "ev-0046",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, I’m starting my own hair business called EveLuxe Hair. I’m looking for a reliable wholesale supplier of 100% human hair wigs and bundles. I would like to know your wholesale prices, minimum order quantity, and whether you offer private labeling with my business logo. Can you send me your catalog and pictures of your hair? Thank you!",
+      "expected_terms": [
+        {
+          "source": "100% human hair",
+          "translation": "100%真人发 / 100%天然头发",
+          "variants": [
+            "100%真人发",
+            "100%天然头发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100%"
+      ],
+      "notes": "场景信号：wholesale、private label、price、catalog；命中术语：100% human hair；含实体：100%"
+    },
+    {
+      "id": "ev-0047",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I'm reselling them under my own brand, Elyah Beauty – an online wig shop based in Guadeloupe (French Caribbean), selling to customers in Guadeloupe and mainland France.\n\nI'm also interested in private label (tags/packaging) later on.\n\nCould you please forward my request to your sales team? I need:\n- Wholesale price for 10\" and 12\" bob, natural black, 4x4 or 5x5 transparent lace, 150-180% density – for 1, 10 and 30 pieces\n- Sample price\n- Shipping cost and delivery time to Basse-Terre 97100, Guadeloupe (for 1 sample and for 10 wigs)\n\nThank you!\nLaura – Elyah Beauty",
+      "expected_terms": [
+        {
+          "source": "Transparent Lace",
+          "translation": "透明蕾丝",
+          "variants": [
+            "透明蕾丝"
+          ]
+        },
+        {
+          "source": "Natural Black",
+          "translation": "自然黑",
+          "variants": [
+            "自然黑"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Black",
+          "translation": "黑色",
+          "variants": [
+            "黑色"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "4x4",
+        "5x5",
+        "10",
+        "12",
+        "150",
+        "180%",
+        "1",
+        "30",
+        "97100"
+      ],
+      "notes": "场景信号：wholesale、private label、price、density；命中术语：Transparent Lace、Natural Black、Density、Black；含实体：4x4、5x5、10、12"
+    },
+    {
+      "id": "ev-0048",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello! My name is Jolisia (Jojo). I’m a content creator and CEO of Barbie’s Boutique LLC, as well as the founder of Jojo’s Journal. I’m interested in collaborating with your brand through wig reviews, unboxings, installations, and promotional TikTok content. I currently have 822 followers, with one video reaching over 19K views. Could you please connect me with your influencer or brand partnership team? Thank you! 💕",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "822"
+      ],
+      "notes": "场景信号：tiktok、creator、influencer、partnership；命中术语：Wig；含实体：822"
+    },
+    {
+      "id": "ev-0049",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Can you send me your wholesale price list for standard and custom medical wigs, including 12–24 inch lengths, 150% and 180% density, shipping costs and custom production times? I would also like to know if you provide product and cap photos for resellers to use on their websites.",
+      "expected_terms": [
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "Cap",
+          "translation": "发帽",
+          "variants": [
+            "发帽"
+          ]
+        }
+      ],
+      "must_keep": [
+        "12",
+        "24",
+        "150%",
+        "180%"
+      ],
+      "notes": "场景信号：wholesale、reseller、price、inch；命中术语：Density、Cap；含实体：12、24、150%、180%"
+    },
+    {
+      "id": "ev-0050",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! I'm Manny from TPWK, a new hair replacement studio in Singapore. I'm looking for a long-term supplier for men's hair systems (thin skin, lace and hybrid bases). Could you send me:\n\t1.\tYour wholesale price list\n\t2.\tMOQ and lead time for stock vs custom orders\n\t3.\tSample policy and shipping cost to Singapore\nI'll also be in China in February and would love to visit your factory. Thanks!",
+      "expected_terms": [
+        {
+          "source": "Men's hair systems",
+          "translation": "男士假发系统",
+          "variants": [
+            "男士假发系统"
+          ]
+        },
+        {
+          "source": "Thin skin",
+          "translation": "薄仿皮",
+          "variants": [
+            "薄仿皮"
+          ]
+        },
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1",
+        "2",
+        "3"
+      ],
+      "notes": "场景信号：wholesale、moq、price、stock；命中术语：Men's hair systems、Thin skin、Studio、Lace；含实体：1、2、3"
+    },
+    {
+      "id": "ev-0051",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, thank you for connecting me with your sales team.\n\nI am the owner of VIP HAIR SUPER BD, a manufacturer and wholesale supplier of men's hair replacement systems in Bangladesh.\n\nWe manufacture 100% original human hair systems, including Mono Base, Australia, Mirage, All Skin, Full Lace, and Silk Base.\n\nWe are interested in building a long-term wholesale business partnership with your company. We can offer competitive factory prices, handmade products, and sample orders.\n\nPlease let me know if your company is interested in working with us.\n\nThank you!",
+      "expected_terms": [
+        {
+          "source": "Full Lace",
+          "translation": "全蕾丝",
+          "variants": [
+            "全蕾丝"
+          ]
+        },
+        {
+          "source": "Silk Base",
+          "translation": "真丝底",
+          "variants": [
+            "真丝底"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100%"
+      ],
+      "notes": "场景信号：wholesale、partnership、price、sample；命中术语：Full Lace、Silk Base、Base、Lace；含实体：100%"
+    },
+    {
+      "id": "ev-0052",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hey! 💕 I’m reaching out because I would love the opportunity to collaborate with your company by reviewing one of your wigs. I create beauty and hair-related content on TikTok and would love to showcase your products through an honest, detailed review, including the quality, lace, installation, and overall experience.\n\nI’m looking forward to growing as a beauty content creator and building long-term relationships with brands. I would love to work with your company and help bring more exposure to your products. Thank you for considering me! 💗",
+      "expected_terms": [
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：tiktok、creator、showcase、talla；命中术语：Lace"
+    },
+    {
+      "id": "ev-0053",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello,\n\nI am looking for a reliable supplier to work with on a long-term basis.\n\nI am starting my own wig business in France and I am interested in building a serious business partnership with your company.\n\nI would like to know your wholesale prices, product quality, available collections and shipping conditions to France.\n\nIf your products meet my expectations, I would like to place regular orders and develop a long-term collaboration with you.\n\nCould you please send me your catalogue and business details?\n\nThank you. I look forward to working with you.",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：wholesale、collaboration、partnership、price；命中术语：Wig"
+    },
+    {
+      "id": "ev-0054",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello! My name is Gabriella, and I’m a beauty and hair content creator on TikTok and Instagram.\n\nI’m reaching out because I would love the opportunity to collaborate with your brand through gifted wig partnerships or PR packages.\n\nI enjoy creating hair transformations, wig reviews, unboxing videos, and styling content. I would love to showcase your products on my social media platforms and help introduce your brand to my audience.\nMy socials are listed below\nTiktok:@imgabbylovee, @gabriellaalovee\nInstagram:@luvlygabbyy\nThank you! 💗",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：tiktok、creator、gifted、partnership；命中术语：Wig"
+    },
+    {
+      "id": "ev-0055",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello,\n\nThank you for your response.\n\nI am currently preparing to launch my own luxury hair business in France, specializing in 100% virgin human hair wigs, bundles, closures and frontals.\n\nMy business is currently in the preparation stage, so I do not yet have a physical salon, registered business license or official website.\n\nI am very interested in working with Newtimes Hair as a wholesale supplier and would like to know if you accept new businesses and startups.\n\nCould you please let me know if there is another way to open a wholesale account or purchase samples before placing larger orders?\n\nThank you for your understanding.\n\nBest regards",
+      "expected_terms": [],
+      "must_keep": [
+        "100%"
+      ],
+      "notes": "场景信号：wholesale、business license、sample；含实体：100%"
+    },
+    {
+      "id": "ev-0056",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello,\n\nI am Anwar from Egypt. I am interested in wholesale human hair wigs and synthetic wigs from your factory.\n\nPlease send me:\n1. Catalog / Price list\n2. MOQ (Minimum Order Quantity)\n3. FOB price to Egypt / Cairo\n4. Shipping time\n\nThank you very much.\nBest regards,",
+      "expected_terms": [],
+      "must_keep": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "notes": "场景信号：wholesale、moq、price、catalog；含实体：1、2、3、4"
+    },
+    {
+      "id": "ev-0057",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Thank you so much, dear! 💗 I truly appreciate you connecting me with someone from your sales team.\n\nI look forward to speaking with them and learning more about any potential gifted collaborations, PR opportunities, or brand ambassador partnerships.\n\nI’m very excited about the possibility of working together and showcasing your beautiful wigs to my audience! I’m also happy to cover the shipping fee for a gifted collaboration.\n\nThank you again for your help! 💕",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：gifted、collaboration、partnership"
+    },
+    {
+      "id": "ev-0058",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "My brand is LEVORA HAIR based in New Jersey USA. We are currently in the process of launching and selecting our manufacturers before going live\n\nAt this stage I’m looking to purchase samples to test the quality before committing to wholesale orders and a long term partnership\n\nWould you be able to work with a new business?",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：wholesale、partnership、sample"
+    },
+    {
+      "id": "ev-0059",
+      "origin": "real",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Thank you! I’ll wait for your sales colleague to contact me.\n\nI’m looking for a long-term partnership as a professional barber in Portugal.\n\nMy priority is premium-quality men’s hair systems at competitive factory prices, with the possibility of regular wholesale orders.\n\nI’d like to start with a sample to evaluate the quality before placing larger orders.\n\nLooking forward to hearing from your team!",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：wholesale、partnership、price、sample"
+    },
+    {
+      "id": "ev-0060",
+      "origin": "real",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I ordered a wig on 11/18/26 paid $131 for the pixie mix grey. I received a message that it was delivered. That is a fraudulent message because it was never delivered. None of my neighbors have it so it never came.\nChecking in with the BBC concerning BAISI wigs you have had several complaints even this month.\nI am requesting a full refund of the $ 131.\nI will give you 24 hours to respond then I will go to my bank for fraudulent activities",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "11",
+        "18",
+        "26",
+        "$131",
+        "$ 131",
+        "24"
+      ],
+      "notes": "场景信号：refund、complaint；命中术语：Wig；含实体：11、18、26、$131"
+    },
+    {
+      "id": "ev-0061",
+      "origin": "real",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, I am looking for the tracking number for order #716382 under the email <email> I never received the shipping info. Thank you",
+      "expected_terms": [],
+      "must_keep": [
+        "716382"
+      ],
+      "notes": "场景信号：tracking、never received；含实体：716382"
+    },
+    {
+      "id": "ev-0062",
+      "origin": "real",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hey my name  is Christiana \nI bought hair from cynosure hair  and I want an exchange, am one of your old customers \nMy email  address is <email> \nPlease get back to me to know  how to return it for exchange \nThank you\nChristiana Odinkemelu",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：return、exchange"
+    },
+    {
+      "id": "ev-0063",
+      "origin": "real",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Good evening I would like to check on my refund status. Tracking number <order-id>",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：tracking、refund"
+    },
+    {
+      "id": "ev-0064",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I am testing 1 unit first; if the quality is good, I will order 5–10 units next.",
+      "expected_terms": [
+        {
+          "source": "Unit",
+          "translation": "顶",
+          "variants": [
+            "顶"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1",
+        "5",
+        "10"
+      ],
+      "notes": "命中术语：Unit；含实体：1、5、10"
+    },
+    {
+      "id": "ev-0065",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "https://www.newtimeshair.com/inseu-injected-thin-skin-hairpiece-with-european-virgin-hair-wholesale/?utm_source=chatgpt.com",
+      "expected_terms": [
+        {
+          "source": "Hairpiece",
+          "translation": "发片 / 发块",
+          "variants": [
+            "发片",
+            "发块"
+          ]
+        }
+      ],
+      "must_keep": [
+        "https://www.newtimeshair.com/inseu-injected-thin-skin-hairpiece-with-european-virgin-hair-wholesale/?utm_source=chatgpt.com"
+      ],
+      "notes": "场景信号：wholesale；命中术语：Hairpiece；含实体：https://www.newtimeshair.com/inseu-injected-thin-skin-hairpiece-with-european-virgin-hair-wholesale/?utm_source=chatgpt.com"
+    },
+    {
+      "id": "ev-0066",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Miss flawless straight hair \n24\" x 20 pcs\n26\" x20 pcs\n28\" x20 pcs\n30\"x20 pcs",
+      "expected_terms": [
+        {
+          "source": "Straight Hair",
+          "translation": "直发",
+          "variants": [
+            "直发"
+          ]
+        },
+        {
+          "source": "Straight",
+          "translation": "直发",
+          "variants": [
+            "直发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "24",
+        "20",
+        "26",
+        "28",
+        "30"
+      ],
+      "notes": "命中术语：Straight Hair、Straight；含实体：24、20、26、28"
+    },
+    {
+      "id": "ev-0067",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! My email address is <email> My business is JF SKINHAIR, a hair and scalp care center in Ramos Mejía, Buenos Aires, Argentina. Thank you!",
+      "expected_terms": [
+        {
+          "source": "Scalp",
+          "translation": "头皮",
+          "variants": [
+            "头皮"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Scalp"
+    },
+    {
+      "id": "ev-0068",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi I have had a client ask me about a wig, I don’t know a lot about them. \nShe has very fine hair and a small head, she only wants shoulder length and it needs to be breathable? Could you advise me please? Many thanks  🙏",
+      "expected_terms": [
+        {
+          "source": "Breathable",
+          "translation": "透气的",
+          "variants": [
+            "透气的"
+          ]
+        },
+        {
+          "source": "Needs",
+          "translation": "需求",
+          "variants": [
+            "需求"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Breathable、Needs、Wig"
+    },
+    {
+      "id": "ev-0069",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Io lavoro solo su appuntamento, è uno studio privato, però tratto protesi e infoltimenti per migliorare l'immagine dei miei clienti e quindi se il vostro prodotto andasse bene potrei acquistare direttamente da voi",
+      "expected_terms": [
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Studio"
+    },
+    {
+      "id": "ev-0070",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I also need to know if you are able to design them with kinky straight or yaki straight human hair",
+      "expected_terms": [
+        {
+          "source": "Straight",
+          "translation": "直发",
+          "variants": [
+            "直发"
+          ]
+        },
+        {
+          "source": "Design",
+          "translation": "设计",
+          "variants": [
+            "设计"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Straight、Design"
+    },
+    {
+      "id": "ev-0071",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi,\nI wanted to know what types of women hair extensions do you make",
+      "expected_terms": [
+        {
+          "source": "Hair extensions",
+          "translation": "接发",
+          "variants": [
+            "接发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Hair extensions"
+    },
+    {
+      "id": "ev-0072",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "No, sorry. French lace with mono or Swiss with mono.",
+      "expected_terms": [
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Lace"
+    },
+    {
+      "id": "ev-0073",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "But I want vietnmese hair but good lace from China",
+      "expected_terms": [
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Lace"
+    },
+    {
+      "id": "ev-0074",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "How long can hair extensions last with proper care?",
+      "expected_terms": [
+        {
+          "source": "Hair extensions",
+          "translation": "接发",
+          "variants": [
+            "接发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Hair extensions"
+    },
+    {
+      "id": "ev-0075",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, I have a client interested in purchasing a hair unit",
+      "expected_terms": [
+        {
+          "source": "Unit",
+          "translation": "顶",
+          "variants": [
+            "顶"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Unit"
+    },
+    {
+      "id": "ev-0076",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "How long do toupee tapes and glues typically last?",
+      "expected_terms": [
+        {
+          "source": "Toupee",
+          "translation": "男士假发片",
+          "variants": [
+            "男士假发片"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Toupee"
+    },
+    {
+      "id": "ev-0077",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "The lace. What types of lace do you use?",
+      "expected_terms": [
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Lace"
+    },
+    {
+      "id": "ev-0078",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Do you offer custom-made hair systems according to individual measurements? I can send you a template (mold) of my head shape and the exact measurements so you can make the hairpiece to fit me perfectly. Is that possible?",
+      "expected_terms": [
+        {
+          "source": "Hairpiece",
+          "translation": "发片 / 发块",
+          "variants": [
+            "发片",
+            "发块"
+          ]
+        },
+        {
+          "source": "Template",
+          "translation": "模板",
+          "variants": [
+            "模板"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Hairpiece、Template"
+    },
+    {
+      "id": "ev-0079",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I have in the past been using  another Chinese hair company as you can from the above photo I have been a customer of theirs for many years but I recently don’t know what’s happened to them.\nI made an order in September of this year and paid for it as usual,I always in the past received some feed back but since I paid I have not heard anything from them by WhatsApp or email so I have now decided to change my  long term suppliers",
+      "expected_terms": [
+        {
+          "source": "Chinese Hair",
+          "translation": "中国发",
+          "variants": [
+            "中国发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Chinese Hair"
+    },
+    {
+      "id": "ev-0080",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I wanted lightest blonde in your shortest length",
+      "expected_terms": [
+        {
+          "source": "Blonde",
+          "translation": "金色",
+          "variants": [
+            "金色"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Blonde"
+    },
+    {
+      "id": "ev-0081",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I normally  have thinish mono base but open to suggestions",
+      "expected_terms": [
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Base"
+    },
+    {
+      "id": "ev-0082",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "For a client..\nI need information on your hair toppers too....I offer a lot of Mesh Integration Hair System for women and use toppers a lot.",
+      "expected_terms": [
+        {
+          "source": "Integration",
+          "translation": "整合",
+          "variants": [
+            "整合"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Integration"
+    },
+    {
+      "id": "ev-0083",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Looking for flat tip keratin bondss and genius weft",
+      "expected_terms": [
+        {
+          "source": "Genius Weft",
+          "translation": "超薄发帘",
+          "variants": [
+            "超薄发帘"
+          ]
+        },
+        {
+          "source": "Keratin",
+          "translation": "角蛋白",
+          "variants": [
+            "角蛋白"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Genius Weft、Keratin"
+    },
+    {
+      "id": "ev-0084",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Right, as I said I am new, I don't have a studio, I am working from home.  I'll be doing online selling. There's an online store that I am now trying to open. So I am looking at different vendors to buy from.  Um...  to know the different text here and all of that",
+      "expected_terms": [
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Studio"
+    },
+    {
+      "id": "ev-0085",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "The base. The lace. How does this all work? How do I order and how long does it take after it’s all ordered?",
+      "expected_terms": [
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Base、Lace"
+    },
+    {
+      "id": "ev-0086",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "For reselling, but I'm a toupee user also",
+      "expected_terms": [
+        {
+          "source": "Toupee",
+          "translation": "男士假发片",
+          "variants": [
+            "男士假发片"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Toupee"
+    },
+    {
+      "id": "ev-0087",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Les spécifications de la commande sont les suivantes :\n\t•\tMatière de la base : base entièrement en polyuréthane de 0,04 mm\n\t•\tDimensions et forme de la base : selon notre schéma\n\t•\tMéthode d’implantation : V-loop sur l’ensemble de la pièce\n\t•\tDirection des cheveux : selon notre schéma\n\t•\tContour frontal : en forme de C\n\t•\tTexture des cheveux : parfaitement lisses, sans ondulation\n\t•\tLongueur des cheveux : 5 pouces\n\t•\tDensité : selon  notre schéma\n\t•\tCouleur des cheveux : #7\n\t•\tType de cheveux : cheveux humains indiens",
+      "expected_terms": [
+        {
+          "source": "Frontal",
+          "translation": "前部",
+          "variants": [
+            "前部"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [
+        "0,04",
+        "5",
+        "7"
+      ],
+      "notes": "命中术语：Frontal、Base；含实体：0,04、5、7"
+    },
+    {
+      "id": "ev-0088",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "📌  NOVEDADES ANGELITA\n\n👉 Ventas al por mayor y menor de productos belleza, productos de bazar y más\n\n 📌 Visita nuestros locales en :\n            📍 ELOY ALFARO 412  Y AYACUCHO \n            📍 Chile 1216 entre Ayacucho y Manabí\n\n🌐Envíos a provincias\nhttps://t.me/novedadesangelitaec",
+      "expected_terms": [
+        {
+          "source": "Productos",
+          "translation": "产品",
+          "variants": [
+            "产品"
+          ]
+        }
+      ],
+      "must_keep": [
+        "https://t.me/novedadesangelitaec",
+        "412",
+        "1216"
+      ],
+      "notes": "场景信号：al por mayor；命中术语：Productos；含实体：https://t.me/novedadesangelitaec、412、1216"
+    },
+    {
+      "id": "ev-0089",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Hola buenas necesito información quiero unas extensiones de cortina",
+      "expected_terms": [
+        {
+          "source": "Extensiones",
+          "translation": "接发",
+          "variants": [
+            "接发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Extensiones"
+    },
+    {
+      "id": "ev-0090",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Estoy planteándome montar un centro para la instalacion de protesis",
+      "expected_terms": [
+        {
+          "source": "Centro",
+          "translation": "中心",
+          "variants": [
+            "中心"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Centro"
+    },
+    {
+      "id": "ev-0091",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Peluquín se puede pedir a medida con un poco de canas",
+      "expected_terms": [
+        {
+          "source": "Peluquín",
+          "translation": "男士假发片",
+          "variants": [
+            "男士假发片"
+          ]
+        },
+        {
+          "source": "Canas",
+          "translation": "白发 / 灰发",
+          "variants": [
+            "白发",
+            "灰发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Peluquín、Canas"
+    },
+    {
+      "id": "ev-0092",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Información sobre peluca también gracias",
+      "expected_terms": [
+        {
+          "source": "Peluca",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Peluca"
+    },
+    {
+      "id": "ev-0093",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Soy usuario pero quiero entrar en el negocio!",
+      "expected_terms": [
+        {
+          "source": "Usuario",
+          "translation": "使用者",
+          "variants": [
+            "使用者"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Usuario"
+    },
+    {
+      "id": "ev-0094",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Buenas tardes..podria mandarme información.sobre extensiones queratina",
+      "expected_terms": [
+        {
+          "source": "Extensiones",
+          "translation": "接发",
+          "variants": [
+            "接发"
+          ]
+        },
+        {
+          "source": "Queratina",
+          "translation": "角蛋白",
+          "variants": [
+            "角蛋白"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Extensiones、Queratina"
+    },
+    {
+      "id": "ev-0095",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Mi salón se llama Bellure salón suite  estoy en las Vegas nv \nAplico instalación de I tip y tape",
+      "expected_terms": [
+        {
+          "source": "Instalación",
+          "translation": "佩戴",
+          "variants": [
+            "佩戴"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Instalación"
+    },
+    {
+      "id": "ev-0096",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Solo quiero comprar unas extensiones cortas lisas",
+      "expected_terms": [
+        {
+          "source": "Extensiones",
+          "translation": "接发",
+          "variants": [
+            "接发"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Extensiones"
+    },
+    {
+      "id": "ev-0097",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "@<order-id> \nHi Zoia, thanks for your patience! 😊\n\nWe've updated our API so you can now get both Hair Length and Base Size options:\n\n- Women's toppers: Sidney and Julie come in 14\" and 16\", and HW-2 comes in 14\" and 18\". All other women's styles come in 14\" only.\n- Men's units:\n  - HOLLYWOOD: 6x8, 6x9, 7x9, 8x10\n  - AUSTRALIA, HOLLYWOOD-MONO, N6FM, HS7FM: 6x8, 6x9, 7x9, 7x10, 8x10\n  - Most other men's styles: 8x10\n\nPlease note that not every color is available in every size, so on your website please only show the combinations returned by the API.\n\nAbout renaming products: yes, you can rename products on your website freely. We recognize orders by SKU ID, not by product name, so as long as the order uses the correct SKU ID, it will go through.\n\nAbout add-on services (clips, base cutting, styling, perming): these are not available through the API yet. We'll check with our team and let you know.\n\nI'll send your developer the technical details below. Let me know if you have any questions!\n\n---\n\nGetting length & base size options\n\nUse GET https://api.newtimeshair.com/v2/product-families, either paginated (?page=1&pageSize=50) or for specific products (?skuIds=HOLLYWOODC1B106*8).\n\nEach product family now includes an options list:\n\n\"options\": [\n  { \"name\": \"Base Size\",   \"values\": [\"6*8\", \"6*9\", \"7*9\", \"8*10\"] },\n  { \"name\": \"Hair Color\",  \"values\": [\"C1B\", \"C1B10\"] },\n  { \"name\": \"Hair Length\", \"values\": [\"LH05\"] }\n]\n\nEach SKU's specs includes a customer-friendly displayValue for size and length:\n\n{ \"name\": \"Base Size\",   \"value\": \"6*8\",  \"displayValue\": \"6\\\"x8\\\" (15.2CM x 20.3CM)\" }\n{ \"name\": \"Hair Length\", \"value\": \"LH14\", \"displayValue\": \"14\\\"/35.6CM\" }\n\nHow to use it:\n1. Build your option buttons from options. Use displayValue as the button label where it is available.\n2. When the customer picks a combination, find the SKU whose specs match all selected values and use its skuId.\n3. If no SKU matches a combination, disable that option.\n4. Place the order with POST /v2/orders using that skuId.\n\nIf still have some questions, please let me know",
+      "expected_terms": [
+        {
+          "source": "BASE CUTTING",
+          "translation": "网底修剪",
+          "variants": [
+            "网底修剪"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        }
+      ],
+      "must_keep": [
+        "HW-2",
+        "6x8",
+        "6x9",
+        "7x9",
+        "8x10",
+        "7x10",
+        "https://api.newtimeshair.com/v2/product-families,",
+        "15.2CM",
+        "20.3CM",
+        "35.6CM",
+        "v2/orders",
+        "14",
+        "16",
+        "18",
+        "1",
+        "50",
+        "8",
+        "6",
+        "9",
+        "7",
+        "10",
+        "2",
+        "3",
+        "4"
+      ],
+      "notes": "场景信号：return、size、color、available；命中术语：BASE CUTTING、Base；含实体：HW-2、6x8、6x9、7x9；超长文本，用于切片与长度守卫"
+    },
+    {
+      "id": "ev-0098",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Also, I would like to purchase a sample kit from your factory so I can examine and compare the materials in person.\nSpecifically, I would like to buy:\n1. Base / Cap Construction Samples: Small pieces or sample caps showing your Full Swiss Lace, French Lace, and Medical Anti-Slip Silicone with Silk Top (so I can check the softness, breathability, and stitching quality for a sensitive alopecia scalp).\n2. Hair Quality Swatches (Multiple High-Quality Hair Types) & Color Ring: Sample hair swatches (preferably in Natural Black #1B) so I can test the texture, softness, shine, and cuticle quality after washing across your best hair grades:\n\t• 100% Virgin European / Slavic Human Hair (fine, silky, natural movement)\n\t• 100% Raw 1-Donor Human Hair (unprocessed, intact cuticles, tangle-free)\n\t• Premium Cuticle Remy Human Hair (Mongolian / Chinese Virgin) (soft, slightly thicker strand, high durability)\nCould you please let me know the total price for this sample kit (including domestic shipping to my agent warehouse in Guangdong, Huizhou, or direct shipping to Toronto, Canada) and how I can pay for it?",
+      "expected_terms": [
+        {
+          "source": "Natural Movement",
+          "translation": "自然垂坠",
+          "variants": [
+            "自然垂坠"
+          ]
+        },
+        {
+          "source": "Remy human hair",
+          "translation": "顺发",
+          "variants": [
+            "顺发"
+          ]
+        },
+        {
+          "source": "Natural Black",
+          "translation": "自然黑",
+          "variants": [
+            "自然黑"
+          ]
+        },
+        {
+          "source": "Durability",
+          "translation": "耐久性 / 耐用性",
+          "variants": [
+            "耐久性",
+            "耐用性"
+          ]
+        },
+        {
+          "source": "Swiss Lace",
+          "translation": "瑞士蕾丝",
+          "variants": [
+            "瑞士蕾丝"
+          ]
+        },
+        {
+          "source": "Silicone",
+          "translation": "硅胶",
+          "variants": [
+            "硅胶"
+          ]
+        },
+        {
+          "source": "Silk Top",
+          "translation": "真丝顶",
+          "variants": [
+            "真丝顶"
+          ]
+        },
+        {
+          "source": "Cuticle",
+          "translation": "毛鳞片",
+          "variants": [
+            "毛鳞片"
+          ]
+        },
+        {
+          "source": "Texture",
+          "translation": "质感",
+          "variants": [
+            "质感"
+          ]
+        },
+        {
+          "source": "Washing",
+          "translation": "洗涤",
+          "variants": [
+            "洗涤"
+          ]
+        },
+        {
+          "source": "Black",
+          "translation": "黑色",
+          "variants": [
+            "黑色"
+          ]
+        },
+        {
+          "source": "Scalp",
+          "translation": "头皮",
+          "variants": [
+            "头皮"
+          ]
+        },
+        {
+          "source": "Base",
+          "translation": "底部 / 基底 / 底网",
+          "variants": [
+            "底部",
+            "基底",
+            "底网"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        },
+        {
+          "source": "Cap",
+          "translation": "发帽",
+          "variants": [
+            "发帽"
+          ]
+        }
+      ],
+      "must_keep": [
+        "1-Donor",
+        "1",
+        "2",
+        "100%"
+      ],
+      "notes": "场景信号：price、color、sample；命中术语：Natural Movement、Remy human hair、Natural Black、Durability；含实体：1-Donor、1、2、100%；超长文本，用于切片与长度守卫"
+    },
+    {
+      "id": "ev-0099",
+      "origin": "real",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Dear Sales Team,\n\nI am the founder of Daze & Dare Beauty, an upcoming Canadian luxury hair and beauty brand.\n\nI am looking for a genuine manufacturer in China, not a reseller or trading company, capable of producing premium-quality human hair wigs under my own brand.\n\nMy product requirements include:\n\n* 100% premium virgin or raw human hair\n* Full cuticle-aligned hair\n* Ultra-thin HD lace\n* Natural, pre-plucked hairlines\n* Professionally pre-bleached knots\n* Glueless, ready-to-wear wigs\n* 13x4, 13x6 and 5x5 lace options\n* 150%, 180% and 200% density\n* Minimal shedding and tangling\n* Customized wig caps and adjustable bands\n* Customized colours, lengths and textures\n\nI am also interested in OEM and private-label services, including:\n\n* Customized luxury packaging\n* Branded wig labels\n* Satin bags with my company logo\n* Personalized care instruction cards\n* Direct shipping to my customers without your company branding\n\nCould you please provide the following information?\n\n1. Your factory address and business license.\n2. Factory production videos and photographs.\n3. Premium wig catalogue and wholesale price list.\n4. Hair origin, processing methods and quality specifications.\n5. Sample prices and customization options.\n6. Minimum order quantities for private labeling.\n7. Dropshipping services and order fulfillment conditions.\n8. Shipping costs and delivery times to Canada and the USA.\n9. Quality guarantee and return policy.\n\nI would like to test your premium-quality samples before establishing a long-term manufacturing partnership.\n\nMy objective is to build a recognizable luxury brand based on exceptional quality, consistency and customer satisfaction.\n\nI look forward to your response.\n\nKind regards,\n\nNerly Obas\nFounder | Daze & Dare Beauty\nOntario, Canada",
+      "expected_terms": [
+        {
+          "source": "Pre-bleached Knots",
+          "translation": "预漂结",
+          "variants": [
+            "预漂结"
+          ]
+        },
+        {
+          "source": "Customized wig",
+          "translation": "定制假发",
+          "variants": [
+            "定制假发"
+          ]
+        },
+        {
+          "source": "Satisfaction",
+          "translation": "满意度",
+          "variants": [
+            "满意度"
+          ]
+        },
+        {
+          "source": "Processing",
+          "translation": "加工",
+          "variants": [
+            "加工"
+          ]
+        },
+        {
+          "source": "Bleached",
+          "translation": "漂白的",
+          "variants": [
+            "漂白的"
+          ]
+        },
+        {
+          "source": "Shedding",
+          "translation": "掉发",
+          "variants": [
+            "掉发"
+          ]
+        },
+        {
+          "source": "Tangling",
+          "translation": "打结",
+          "variants": [
+            "打结"
+          ]
+        },
+        {
+          "source": "Cuticle",
+          "translation": "毛鳞片",
+          "variants": [
+            "毛鳞片"
+          ]
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ]
+        },
+        {
+          "source": "HD Lace",
+          "translation": "HD蕾丝 / 高清蕾丝",
+          "variants": [
+            "HD蕾丝",
+            "高清蕾丝"
+          ]
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝网底",
+          "variants": [
+            "蕾丝网底"
+          ]
+        },
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ]
+        }
+      ],
+      "must_keep": [
+        "13x4",
+        "13x6",
+        "5x5",
+        "100%",
+        "150%",
+        "180%",
+        "200%",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "notes": "场景信号：return、shedding、wholesale、reseller；命中术语：Pre-bleached Knots、Customized wig、Satisfaction、Processing；含实体：13x4、13x6、5x5、100%；超长文本，用于切片与长度守卫"
+    },
+    {
+      "id": "ev-0100",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这款13x4的蕾丝前网我们有现货，今天下单今天可以发出。",
+      "expected_terms": [],
+      "must_keep": [
+        "13x4"
+      ],
+      "notes": "报价+尺寸，验证 13x4 与蕾丝前网"
+    },
+    {
+      "id": "ev-0101",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉，这批货的发网偏紧，我们可以给你补发两顶，你看行吗？",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "投诉补发，验证致歉语气与 cap/顶"
+    },
+    {
+      "id": "ev-0102",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您好，我们是Newtimes Hair，请问您是批发商还是个人客户？",
+      "expected_terms": [
+        {
+          "source": "批发商",
+          "translation": "Mayoristas",
+          "variants": [
+            "Mayoristas"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "开场判断身份，验证品牌不翻译"
+    },
+    {
+      "id": "ev-0103",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "我们只做批发，主要供货给专业沙龙和专卖店，暂时不零售。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "拒零售话术，西语常见固定回复"
+    },
+    {
+      "id": "ev-0104",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "批发账号已经给您开通了，登录官网就能看到批发价。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "开通账号流程"
+    },
+    {
+      "id": "ev-0105",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您的订单我们已经查到了，物流显示明天派送。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "查单进度回复"
+    },
+    {
+      "id": "ev-0106",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "起订量是每款20顶，可以混色混长。",
+      "expected_terms": [],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "起订量，验证 unit→顶"
+    },
+    {
+      "id": "ev-0107",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "整头递针工艺，发际线很自然，可以随意分缝。",
+      "expected_terms": [
+        {
+          "source": "发际线",
+          "translation": "Hairline",
+          "variants": [
+            "Hairline"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "工艺卖点，验证递针等术语"
+    },
+    {
+      "id": "ev-0108",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "很抱歉给您带来困扰，我们核实后会全额退款。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "退款承诺，验证不得新增承诺"
+    },
+    {
+      "id": "ev-0109",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "样品可以寄，运费需要您承担，确认合作后从大货款里扣。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "寄样政策，达人/批发高频"
+    },
+    {
+      "id": "ev-0110",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这款是真人发，130%密度，22英寸，自然黑。",
+      "expected_terms": [
+        {
+          "source": "22英寸",
+          "translation": "22 pulgadas",
+          "variants": [
+            "22 pulgadas"
+          ]
+        },
+        {
+          "source": "自然黑",
+          "translation": "Negro natural",
+          "variants": [
+            "Negro natural"
+          ]
+        }
+      ],
+      "must_keep": [
+        "130%",
+        "22"
+      ],
+      "notes": "规格四件套，数字必须原样保留"
+    },
+    {
+      "id": "ev-0111",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您方便提供一下下单邮箱和订单号吗？我们帮您查。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "核验身份话术"
+    },
+    {
+      "id": "ev-0112",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "补发已经安排，单号稍后发您。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "短句售后通知"
+    },
+    {
+      "id": "ev-0113",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "达人的话我们提供免费寄样，需要看下您的账号数据和内容计划。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "达人合作，拓展侧常被漏判"
+    },
+    {
+      "id": "ev-0114",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这批货是手工钩织的，网底是HD蕾丝，透气不闷。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "网底材质卖点"
+    }
+  ]
+}

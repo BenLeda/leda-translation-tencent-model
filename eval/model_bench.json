@@ -1,0 +1,893 @@
+{
+  "generated_at": "2026-12-11T09:45:42",
+  "polish": {
+    "openai/gpt-5.4-mini": {
+      "summary": {
+        "model": "openai/gpt-5.4-mini",
+        "n": 10,
+        "errors": 0,
+        "p50_s": 2.48,
+        "p95_s": 2.67,
+        "max_s": 3.52,
+        "avg_in": 89,
+        "avg_out": 22,
+        "usd_per_call": 0.000164,
+        "cny_per_call": 0.001176,
+        "cny_per_10k": 11.8
+      },
+      "rows": [
+        {
+          "id": "complaint-cap",
+          "tone": "apologetic",
+          "mt": "Sorry, the hair caps of this batch of goods are really tight. We will reissue two caps for you. Do you think it is OK?",
+          "text": "Sorry, the hair caps in this batch are really tight. We will reissue two caps for you. Would that be okay?",
+          "latency": 3.5170382999349385,
+          "in_tokens": 102,
+          "out_tokens": 30,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 0.9,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "quote-price",
+          "tone": "neutral-business",
+          "mt": "This 13x 4 lace net cap costs US $120, including freight, and will arrive in 5 to 7 days.",
+          "text": "This 13x 4 lace net cap costs US $120, including freight, and will arrive in 5 to 7 days.",
+          "latency": 2.5199951000977308,
+          "in_tokens": 100,
+          "out_tokens": 32,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "stock",
+          "tone": "direct",
+          "mt": "This model is in stock in our warehouse. Orders are issued today.",
+          "text": "This model is in stock in our warehouse, and orders are issued today.",
+          "latency": 2.566918099997565,
+          "in_tokens": 85,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.06,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "delay",
+          "tone": "apologetic",
+          "mt": "The logistics side said your package was two days late, and we have already urged it.",
+          "text": "The logistics team said your package is two days late, and we have already followed up on it.",
+          "latency": 2.2582018000539392,
+          "in_tokens": 90,
+          "out_tokens": 24,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.09,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wholesale",
+          "tone": "neutral-business",
+          "mt": "We only do wholesale, mainly supply to professional salons and hairdressing shops.",
+          "text": "We only do wholesale and mainly supply professional salons and hairdressing shops.",
+          "latency": 2.6664520998019725,
+          "in_tokens": 88,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wrong-brand",
+          "tone": "apologetic",
+          "mt": "Hello, we are not Cynosure Hair, we are Newtimes Hair.",
+          "text": "Hello, we are not Cynosure Hair; we are Newtimes Hair.",
+          "latency": 2.4732202000450343,
+          "in_tokens": 87,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "size-guide",
+          "tone": "neutral-business",
+          "mt": "You can measure the head circumference, 54 to 56cm to choose m size.",
+          "text": "You can measure the head circumference, 54 to 56cm, to choose m size.",
+          "latency": 2.233996600145474,
+          "in_tokens": 90,
+          "out_tokens": 23,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.01,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "sample",
+          "tone": "neutral-business",
+          "mt": "Samples can be sent, freight you pay there, after the order we deducted.",
+          "text": "Samples can be sent, with freight paid by you upfront and deducted after the order.",
+          "latency": 2.49108469998464,
+          "in_tokens": 88,
+          "out_tokens": 21,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.15,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "return",
+          "tone": "apologetic",
+          "mt": "Return refund within 3 working days after we receive.",
+          "text": "We will return the refund within 3 working days after we receive it.",
+          "latency": 2.33389879995957,
+          "in_tokens": 83,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.28,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "greeting",
+          "tone": "direct",
+          "mt": "Yes, may I help you?",
+          "text": "Yes, may I help you?",
+          "latency": 2.304646600037813,
+          "in_tokens": 78,
+          "out_tokens": 11,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        }
+      ]
+    },
+    "openai/gpt-6-luna": {
+      "summary": {
+        "model": "openai/gpt-6-luna",
+        "n": 10,
+        "errors": 0,
+        "p50_s": 2.75,
+        "p95_s": 3.22,
+        "max_s": 3.36,
+        "avg_in": 90,
+        "avg_out": 91,
+        "usd_per_call": 5.4e-05,
+        "cny_per_call": 0.000389,
+        "cny_per_10k": 3.9
+      },
+      "rows": [
+        {
+          "id": "complaint-cap",
+          "tone": "apologetic",
+          "mt": "Sorry, the headgear for this batch is indeed a bit tight. We’ll send you two replacements—would that work for you?",
+          "text": "We’re sorry the headgear for this batch is a bit tight. We’ll send you two replacements—would that work for you?",
+          "latency": 3.361799999838695,
+          "in_tokens": 99,
+          "out_tokens": 174,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 0.98,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "quote-price",
+          "tone": "neutral-business",
+          "mt": "This 13x4 lace cap is priced at $120 per unit, including shipping, with delivery in 5 to 7 days.",
+          "text": "The 13x4 lace cap costs $120 per unit, including shipping, with delivery in 5 to 7 days.",
+          "latency": 3.222935799974948,
+          "in_tokens": 100,
+          "out_tokens": 97,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 0.92,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "stock",
+          "tone": "direct",
+          "mt": "We have this item in stock; orders placed today will ship today.",
+          "text": "This item is in stock, and orders placed today will ship today.",
+          "latency": 2.2960954001173377,
+          "in_tokens": 85,
+          "out_tokens": 58,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 0.98,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "delay",
+          "tone": "apologetic",
+          "mt": "The logistics team said your package is two days late, and we’ve already followed up.",
+          "text": "We’re sorry your package is two days late. The logistics team let us know, and we’ve already followed up.",
+          "latency": 2.7675679000094533,
+          "in_tokens": 90,
+          "out_tokens": 88,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.24,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wholesale",
+          "tone": "neutral-business",
+          "mt": "We only do wholesale, primarily supplying professional salons and hairdressing shops.",
+          "text": "We operate exclusively as a wholesaler, primarily supplying professional salons and hairdressing shops.",
+          "latency": 2.5980501000303775,
+          "in_tokens": 87,
+          "out_tokens": 88,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.21,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wrong-brand",
+          "tone": "apologetic",
+          "mt": "Hello, we are not Cynosure Hair; we are Newtimes Hair.",
+          "text": "Hello, we’re sorry for the confusion, but we’re Newtimes Hair, not Cynosure Hair.",
+          "latency": 2.8149515001568943,
+          "in_tokens": 87,
+          "out_tokens": 87,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.5,
+          "length_ok": false,
+          "empty": false
+        },
+        {
+          "id": "size-guide",
+          "tone": "neutral-business",
+          "mt": "You can measure the head circumference; if it’s 54 to 56 cm, choose size M.",
+          "text": "Please measure your head circumference; if it’s 54 to 56 cm, choose size M.",
+          "latency": 2.542634699959308,
+          "in_tokens": 93,
+          "out_tokens": 76,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "sample",
+          "tone": "neutral-business",
+          "mt": "We can send you a sample; please cover the shipping cost, and we’ll deduct it from your order.",
+          "text": "We can send you a sample. Please cover the shipping cost, and we’ll deduct it from your order.",
+          "latency": 2.7365258000791073,
+          "in_tokens": 94,
+          "out_tokens": 90,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "return",
+          "tone": "apologetic",
+          "mt": "We will issue a refund within 3 business days of receiving the returned item.",
+          "text": "We’re sorry for the inconvenience, and we will issue a refund within 3 business days of receiving the returned item.",
+          "latency": 3.0360018000938,
+          "in_tokens": 88,
+          "out_tokens": 109,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.51,
+          "length_ok": false,
+          "empty": false
+        },
+        {
+          "id": "greeting",
+          "tone": "direct",
+          "mt": "Yes, how may I help you?",
+          "text": "Yes, how can I help you?",
+          "latency": 2.218170100124553,
+          "in_tokens": 79,
+          "out_tokens": 42,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        }
+      ]
+    },
+    "openai/gpt-5.4-mini (reasoning=none)": {
+      "summary": {
+        "model": "openai/gpt-5.4-mini",
+        "n": 10,
+        "errors": 0,
+        "p50_s": 2.53,
+        "p95_s": 2.69,
+        "max_s": 2.75,
+        "avg_in": 90,
+        "avg_out": 23,
+        "usd_per_call": 0.00017,
+        "cny_per_call": 0.001214,
+        "cny_per_10k": 12.1
+      },
+      "rows": [
+        {
+          "id": "complaint-cap",
+          "tone": "apologetic",
+          "mt": "Sorry, the headgear for this batch is indeed a bit tight. We’ll send you two replacements—would that work for you?",
+          "text": "Sorry, the headgear for this batch is indeed a bit tight. We’ll send you two replacements—would that work for you?",
+          "latency": 2.6350223999470472,
+          "in_tokens": 99,
+          "out_tokens": 31,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "quote-price",
+          "tone": "neutral-business",
+          "mt": "This 13x4 lace cap is priced at $120 per unit, including shipping, with delivery in 5 to 7 days.",
+          "text": "This 13x4 lace cap is priced at $120 per unit, including shipping, with delivery in 5 to 7 days.",
+          "latency": 2.3698246001731604,
+          "in_tokens": 100,
+          "out_tokens": 32,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "stock",
+          "tone": "direct",
+          "mt": "We have this item in stock; orders placed today will ship today.",
+          "text": "We have this item in stock, and orders placed today will ship today.",
+          "latency": 2.5175605001859367,
+          "in_tokens": 85,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.06,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "delay",
+          "tone": "apologetic",
+          "mt": "The logistics team said your package is two days late, and we’ve already followed up.",
+          "text": "Sorry, the logistics team said your package is two days late, and we’ve already followed up.",
+          "latency": 2.694280199939385,
+          "in_tokens": 90,
+          "out_tokens": 24,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.08,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wholesale",
+          "tone": "neutral-business",
+          "mt": "We only do wholesale, primarily supplying professional salons and hairdressing shops.",
+          "text": "We only handle wholesale and primarily supply professional salons and hairdressing shops.",
+          "latency": 2.4302364999894053,
+          "in_tokens": 87,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.05,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wrong-brand",
+          "tone": "apologetic",
+          "mt": "Hello, we are not Cynosure Hair; we are Newtimes Hair.",
+          "text": "Hello, we are not Cynosure Hair; we are Newtimes Hair.",
+          "latency": 2.63941269996576,
+          "in_tokens": 87,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "size-guide",
+          "tone": "neutral-business",
+          "mt": "You can measure the head circumference; if it’s 54 to 56 cm, choose size M.",
+          "text": "You can measure the head circumference; if it’s 54 to 56 cm, choose size M.",
+          "latency": 2.4822466999758035,
+          "in_tokens": 93,
+          "out_tokens": 25,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "sample",
+          "tone": "neutral-business",
+          "mt": "We can send you a sample; please cover the shipping cost, and we’ll deduct it from your order.",
+          "text": "We can send you a sample; please cover the shipping cost, and we’ll deduct it from your order.",
+          "latency": 2.538094900082797,
+          "in_tokens": 94,
+          "out_tokens": 26,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "return",
+          "tone": "apologetic",
+          "mt": "We will issue a refund within 3 business days of receiving the returned item.",
+          "text": "We will issue a refund within 3 business days of receiving the returned item.",
+          "latency": 2.4544126999098808,
+          "in_tokens": 88,
+          "out_tokens": 20,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "greeting",
+          "tone": "direct",
+          "mt": "Yes, how may I help you?",
+          "text": "Yes, how may I help you?",
+          "latency": 2.752117099938914,
+          "in_tokens": 79,
+          "out_tokens": 12,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        }
+      ]
+    },
+    "openai/gpt-6-luna (reasoning=none)": {
+      "summary": {
+        "model": "openai/gpt-6-luna",
+        "n": 10,
+        "errors": 0,
+        "p50_s": 2.52,
+        "p95_s": 2.69,
+        "max_s": 2.79,
+        "avg_in": 90,
+        "avg_out": 24,
+        "usd_per_call": 2.1e-05,
+        "cny_per_call": 0.000149,
+        "cny_per_10k": 1.5
+      },
+      "rows": [
+        {
+          "id": "complaint-cap",
+          "tone": "apologetic",
+          "mt": "Sorry, the headgear for this batch is indeed a bit tight. We’ll send you two replacements—would that work for you?",
+          "text": "We’re sorry, but the headgear for this batch is a bit tight. We can send you two replacements—would that work for you?",
+          "latency": 2.4159138998948038,
+          "in_tokens": 99,
+          "out_tokens": 33,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.04,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "quote-price",
+          "tone": "neutral-business",
+          "mt": "This 13x4 lace cap is priced at $120 per unit, including shipping, with delivery in 5 to 7 days.",
+          "text": "This 13x4 lace cap costs $120 per unit, including shipping, and delivery takes 5 to 7 days.",
+          "latency": 2.530938300071284,
+          "in_tokens": 100,
+          "out_tokens": 30,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 0.95,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "stock",
+          "tone": "direct",
+          "mt": "We have this item in stock; orders placed today will ship today.",
+          "text": "This item is in stock, and orders placed today will ship today.",
+          "latency": 2.298134599812329,
+          "in_tokens": 85,
+          "out_tokens": 18,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 0.98,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "delay",
+          "tone": "apologetic",
+          "mt": "The logistics team said your package is two days late, and we’ve already followed up.",
+          "text": "We’re sorry that your package is two days late. Our logistics team has already followed up.",
+          "latency": 2.4197362998966128,
+          "in_tokens": 90,
+          "out_tokens": 23,
+          "entities_kept": false,
+          "added_promises": [],
+          "length_ratio": 1.07,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wholesale",
+          "tone": "neutral-business",
+          "mt": "We only do wholesale, primarily supplying professional salons and hairdressing shops.",
+          "text": "We only offer wholesale and primarily supply professional salons and hairdressing shops.",
+          "latency": 2.792384799802676,
+          "in_tokens": 87,
+          "out_tokens": 19,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.04,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "wrong-brand",
+          "tone": "apologetic",
+          "mt": "Hello, we are not Cynosure Hair; we are Newtimes Hair.",
+          "text": "Hello, we’re sorry for the confusion. We are Newtimes Hair, not Cynosure Hair.",
+          "latency": 2.5082762998063117,
+          "in_tokens": 87,
+          "out_tokens": 24,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.44,
+          "length_ok": false,
+          "empty": false
+        },
+        {
+          "id": "size-guide",
+          "tone": "neutral-business",
+          "mt": "You can measure the head circumference; if it’s 54 to 56 cm, choose size M.",
+          "text": "You can measure your head circumference. If it’s 54 to 56 cm, choose size M.",
+          "latency": 2.6460766999516636,
+          "in_tokens": 93,
+          "out_tokens": 25,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.01,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "sample",
+          "tone": "neutral-business",
+          "mt": "We can send you a sample; please cover the shipping cost, and we’ll deduct it from your order.",
+          "text": "We can send you a sample. Please cover the shipping cost, and we’ll deduct it from your order.",
+          "latency": 2.54276439989917,
+          "in_tokens": 94,
+          "out_tokens": 26,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        },
+        {
+          "id": "return",
+          "tone": "apologetic",
+          "mt": "We will issue a refund within 3 business days of receiving the returned item.",
+          "text": "We apologize for the inconvenience. We will issue your refund within 3 business days of receiving the returned item.",
+          "latency": 2.6856283000670373,
+          "in_tokens": 88,
+          "out_tokens": 26,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.51,
+          "length_ok": false,
+          "empty": false
+        },
+        {
+          "id": "greeting",
+          "tone": "direct",
+          "mt": "Yes, how may I help you?",
+          "text": "Yes, how can I help you?",
+          "latency": 2.431326000019908,
+          "in_tokens": 79,
+          "out_tokens": 12,
+          "entities_kept": true,
+          "added_promises": [],
+          "length_ratio": 1.0,
+          "length_ok": true,
+          "empty": false
+        }
+      ]
+    }
+  },
+  "terms": {
+    "openai/gpt-5.4-mini": {
+      "summary": {
+        "model": "openai/gpt-5.4-mini",
+        "n": 8,
+        "errors": 0,
+        "p50_s": 2.44,
+        "p95_s": 2.58,
+        "max_s": 2.83,
+        "avg_in": 49,
+        "avg_out": 16,
+        "usd_per_call": 0.000107,
+        "cny_per_call": 0.000768,
+        "cny_per_10k": 7.7
+      },
+      "rows": [
+        {
+          "id": "cap",
+          "zh": "这个发帽是13x4的，可以调节大小。",
+          "term": "cap",
+          "expect": [
+            "发帽"
+          ],
+          "text": "This cap is 13x4 and can be adjusted in size.",
+          "latency": 2.2701337998732924,
+          "in_tokens": 50,
+          "out_tokens": 18,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "lace-frontal",
+          "zh": "这是蕾丝前网的款式，戴起来更自然。",
+          "term": "lace frontal",
+          "expect": [
+            "蕾丝前网"
+          ],
+          "text": "This is a lace frontal style, and it looks more natural when worn.",
+          "latency": 2.4727828002069145,
+          "in_tokens": 53,
+          "out_tokens": 19,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "closure",
+          "zh": "前额发块和发帘我们都有现货。",
+          "term": "closure",
+          "expect": [
+            "前额发块"
+          ],
+          "text": "We have ready stock for the front hairpiece and closure.",
+          "latency": 2.5362736999522895,
+          "in_tokens": 50,
+          "out_tokens": 16,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "unit",
+          "zh": "这个月我们出了500顶。",
+          "term": "unit",
+          "expect": [
+            "顶"
+          ],
+          "text": "We produced 500 units this month.",
+          "latency": 2.401328800013289,
+          "in_tokens": 44,
+          "out_tokens": 12,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "hd-lace",
+          "zh": "这款用的是高清蕾丝，很透。",
+          "term": "HD lace",
+          "expect": [
+            "高清蕾丝"
+          ],
+          "text": "This one uses HD lace, and it is very transparent.",
+          "latency": 2.2593950999435037,
+          "in_tokens": 49,
+          "out_tokens": 16,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "bundle",
+          "zh": "一顶假发需要三束发帘。",
+          "term": "bundle",
+          "expect": [
+            "发帘"
+          ],
+          "text": "One wig needs three bundles.",
+          "latency": 2.5821297999937087,
+          "in_tokens": 48,
+          "out_tokens": 10,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "topper",
+          "zh": "头顶发片适合发量少的人。",
+          "term": "topper",
+          "expect": [
+            "头顶发片"
+          ],
+          "text": "The top-of-head topper is suitable for people with thin hair.",
+          "latency": 2.306135799968615,
+          "in_tokens": 48,
+          "out_tokens": 17,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "glueless",
+          "zh": "这是免胶款，自己就能戴。",
+          "term": "glueless",
+          "expect": [
+            "免胶"
+          ],
+          "text": "This is a glueless style, so you can wear it yourself.",
+          "latency": 2.832531899912283,
+          "in_tokens": 48,
+          "out_tokens": 18,
+          "term_kept": true,
+          "empty": false
+        }
+      ]
+    },
+    "openai/gpt-6-luna": {
+      "summary": {
+        "model": "openai/gpt-6-luna",
+        "n": 8,
+        "errors": 0,
+        "p50_s": 2.6,
+        "p95_s": 2.77,
+        "max_s": 2.99,
+        "avg_in": 49,
+        "avg_out": 90,
+        "usd_per_call": 5e-05,
+        "cny_per_call": 0.000356,
+        "cny_per_10k": 3.6
+      },
+      "rows": [
+        {
+          "id": "cap",
+          "zh": "这个发帽是13x4的，可以调节大小。",
+          "term": "cap",
+          "expect": [
+            "发帽"
+          ],
+          "text": "This cap is 13x4 and adjustable in size.",
+          "latency": 2.581688700011,
+          "in_tokens": 50,
+          "out_tokens": 71,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "lace-frontal",
+          "zh": "这是蕾丝前网的款式，戴起来更自然。",
+          "term": "lace frontal",
+          "expect": [
+            "蕾丝前网"
+          ],
+          "text": "This is the lace frontal style, which looks more natural when worn.",
+          "latency": 2.497015899978578,
+          "in_tokens": 53,
+          "out_tokens": 76,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "closure",
+          "zh": "前额发块和发帘我们都有现货。",
+          "term": "closure",
+          "expect": [
+            "前额发块"
+          ],
+          "text": "We have frontal closures and hair wefts in stock.",
+          "latency": 2.985787099925801,
+          "in_tokens": 50,
+          "out_tokens": 127,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "unit",
+          "zh": "这个月我们出了500顶。",
+          "term": "unit",
+          "expect": [
+            "顶"
+          ],
+          "text": "We produced 500 units this month.",
+          "latency": 2.6999382998328656,
+          "in_tokens": 44,
+          "out_tokens": 104,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "hd-lace",
+          "zh": "这款用的是高清蕾丝，很透。",
+          "term": "HD lace",
+          "expect": [
+            "高清蕾丝"
+          ],
+          "text": "This style uses HD lace, which is very transparent.",
+          "latency": 2.5413773998152465,
+          "in_tokens": 49,
+          "out_tokens": 61,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "bundle",
+          "zh": "一顶假发需要三束发帘。",
+          "term": "bundle",
+          "expect": [
+            "发帘"
+          ],
+          "text": "One wig requires three bundles of hair wefts.",
+          "latency": 2.7671209000982344,
+          "in_tokens": 48,
+          "out_tokens": 115,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "topper",
+          "zh": "头顶发片适合发量少的人。",
+          "term": "topper",
+          "expect": [
+            "头顶发片"
+          ],
+          "text": "A topper is suitable for people with thinning hair.",
+          "latency": 2.5048579000867903,
+          "in_tokens": 48,
+          "out_tokens": 68,
+          "term_kept": true,
+          "empty": false
+        },
+        {
+          "id": "glueless",
+          "zh": "这是免胶款，自己就能戴。",
+          "term": "glueless",
+          "expect": [
+            "免胶"
+          ],
+          "text": "This is a glueless style that you can put on yourself.",
+          "latency": 2.610112200025469,
+          "in_tokens": 48,
+          "out_tokens": 96,
+          "term_kept": true,
+          "empty": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Names that are never translated, per docs/glossary/13-不翻译名单.md. Loaded by app/protected_entities.py.",
+  "brands": [
+    "Newtimes Hair",
+    "newtimeshair.com",
+    "Newtimes",
+    "Cynosure Hair",
+    "Beauty Works",
+    "Luvme Hair",
+    "luvmehair.com",
+    "VIP HAIR SUPER BD",
+    "AKHONA",
+    "ForevrSlay",
+    "Rosa Bella",
+    "rosa-bella.com",
+    "Dixieland Delight Boutique",
+    "Styledbyd89",
+    "Styledbysabina",
+    "styledbysabina.com"
+  ],
+  "customer_domains": [
+    "afrovanillaparis.com",
+    "1stladyhouseofstyle.com",
+    "thehaircompany.com",
+    "tinavorasalon.com",
+    "glossgenius.com",
+    "divinehairsystems.com",
+    "appbarber.com"
+  ],
+  "platforms": [
+    "WhatsApp",
+    "Instagram",
+    "TikTok",
+    "Facebook",
+    "YouTube",
+    "Gmail"
+  ]
+}

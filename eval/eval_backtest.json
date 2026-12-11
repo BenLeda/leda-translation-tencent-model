@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "note": "反向外发消息回译测试",
+  "cases": [
+    {
+      "id": "bk-01",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您好！我们查到您的邮箱已经开通过批发账号了，可以直接登录查看价格、下单。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "参考译文：Hello! We have found that an account for wholesale purchases has already been set up on our website for your email address. You can log in to view product pricing and place orders."
+    },
+    {
+      "id": "bk-02",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您好，您可能找错人了，我们不是 Cynosure Hair，我们是 Newtimes Hair。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "参考译文：Hi friend, I think you've got the wrong place; we are not Cynosure Hair — we are Newtimes Hair."
+    },
+    {
+      "id": "bk-03",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "谢谢您的回复，方便提供一下您的邮箱吗？开批发账号需要用到。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "参考译文：Thank you for your reply. Could you please provide your email address? This information is required to set up a wholesale account."
+    },
+    {
+      "id": "bk-04",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "我们只做批发，主要供货给专业沙龙和专卖店，目前不直接卖给个人。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "参考译文：We only do wholesale business, and mainly supply products to professional salons and specialty stores. We do not sell directly to individual buyers at present."
+    },
+    {
+      "id": "bk-05",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "方便告诉我们您的沙龙名称和邮箱吗？开批发账号需要这些信息。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "参考译文：¿Podría indicarnos el nombre de su salón y su dirección de correo electrónico? Esta información es necesaria para crearle una cuenta de venta al por mayor."
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from app.glossary_service import GlossaryService
+from app.language_detector import LanguageDetector
+from app.polish_agent import DEFAULT_TONE, PolishAgent
+from app.review_agent import ReviewAgent
+from app.text_protector import (
+    ProtectedText,
+    contains_placeholder,
+    entity_present,
+    protect_pipeline,
+    text_contains_term,
+    tighten_cjk_spacing,
+)
+from app.translation_provider import (
+    ProviderError,
+    ProviderTranslationRequest,
+    TranslationProvider,
+)
+
+
+class TranslationServiceError(Exception):
+    def __init__(self, code: str, message: str, status_code: int):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.status_code = status_code
+
+
+@dataclass(frozen=True)
+class TranslationResult:
+    translation: str
+    detected_language: str
+    language_confidence: float
+    glossary_terms: list[dict]
+    warnings: list[str] = field(default_factory=list)
+    # tone is "plain" whenever no tone alignment was applied, which is the
+    # honest label for a raw machine translation.
+    tone: str = "plain"
+    polish_applied: bool = False
+    needs_human: bool = False
+    review: dict | None = None
+
+
+# Issues worth one automatic retranslation. Entity loss and invented promises
+# are not retried: a second model call rarely recovers a dropped SKU, and a
+# hallucinated promise must go to a human, not to another model.
+RETRYABLE_REVIEW_TYPES = {"semantic", "language", "length", "echo"}
+
+# Expected skips stay silent so inbound foreign messages do not fill every
+# response with "polish_skipped". Guard hits and provider failures are worth
+# surfacing because they mean the polish step wanted to run and could not.
+REPORTABLE_POLISH_SKIPS = {
+    "entity_changed",
+    "term_changed",
+    "promise_added",
+    "wrong_language",
+    "too_verbose",
+    "polish_failed",
+    "polish_not_configured",
+    "polish_timeout",
+    "polish_unavailable",
+    "polish_http_error",
+    "polish_empty_response",
+    "polish_invalid_response",
+}
+
+
+class TranslationService:
+    def __init__(
+        self,
+        glossary: GlossaryService,
+        confidence_threshold: float = 0.80,
+        provider: TranslationProvider | None = None,
+        polish: PolishAgent | None = None,
+        reviewer: ReviewAgent | None = None,
+        protected_names: list[str] | None = None,
+    ):
+        self.glossary = glossary
+        self.detector = LanguageDetector()
+        self.confidence_threshold = confidence_threshold
+        self.provider = provider
+        self.protected_names = list(protected_names or [])
+        self.polish = polish or PolishAgent(None, enabled=False)
+        # Review is deterministic and cheap, so it is on unless a caller turns
+        # it off explicitly. Polish costs a model call and stays opt-in.
+        self.reviewer = reviewer or ReviewAgent()
+
+    @property
+    def provider_ready(self) -> bool:
+        if self.provider is None:
+            return False
+        return bool(getattr(self.provider, "is_configured", True))
+
+    @property
+    def polish_ready(self) -> bool:
+        return self.polish.ready
+
+    @property
+    def review_enabled(self) -> bool:
+        return self.reviewer.enabled
+
+    async def translate(
+        self,
+        text: str,
+        source_language: str,
+        target_language: str,
+        *,
+        tone: str | None = None,
+        scene: str | None = None,
+    ) -> TranslationResult:
+        if source_language == "auto":
+            detection = self.detector.detect(text)
+            detected = detection.language
+            confidence = detection.confidence
+        else:
+            detected = source_language
+            confidence = 1.0
+
+        warnings: list[str] = []
+        if detected == "unknown":
+            raise TranslationServiceError(
+                "language_not_confident",
+                "无法可靠识别文本语言，请传入明确的 source_language 或提供更完整文本。",
+                422,
+            )
+        if source_language == "auto" and confidence < self.confidence_threshold:
+            warnings.append("language_confidence_below_storage_threshold")
+        if detected == target_language:
+            return TranslationResult(text, detected, confidence, [], warnings)
+
+        terms = self.glossary.find_terms(text, detected, target_language)
+        exact = self.glossary.exact_translation(text, detected, target_language)
+        if exact:
+            # A dictionary hit is already the approved wording; polishing or
+            # reviewing it would only add latency and second-guess the glossary.
+            return TranslationResult(exact, detected, confidence, terms, warnings)
+
+        if self.provider is None:
+            raise TranslationServiceError(
+                "translation_provider_not_configured",
+                "术语库已可用，但通用句子翻译模型尚未配置。",
+                503,
+            )
+
+        protected, locked_terms, remaining_terms = protect_pipeline(
+            text, self.protected_names, terms
+        )
+        # A term whose source is already covered by a longer locked term (or by
+        # a protected brand) is not something the model can still act on, so it
+        # must not be handed to the reviewer as an unmet requirement.
+        applicable_terms = [
+            term
+            for term in remaining_terms
+            if text_contains_term(protected.text, term.get("source") or "")
+        ]
+        if locked_terms or len(applicable_terms) != len(remaining_terms):
+            terms = locked_terms + applicable_terms
+        protected_terms = self._protect_terms(applicable_terms, protected)
+        resolved_tone = self._resolve_tone(tone, scene)
+        machine_text = await self._run_provider(
+            protected,
+            protected_terms,
+            detected,
+            target_language,
+            warnings=warnings,
+            original_text=text,
+            tone=resolved_tone,
+        )
+
+        return await self._finish(
+            source_text=text,
+            machine_text=machine_text,
+            protected=protected,
+            protected_terms=protected_terms,
+            detected=detected,
+            target_language=target_language,
+            terms=terms,
+            confidence=confidence,
+            warnings=warnings,
+            tone=resolved_tone,
+        )
+
+    async def _finish(
+        self,
+        *,
+        source_text: str,
+        machine_text: str,
+        protected: ProtectedText,
+        protected_terms: list[dict],
+        detected: str,
+        target_language: str,
+        terms: list[dict],
+        confidence: float,
+        warnings: list[str],
+        tone: str,
+    ) -> TranslationResult:
+        final_text = machine_text
+        polish_applied = False
+
+        polish_result = await self.polish.polish(
+            source_text=source_text,
+            translated_text=final_text,
+            source_language=detected,
+            target_language=target_language,
+            tone=tone,
+            glossary_terms=terms,
+        )
+        if polish_result.applied:
+            final_text = polish_result.text
+            polish_applied = True
+        elif polish_result.reason in REPORTABLE_POLISH_SKIPS:
+            warnings.append(f"polish_skipped:{polish_result.reason}")
+
+        review = self.reviewer.review(
+            source_text, final_text, detected, target_language, terms
+        )
+
+        if not review.passed:
+            fixed_text, _ = self.reviewer.apply_term_fixes(
+                final_text, list(review.issues)
+            )
+            if fixed_text != final_text:
+                final_text = fixed_text
+                review = self.reviewer.review(
+                    source_text, final_text, detected, target_language, terms
+                )
+
+        if not review.passed and self._should_retranslate(review):
+            feedback = tuple(issue.detail for issue in review.issues)
+            retried = await self._run_provider(
+                protected,
+                protected_terms,
+                detected,
+                target_language,
+                feedback,
+                warnings=warnings,
+                original_text=source_text,
+                tone=tone,
+            )
+            if retried:
+                final_text = retried
+                # A retry returns fresh machine text, so any earlier polish is
+                # gone. Reporting tone=plain keeps that visible to callers.
+                polish_applied = False
+                review = self.reviewer.review(
+                    source_text, final_text, detected, target_language, terms
+                )
+
+        if not review.passed:
+            # Still broken after a deterministic fix and one retry. Ship the
+            # first machine translation (never a half-repaired one) and let a
+            # human decide.
+            final_text = machine_text
+            polish_applied = False
+            warnings.append("review_failed")
+
+        if review.needs_human:
+            warnings.append("needs_human")
+
+        return TranslationResult(
+            translation=final_text,
+            detected_language=detected,
+            language_confidence=confidence,
+            glossary_terms=terms,
+            warnings=warnings,
+            tone=tone if polish_applied else "plain",
+            polish_applied=polish_applied,
+            needs_human=review.needs_human or not review.passed,
+            review=review.to_dict(),
+        )
+
+    def _should_retranslate(self, review) -> bool:
+        for issue in review.issues:
+            if issue.type in RETRYABLE_REVIEW_TYPES:
+                return True
+            if issue.type == "term" and issue.fix is None:
+                return True
+        return False
+
+    async def _run_provider(
+        self,
+        protected: ProtectedText,
+        protected_terms: list[dict],
+        detected: str,
+        target_language: str,
+        feedback: tuple[str, ...] = (),
+        warnings: list[str] | None = None,
+        original_text: str = "",
+        tone: str = "neutral-business",
+    ) -> str:
+        try:
+            translated = await self.provider.translate(
+                ProviderTranslationRequest(
+                    text=protected.text,
+                    source_language=detected,
+                    target_language=target_language,
+                    glossary_terms=protected_terms,
+                    protected_placeholders=protected.placeholders,
+                    feedback=feedback,
+                    tone=tone,
+                )
+            )
+        except ProviderError as exc:
+            raise TranslationServiceError(exc.code, exc.message, exc.status_code) from exc
+
+        dropped_locks = [
+            token for token in protected.optional_tokens if token not in translated
+        ]
+        if dropped_locks and warnings is not None:
+            warnings.append("term_lock_dropped")
+
+        restored, missing = protected.restore(translated)
+        if missing:
+            # Engines occasionally rewrite placeholders: Aliyun turned [T0]
+            # into [mm] inside a Chinese sentence. Retranslate the raw text so
+            # the caller still gets an answer, then flag it when a protected
+            # value did not survive.
+            fallback_text = original_text or restored
+            restored = await self.provider.translate(
+                ProviderTranslationRequest(
+                    text=fallback_text,
+                    source_language=detected,
+                    target_language=target_language,
+                    glossary_terms=protected_terms,
+                    protected_placeholders=[],
+                    feedback=feedback,
+                    tone=tone,
+                )
+            )
+            if warnings is not None:
+                warnings.append("placeholder_fallback")
+                lost = [
+                    value
+                    for placeholder, value in protected.tokens.items()
+                    if placeholder in missing and not entity_present(value, restored)
+                ]
+                if lost:
+                    warnings.append("needs_human")
+        if contains_placeholder(restored):
+            # 兜底重译后正文里还留着 [T0] 这类标记，说明引擎把它当成正文吞了。
+            # 客户不能看到这种残留，标给人工处理。
+            if warnings is not None and "needs_human" not in warnings:
+                warnings.append("needs_human")
+        if target_language.lower().startswith("zh"):
+            # Engines pad restored tokens with spaces; in Chinese that reads
+            # as a typo, so gaps between CJK characters are closed.
+            restored = tighten_cjk_spacing(restored)
+        return restored
+
+    @staticmethod
+    def _protect_terms(terms: list[dict], protected: ProtectedText) -> list[dict]:
+        return [
+            {
+                "source": protected.apply_to_glossary_value(term["source"]),
+                "translation": protected.apply_to_glossary_value(term["translation"]),
+            }
+            for term in terms
+        ]
+
+    @staticmethod
+    def _resolve_tone(tone: str | None, scene: str | None) -> str:
+        if tone:
+            return tone
+        # Sales replies are quotes, specs and stock: lead with the number.
+        if scene == "sales":
+            return "direct"
+        return DEFAULT_TONE

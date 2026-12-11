@@ -1,0 +1,10 @@
+{
+  "_comment": "人工修正层。glossary.json 由 build_glossary.py 重新生成，直接改会被覆盖，所以修正放这里。依据见 docs/glossary/15-待业务确认.md。",
+  "_review": "cap 的 发帽/网帽 二选一、unit 的量词仍待业务最终拍板；改这里即可一键回滚。",
+  "cap": {
+    "zh-CN": "发帽"
+  },
+  "unit": {
+    "zh-CN": "顶"
+  }
+}

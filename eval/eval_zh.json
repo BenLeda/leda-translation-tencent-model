@@ -1,0 +1,518 @@
+{
+  "version": 1,
+  "note": "中文原文用例，手写，模拟客服真实回复",
+  "cases": [
+    {
+      "id": "zh-0001",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这款13x4的蕾丝前网我们有现货，单价$189，满10顶可以走批发价。",
+      "expected_terms": [],
+      "must_keep": [
+        "13x4",
+        "$189",
+        "10"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0002",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "起订量是每款20顶，混色混长度都可以，交期15天。",
+      "expected_terms": [
+        {
+          "source": "混色",
+          "translation": "Color mezclado"
+        }
+      ],
+      "must_keep": [
+        "20",
+        "15"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0003",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉，这批货的发网确实偏紧，我们可以免费补发两顶，你看行吗？",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0004",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "客户反馈洗了三次以后掉发比较严重，我们想先确认是不是用了护发素。",
+      "expected_terms": [
+        {
+          "source": "护发素",
+          "translation": "Acondicionador"
+        },
+        {
+          "source": "客户",
+          "translation": "Cliente"
+        },
+        {
+          "source": "反馈",
+          "translation": "Comentarios / Feedback"
+        },
+        {
+          "source": "掉发",
+          "translation": "Caída del cabello"
+        }
+      ],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0005",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "定制款需要你确认三个参数：帽型、密度130%、发际线位置。",
+      "expected_terms": [
+        {
+          "source": "发际线",
+          "translation": "Hairline"
+        },
+        {
+          "source": "定制",
+          "translation": "Custom-made / Tailor-made"
+        },
+        {
+          "source": "密度",
+          "translation": "Density"
+        }
+      ],
+      "must_keep": [
+        "130%"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0006",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "色号1B和2号我们都有库存，4号需要定做，大概20天。",
+      "expected_terms": [],
+      "must_keep": [
+        "2",
+        "4",
+        "20"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0007",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "运费按DHL实收，大概$35，清关税费由客户承担。",
+      "expected_terms": [
+        {
+          "source": "客户",
+          "translation": "Client / Customer"
+        }
+      ],
+      "must_keep": [
+        "$35"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0008",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这批订单的交期是收到定金后25天，我们会提前一周通知你。",
+      "expected_terms": [
+        {
+          "source": "订单",
+          "translation": "Pedido"
+        }
+      ],
+      "must_keep": [
+        "25"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0009",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "样品可以免费提供一片，运费到付，确认质量后再下大货。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0010",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "退款会在3个工作日内退回原账户，到账时间取决于你的银行。",
+      "expected_terms": [],
+      "must_keep": [
+        "3"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0011",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "如果是尺码不合适，7天内可以换货，但要保证吊牌完整。",
+      "expected_terms": [
+        {
+          "source": "保证",
+          "translation": "Guarantee / Warranty"
+        }
+      ],
+      "must_keep": [
+        "7"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0012",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "仓库查过了，是漏发了一顶，我们今天补发，单号明天发你。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0013",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "麻烦把汇款水单发我一下，财务确认后马上安排生产。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0014",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "批发价是阶梯的：50顶9折，100顶85折，200顶可以再谈。",
+      "expected_terms": [],
+      "must_keep": [
+        "50",
+        "9",
+        "100",
+        "85",
+        "200"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0015",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "前额是手织蕾丝的，前网很软，戴上去看不出发际线。",
+      "expected_terms": [
+        {
+          "source": "发际线",
+          "translation": "Línea de implantación"
+        }
+      ],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0016",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这款是递针工艺，头顶可以随意分缝，不会露白。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0017",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "发际线我们做了漂染处理，打结看不出来，可以扎起来。",
+      "expected_terms": [
+        {
+          "source": "发际线",
+          "translation": "Línea de implantación"
+        },
+        {
+          "source": "打结",
+          "translation": "Enredos"
+        }
+      ],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0018",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "网帽偏小的话可以换成大号，我们承担来回运费。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0019",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "头套是整头定制的，需要你提供头围、前后长和耳上长。",
+      "expected_terms": [
+        {
+          "source": "定制",
+          "translation": "Confección a medida"
+        }
+      ],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0020",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这个月下单有活动，满30顶送两顶，截止到30号。",
+      "expected_terms": [],
+      "must_keep": [
+        "30",
+        "30"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0021",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这款22英寸的暂时缺货，预计下周三到仓，要不要先发20英寸？",
+      "expected_terms": [
+        {
+          "source": "20英寸",
+          "translation": "20 pulgadas"
+        },
+        {
+          "source": "22英寸",
+          "translation": "22 pulgadas"
+        },
+        {
+          "source": "缺货",
+          "translation": "Agotado / Sin stock"
+        }
+      ],
+      "must_keep": [
+        "22",
+        "20"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0022",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "物流单号是DHL的，我已经发到你邮箱，预计5天到。",
+      "expected_terms": [],
+      "must_keep": [
+        "5"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0023",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "签收时请当面检查，如果有破损请拍照给我们，我们走理赔。",
+      "expected_terms": [
+        {
+          "source": "检查",
+          "translation": "Review / Check-up"
+        }
+      ],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0024",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "每顶配一个礼盒和一张保养卡，包装上不会写价格。",
+      "expected_terms": [
+        {
+          "source": "价格",
+          "translation": "Precio"
+        }
+      ],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0025",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "色差是因为批次不同，下一批我们会挑同缸号的发你。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0026",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "卷度是高温丝定型的，洗完自然干就能恢复，不要用直板夹。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0027",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "长度从14英寸到24英寸都有，每两英寸一个规格。",
+      "expected_terms": [
+        {
+          "source": "14英寸",
+          "translation": "14 Inches"
+        },
+        {
+          "source": "24英寸",
+          "translation": "24 Inches"
+        }
+      ],
+      "must_keep": [
+        "14",
+        "24"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0028",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这款是100%真人发，不是化纤，可以染可以烫。",
+      "expected_terms": [],
+      "must_keep": [
+        "100%"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0029",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "建议用无硅油洗发水，水温不要超过40度，洗完阴干。",
+      "expected_terms": [
+        {
+          "source": "洗发水",
+          "translation": "Shampoo"
+        },
+        {
+          "source": "建议",
+          "translation": "Recommendation"
+        }
+      ],
+      "must_keep": [
+        "40"
+      ],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    },
+    {
+      "id": "zh-0030",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "保修期是三个月，非人为损坏可以免费维修一次。",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "客服中文原话，用于机翻+润色 vs 大模型一次出的对比"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from app.glossary_builder import normalize_term
+from app.language_detector import LanguageDetector
+from app.text_protector import entity_present, protect_text
+
+
+ISSUE_TERM = "term"
+ISSUE_SEMANTIC = "semantic"
+ISSUE_ENTITY = "entity"
+ISSUE_LANGUAGE = "language"
+ISSUE_LENGTH = "length"
+ISSUE_PROMISE = "promise"
+ISSUE_ECHO = "echo"
+
+_EN_NEGATION_RE = re.compile(
+    r"\b(not|no|never|without|unless|except|none|nothing|nor|cannot|"
+    r"can't|don't|doesn't|isn't|aren't|won't)\b",
+    re.IGNORECASE,
+)
+_ES_NEGATION_RE = re.compile(
+    r"\b(no|nunca|sin|salvo|excepto|ningún|ninguna|nada|tampoco)\b",
+    re.IGNORECASE,
+)
+_ZH_NEGATION_RE = re.compile(r"不|没|无法|未|别|勿")
+# Idioms that contain a negation character without negating anything.
+_ZH_NEGATION_EXCEPTIONS = ("非常", "未来")
+
+_PROMISE_PATTERNS = {
+    "en": re.compile(
+        r"\b(guarantee[sd]?|warranty|refund[esd]?|lifetime)\b|free of charge",
+        re.IGNORECASE,
+    ),
+    "es": re.compile(
+        r"\b(garant[ií]a|garantizado|reembolso|gratis)\b",
+        re.IGNORECASE,
+    ),
+    "zh-CN": re.compile(r"保证|包退|退款|终身|免费"),
+}
+
+_PUNCT_RE = re.compile(r"[\s\W_]+", re.UNICODE)
+
+# Character counts are not comparable across scripts: one Chinese character
+# carries roughly two to three English words of content. A single 0.4-2.5 band
+# would flag almost every Chinese-to-English translation, so the bounds are
+# per direction. They only exist to catch gross truncation or padding.
+_LENGTH_BOUNDS_BY_DIRECTION = {
+    ("zh-CN", "en"): (0.5, 6.0),
+    ("zh-CN", "es"): (0.5, 6.0),
+    ("en", "zh-CN"): (0.15, 2.5),
+    ("es", "zh-CN"): (0.15, 2.5),
+}
+
+
+@dataclass(frozen=True)
+class ReviewIssue:
+    type: str
+    code: str
+    detail: str
+    fix: dict | None = None
+
+
+@dataclass(frozen=True)
+class ReviewResult:
+    passed: bool
+    issues: tuple[ReviewIssue, ...]
+    needs_human: bool = False
+
+    @property
+    def issue_types(self) -> set[str]:
+        return {issue.type for issue in self.issues}
+
+    def to_dict(self) -> dict:
+        return {
+            "passed": self.passed,
+            "needs_human": self.needs_human,
+            "issues": [
+                {
+                    "type": issue.type,
+                    "code": issue.code,
+                    "detail": issue.detail,
+                    "fix": issue.fix,
+                }
+                for issue in self.issues
+            ],
+        }
+
+
+class ReviewAgent:
+    """Deterministic post-translation review.
+
+    This runs on every request, so it may not call a model and must stay
+    cheap. It answers one question per rule: would shipping this translation
+    hurt the conversation? Anything it can repair without guessing, it
+    reports as a fix instead of a failure.
+    """
+
+    def __init__(
+        self,
+        *,
+        enabled: bool = True,
+        length_min: float = 0.4,
+        length_max: float = 2.5,
+        detector: LanguageDetector | None = None,
+    ):
+        self.enabled = enabled
+        self.length_min = length_min
+        self.length_max = length_max
+        self.detector = detector or LanguageDetector()
+
+    def review(
+        self,
+        source_text: str,
+        translated_text: str,
+        source_language: str,
+        target_language: str,
+        glossary_terms=(),
+    ) -> ReviewResult:
+        if not self.enabled:
+            return ReviewResult(passed=True, issues=())
+
+        issues: list[ReviewIssue] = []
+        issues.extend(self._check_entities(source_text, translated_text))
+        issues.extend(
+            self._check_terms(glossary_terms, translated_text, target_language)
+        )
+        language_issue = self._check_language(translated_text, target_language)
+        if language_issue:
+            issues.append(language_issue)
+        length_issue = self._check_length(
+            source_text, translated_text, source_language, target_language
+        )
+        if length_issue:
+            issues.append(length_issue)
+        negation_issue = self._check_negation(
+            source_text, translated_text, source_language, target_language
+        )
+        if negation_issue:
+            issues.append(negation_issue)
+        promise_issue = self._check_promise(
+            source_text, translated_text, source_language, target_language
+        )
+        if promise_issue:
+            issues.append(promise_issue)
+        echo_issue = self._check_echo(
+            source_text, translated_text, source_language, target_language
+        )
+        if echo_issue:
+            issues.append(echo_issue)
+
+        needs_human = any(
+            issue.type in {ISSUE_ENTITY, ISSUE_PROMISE}
+            or (issue.type == ISSUE_TERM and issue.fix is None)
+            for issue in issues
+        )
+        return ReviewResult(
+            passed=not issues,
+            issues=tuple(issues),
+            needs_human=needs_human,
+        )
+
+    def apply_term_fixes(
+        self, translated_text: str, issues
+    ) -> tuple[str, list[ReviewIssue]]:
+        text = translated_text
+        remaining: list[ReviewIssue] = []
+        for issue in issues:
+            if issue.type != ISSUE_TERM or not issue.fix:
+                remaining.append(issue)
+                continue
+            find = str(issue.fix.get("find") or "")
+            replace = str(issue.fix.get("replace") or "")
+            if not find or not replace:
+                remaining.append(issue)
+                continue
+            pattern = re.compile(re.escape(find), re.IGNORECASE)
+            text, count = pattern.subn(replace, text, count=1)
+            if count == 0:
+                remaining.append(issue)
+        return text, remaining
+
+    def _check_entities(
+        self, source_text: str, translated_text: str
+    ) -> list[ReviewIssue]:
+        issues: list[ReviewIssue] = []
+        seen: set[str] = set()
+        for entity in protect_text(source_text).tokens.values():
+            if entity in seen:
+                continue
+            seen.add(entity)
+            if not entity_present(entity, translated_text):
+                issues.append(
+                    ReviewIssue(
+                        type=ISSUE_ENTITY,
+                        code="entity_missing",
+                        detail=f"「{entity}」在译文中丢失或被改动",
+                    )
+                )
+        return issues
+
+    def _check_terms(
+        self, glossary_terms, translated_text: str, target_language: str
+    ) -> list[ReviewIssue]:
+        issues: list[ReviewIssue] = []
+        if not glossary_terms:
+            return issues
+        normalized_translation = normalize_term(translated_text)
+        for term in glossary_terms:
+            source = str(term.get("source") or "").strip()
+            translation = str(term.get("translation") or "").strip()
+            if not source or not translation:
+                continue
+            candidates = [part.strip() for part in translation.split("/") if part.strip()]
+            if not candidates:
+                continue
+            if self._term_present(candidates, translated_text, normalized_translation, target_language):
+                continue
+
+            leak = self._find_source_leak(source, translated_text, target_language)
+            if leak:
+                issues.append(
+                    ReviewIssue(
+                        type=ISSUE_TERM,
+                        code="term_untranslated",
+                        detail=f"术语「{source}」没有译成规范译法「{candidates[0]}」",
+                        fix={"find": leak, "replace": candidates[0]},
+                    )
+                )
+            else:
+                issues.append(
+                    ReviewIssue(
+                        type=ISSUE_TERM,
+                        code="term_missing",
+                        detail=f"术语「{source}」未使用规范译法「{candidates[0]}」",
+                    )
+                )
+        return issues
+
+    @staticmethod
+    def _term_present(
+        candidates: list[str],
+        translated_text: str,
+        normalized_translation: str,
+        target_language: str,
+    ) -> bool:
+        if target_language == "zh-CN":
+            return any(
+                normalize_term(candidate) in normalized_translation
+                for candidate in candidates
+            )
+        for candidate in candidates:
+            pattern = re.compile(
+                r"(?<!\w)" + re.escape(candidate) + r"(?!\w)", re.IGNORECASE
+            )
+            if pattern.search(translated_text):
+                return True
+        return False
+
+    @staticmethod
+    def _find_source_leak(
+        source: str, translated_text: str, target_language: str
+    ) -> str | None:
+        """Returns the source-language text still sitting in the translation."""
+        if target_language == "zh-CN":
+            variants = [part.strip() for part in source.split("/") if part.strip()]
+            for variant in variants:
+                if variant and variant in translated_text:
+                    return variant
+            return None
+
+        for variant in [part.strip() for part in source.split("/") if part.strip()]:
+            if not variant:
+                continue
+            if re.search(r"[\u3400-\u9fff]", variant) and variant in translated_text:
+                return variant
+        return None
+
+    def _check_language(
+        self, translated_text: str, target_language: str
+    ) -> ReviewIssue | None:
+        detected = self.detector.detect(translated_text)
+        if detected.language == target_language:
+            return None
+        if detected.confidence < 0.6:
+            return None
+        return ReviewIssue(
+            type=ISSUE_LANGUAGE,
+            code="language_mismatch",
+            detail=f"译文语种疑似 {detected.language}，与目标语 {target_language} 不一致",
+        )
+
+    def _check_length(
+        self,
+        source_text: str,
+        translated_text: str,
+        source_language: str,
+        target_language: str,
+    ) -> ReviewIssue | None:
+        if not source_text:
+            return None
+        low, high = _LENGTH_BOUNDS_BY_DIRECTION.get(
+            (source_language, target_language),
+            (self.length_min, self.length_max),
+        )
+        ratio = len(translated_text) / len(source_text)
+        if low <= ratio <= high:
+            return None
+        return ReviewIssue(
+            type=ISSUE_LENGTH,
+            code="length_out_of_range",
+            detail=f"译文长度比 {ratio:.2f} 超出 {low}-{high}",
+        )
+
+    def _check_negation(
+        self,
+        source_text: str,
+        translated_text: str,
+        source_language: str,
+        target_language: str,
+    ) -> ReviewIssue | None:
+        if self._count_negation(source_text, source_language) == 0:
+            return None
+        if self._count_negation(translated_text, target_language) == 0:
+            return ReviewIssue(
+                type=ISSUE_SEMANTIC,
+                code="negation_lost",
+                detail="原文有否定，译文里没有否定",
+            )
+        return None
+
+    @staticmethod
+    def _count_negation(text: str, language: str) -> int:
+        if language == "zh-CN":
+            cleaned = text
+            for exception in _ZH_NEGATION_EXCEPTIONS:
+                cleaned = cleaned.replace(exception, "")
+            return len(_ZH_NEGATION_RE.findall(cleaned))
+        if language == "es":
+            return len(_ES_NEGATION_RE.findall(text))
+        return len(_EN_NEGATION_RE.findall(text))
+
+    def _check_promise(
+        self,
+        source_text: str,
+        translated_text: str,
+        source_language: str,
+        target_language: str,
+    ) -> ReviewIssue | None:
+        target_pattern = _PROMISE_PATTERNS.get(target_language)
+        if target_pattern is None or not target_pattern.search(translated_text):
+            return None
+        source_pattern = _PROMISE_PATTERNS.get(source_language)
+        if source_pattern is not None and source_pattern.search(source_text):
+            return None
+        return ReviewIssue(
+            type=ISSUE_PROMISE,
+            code="promise_added",
+            detail="译文里出现了原文没有的承诺（保证/退款/免费等）",
+        )
+
+    def _check_echo(
+        self,
+        source_text: str,
+        translated_text: str,
+        source_language: str,
+        target_language: str,
+    ) -> ReviewIssue | None:
+        if source_language == target_language:
+            return None
+        if _PUNCT_RE.sub("", source_text.casefold()) != _PUNCT_RE.sub(
+            "", translated_text.casefold()
+        ):
+            return None
+        return ReviewIssue(
+            type=ISSUE_ECHO,
+            code="echo_translation",
+            detail="译文与原文完全相同，疑似没有翻译",
+        )
