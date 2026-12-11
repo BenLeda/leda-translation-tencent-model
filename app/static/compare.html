@@ -45,6 +45,7 @@
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .field span { font-size: 12px; color: var(--muted); }
   .field.tone { grid-column: 1 / -1; }
+  .hint { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
   select, textarea {
     font: inherit; color: inherit; background: #fff;
     border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
@@ -112,16 +113,8 @@
         <span>目标语言</span>
         <select id="target"></select>
       </label>
-      <label class="field tone">
-        <span>语气（只影响腾讯这条链路的提示词）</span>
-        <select id="tone">
-          <option value="">默认</option>
-          <option value="direct">直接 · 报价 / 库存</option>
-          <option value="neutral-business">常规商务</option>
-          <option value="apologetic">致歉 · 投诉 / 延误</option>
-        </select>
-      </label>
     </div>
+    <p class="hint" id="tone-hint">语气不用选：投诉、延误、退款这类会自动按致歉处理，报价、库存按直接处理，其余按常规商务。</p>
 
     <textarea id="text" maxlength="1500" placeholder="粘一句话进来，中文、英文、西语、葡语、法语、德语、日语、韩语、俄语、阿语、泰语、越南语都能互译"></textarea>
 
@@ -153,7 +146,7 @@
 (function () {
   var sourceEl = document.getElementById('source');
   var targetEl = document.getElementById('target');
-  var toneEl = document.getElementById('tone');
+  var hintEl = document.getElementById('tone-hint');
   var textEl = document.getElementById('text');
   var goEl = document.getElementById('go');
   var countEl = document.getElementById('count');
@@ -240,8 +233,7 @@
       body: JSON.stringify({
         text: text,
         source_language: sourceEl.value,
-        target_language: targetEl.value,
-        tone: toneEl.value || null
+        target_language: targetEl.value
       })
     })
       .then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body }; }); })
@@ -255,6 +247,14 @@
         (res.body.arms || []).forEach(function (arm) {
           setArm(arm.arm, arm.text, arm.latency_ms, arm.ok ? '' : arm.error, arm.polished);
         });
+        var labels = {
+          'direct': '直接（报价 / 库存）',
+          'neutral-business': '常规商务',
+          'apologetic': '致歉（投诉 / 延误）'
+        };
+        if (res.body.tone) {
+          hintEl.textContent = '本次语气：' + (labels[res.body.tone] || res.body.tone) + ' · 按原文自动判断';
+        }
       })
       .catch(function () {
         setArm('aliyun', '', 0, '网络错误，请检查服务是否启动。');

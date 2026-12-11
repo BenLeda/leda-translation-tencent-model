@@ -41,6 +41,33 @@ LANGUAGES: dict[str, str] = {
     "pl": "Polski",
 }
 
+# 语气不该让人选：客服打那句话的时候，心里想的是「我在道歉」还是「我在报价」，
+# 文字里本来就有信号。这里只做粗判，判不准就按常规商务。
+_APOLOGETIC_MARKERS = (
+    "抱歉", "对不起", "不好意思", "道歉", "延误", "延迟", "退款", "退货",
+    "投诉", "破损", "损坏", "漏发", "错发", "缺货", "补发", "色差",
+    "sorry", "apolog", "refund", "delay", "damaged", "broken", "wrong item",
+    "missing", "compensat", "disculpa", "perdón", "perdon", "lamentamos",
+    "retraso", "reembolso", "dañado", "faltante",
+)
+_DIRECT_MARKERS = (
+    "单价", "报价", "价格", "多少钱", "库存", "现货", "起订量", "交期",
+    "工期", "折扣", "运费",
+    "price", "quote", "quotation", "stock", "moq", "lead time", "discount",
+    "shipping cost", "how much",
+    "precio", "cotización", "cotizacion", "descuento", "envío", "envio",
+)
+
+
+def infer_tone(text: str) -> str:
+    """按文本内容猜语气，判不出来就按常规商务。"""
+    lowered = text.casefold()
+    if any(marker in lowered for marker in _APOLOGETIC_MARKERS):
+        return "apologetic"
+    if any(marker in lowered for marker in _DIRECT_MARKERS):
+        return "direct"
+    return "neutral-business"
+
 
 @dataclass(frozen=True)
 class ArmResult:
@@ -101,15 +128,21 @@ class CompareService:
         target_language: str,
         tone: str | None = None,
     ) -> dict:
+        # 页面不传语气时按原文自动判断，两条链路用同一个判断结果，对比才公平。
+        resolved_tone = tone or infer_tone(text)
         results = await asyncio.gather(
-            *(self._run(name, service, text, source_language, target_language, tone)
+            *(self._run(name, service, text, source_language, target_language, resolved_tone)
               for name, service in self._services.items())
         )
         detected = next(
             (result.detected_language for result in results if result.detected_language),
             "",
         )
-        return {"arms": [result.as_dict() for result in results], "detected_language": detected}
+        return {
+            "arms": [result.as_dict() for result in results],
+            "detected_language": detected,
+            "tone": resolved_tone,
+        }
 
     async def _run(
         self,
