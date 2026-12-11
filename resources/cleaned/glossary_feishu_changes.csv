@@ -1,0 +1,292 @@
+﻿kind,zh,en,es,old
+conflict,头顶区,Corona,Corona,es: Coronilla
+new,头发方向,Hair Directions,Direcciones del cabello [N],
+new,自由式,Freestyle,Estilo libre / Freestyle [N],
+new,前梳蓬松背头 / 后梳背头,Forward Pomp / Brush Back,Tupé hacia adelante / Peinado hacia atrás [N],
+new,平直后脑,Flat Back,Peinado hacia atrás plano [N],
+conflict,中分,Center Part,Raya al centro [N],en: Middle Part
+conflict,中分,Raya al centro [N],Raya al centro [N],es: Raya media
+new,左分,Left Part,Raya a la izquierda [N],
+new,右分,Right Part,Raya a la derecha [N],
+new,左微分,Left Break,Raya leve a la izquierda [N],
+new,右微分,Right Break,Raya leve a la derecha [N],
+new,左旋发旋,Leftward Whorl,Remolino hacia la izquierda [N],
+new,右旋发旋,Rightward Whorl,Remolino hacia la derecha [N],
+new,中心发旋,Center Whorl,Remolino central [N],
+conflict,定制假发,Custom-made hair systems,Prótesis capilares personalizadas [N],en: Custom hair system
+conflict,定制假发,Prótesis capilares personalizadas [N],Prótesis capilares personalizadas [N],es: Sistema capilar personalizado
+conflict,定制假发,Custom hair systems,Sistemas capilares a medida [N],en: Custom hair system
+conflict,定制假发,Sistemas capilares a medida [N],Sistemas capilares a medida [N],es: Prótesis capilares personalizadas [N]
+conflict,真人发假发,Natural hair wig,Peluca de cabello natural,en: Human Hair Wig
+conflict,真人发假发,Peluca de cabello natural,Peluca de cabello natural,es: Peluca de cabello humano
+conflict,定制假发,Customized wig,Peluca personalizada,en: Custom hair system
+conflict,定制假发,Peluca personalizada,Peluca personalizada,es: Prótesis capilares personalizadas [N]
+conflict,前发际线 / 发际线,Front Hairline,Línea frontal / Nacimiento frontal [N],en: Frontal hairline / Hairline
+conflict,前发际线 / 发际线,Línea frontal / Nacimiento frontal [N],Línea frontal / Nacimiento frontal [N],es: Línea frontal / Hairline
+new,聚氨酯前额发片,PU FRONTAL,Frontal de PU / Borde de PU [N],
+new,女士斑秃补发片,Women’s Patch Topper,Topper para mujer / Parche capilar [N],
+conflict,全头假发,FULL CAP HAIR SYSTEM,Prótesis de cabeza completa [N],en: Full Wig / Full Head Wig
+conflict,全头假发,Prótesis de cabeza completa [N],Prótesis de cabeza completa [N],es: Peluca completa
+new,混合基底假发,Hybrid hair systems,Sistemas capilares híbridos [N],
+new,毛发替代,hair replacement,Reemplazo capilar [N],
+new,前头形状,Front Contour / Front shape,Contorno frontal / Forma frontal [N],
+new,沃克胶带（品牌名）,Walker tape,Walker tape [N],
+conflict,造型师,Stylist,Estilista,en: hairstylists
+conflict,造型师,Estilista,Estilista,es: Estilistas capilares
+conflict,专家,Specialist,Especialista,en: Expert / Specialist
+conflict,专家,Especialista,Especialista,es: Experto
+conflict,造型师,Estilistas capilares [N],Estilistas capilares [N],es: Estilistas capilares
+conflict,沙龙店主,Dueño de salón [N],Dueño de salón [N],es: Dueño de salón
+conflict,批发商,Mayoristas [N],Mayoristas [N],es: Mayoristas
+conflict,经销商,Distribuidores [N],Distribuidores [N],es: Distribuidores
+conflict,专业假发品牌,Marca profesional de sistemas capilares [N],Marca profesional de sistemas capilares [N],es: Marca profesional de sistemas capilares
+conflict,单结,Nudo sencillo / Nudo simple [N],Nudo sencillo / Nudo simple [N],es: Nudo simple
+conflict,编织,Tejido / Picado [N],Tejido / Picado [N],es: Tejido
+new,双扣,Double flat knot,Nudo plano doble [N],
+new,反扣半,Double split knot,Nudo partido doble [N],
+new,直立扎针,Lift injected,Inyectado con elevación [N],
+new,常规扎针,Normal injected,Inyectado normal / Inyectado plano [N],
+new,扎针或者插针,Injected kno / injection knot,Nudo inyectado [N],
+conflict,真丝顶,Silk top / Base de seda [N],Silk top / Base de seda [N],es: Top de seda
+new,单扣,Single flat knot,Nudo plano simple [N],
+new,反半扣,Single split knot,Nudo partido simple [N],
+new,扣法,hair knot,Nudo de cabello [N],
+conflict,蕾丝网底,Lace / Encaje [N],Lace / Encaje [N],es: Lace
+conflict,薄纱 / 网底,Lace,Tul / Malla [N],en: Tulle / Lace
+conflict,薄纱 / 网底,Tul / Malla [N],Tul / Malla [N],es: Tul
+conflict,瑞士网 / 瑞士微网,Micro malla suiza / Malla suiza [N],Micro malla suiza / Malla suiza [N],es: Micro malla suiza
+new,单蕾丝,MONO LACE/ Monofilament lace,Encaje de monofilamento [N],
+new,基底类型,Base Type,Tipo de base [N],
+new,精细焊接单丝,Fine welded Monofilament,Monofilamento soldado fino [N],
+new,超细焊接单丝,super fine welded mono,Monofilamento soldado superfino [N],
+new,透明皮子,clear skin,Skin transparente / Micropiel [N],
+new,薄纱皮子,poly with gauze / skin with gauze,Skin con gasa / Poliuretano con gasa [N],
+conflict,皮围边,Perímetro de PU / Contorno de PU [N],Perímetro de PU / Contorno de PU [N],es: perímetro de poliuretano
+new,聚合物涂层,poly coated / poly coating,Recubrimiento de poliuretano [N],
+new,超细单丝网,super fine mono,Monofilamento superfino [N],
+new,精细单丝,fine mono,Monofilamento fino [N],
+conflict,全蕾丝,Full lace / Encaje completo [N],Full lace / Encaje completo [N],es: Encaje completo
+new,混合基底设计,HYBRID BASE DESIGN,Diseño de base híbrida [N],
+conflict,蕾丝前头,Lace front / Encaje frontal [N],Lace front / Encaje frontal [N],es: frontal de encaje
+new,全皮子,full skin,Full skin / Piel completa [N],
+conflict,超薄仿皮 / 超薄皮肤底,Ultra Thin Skin (UTS) / Piel ultrafina [N],Ultra Thin Skin (UTS) / Piel ultrafina [N],es: Ultra Thin Skin (UTS)
+conflict,薄仿皮,Skin fino / Piel fina [N],Skin fino / Piel fina [N],es: Skin fino
+conflict,法式蕾丝,French Lace / Encaje francés [N],French Lace / Encaje francés [N],es: Encaje francés
+conflict,瑞士蕾丝,Swiss lace / Micro Swiss lace,Swiss Lace / Micro Swiss / Encaje suizo [N],en: Swiss Lace
+conflict,瑞士蕾丝,Swiss Lace / Micro Swiss / Encaje suizo [N],Swiss Lace / Micro Swiss / Encaje suizo [N],es: Encaje suizo
+conflict,真丝顶,Silk Top / Base de seda [N],Silk Top / Base de seda [N],es: Top de seda
+new,洗酸,Acid Bath,Baño de ácido [N],
+conflict,漂结,Nudos decolorados [N],Nudos decolorados [N],es: Nudos decolorados
+new,未漂扣,Unbleached Knots,Nudos sin decolorar [N],
+new,反面边,undervent hai,Cabello de retorno invertido [N],
+new,后焗,dye after,Teñido posterior [N],
+new,折边,folded net,Borde doblado / Red doblada [N],
+conflict,反馈,Comentarios / Feedback [N],Comentarios / Feedback [N],es: Comentarios / Feedback
+conflict,投诉,Queja / Reclamación [N],Queja / Reclamación [N],es: Queja / Reclamación
+conflict,模具 / 模板,Template,Plantilla,en: Mold / Template
+conflict,模具 / 模板,Plantilla,Plantilla,es: Molde
+new,手工制作的,Handcrafted/handmade,,
+conflict,印度发,Cabello indio [N],Cabello indio [N],es: Cabello indio
+conflict,100%真人发 / 100%天然头发,Cabello 100% humano [N],Cabello 100% humano [N],es: Cabello 100% humano
+conflict,欧洲处女发 / 欧洲原生发,Cabello europeo [N],Cabello europeo [N],es: Cabello europeo
+conflict,顺发,Remy hair,Cabello Remy / Pelo Remy,en: Remy human hair
+conflict,顺发,Cabello Remy / Pelo Remy,Cabello Remy / Pelo Remy,es: Cabello humano Remy
+conflict,化纤发,Pelo sintético,Pelo sintético,es: Cabello sintético
+conflict,牦牛白发,Pelo de yak gris [N],Pelo de yak gris [N],es: Pelo de yak gris
+conflict,头发类型,Tipo de cabello [N],Tipo de cabello [N],es: Tipo de cabello
+conflict,印度顺发,Cabello Remy indio [N],Cabello Remy indio [N],es: Cabello Remy indio
+conflict,顺发,Cabello humano Remy [N],Cabello humano Remy [N],es: Cabello humano Remy
+conflict,真人白发,Canas humanas / Pelo gris humano [N],Canas humanas / Pelo gris humano [N],es: Canas humanas / Pelo gris humano
+conflict,化纤白发,Canas sintéticas / Pelo gris sintético [N],Canas sintéticas / Pelo gris sintético [N],es: Canas sintéticas / Pelo gris sintético
+conflict,密度板,Tabla de densidad [N],Tabla de densidad [N],es: Tabla de densidad
+conflict,色环,Anillo de color / Color ring [N],Anillo de color / Color ring [N],es: Muestrario de colores en anilla
+conflict,皮子厚度板,Tabla de grosor de PU [N],Tabla de grosor de PU [N],es: Tabla de grosor de PU
+conflict,卷发曲度板,Anillo de rizos y ondas [N],Anillo de rizos y ondas [N],es: Anillo de rizos y ondas
+conflict,网料板,Tabla de materiales base [N],Tabla de materiales base [N],es: Tabla de materiales base
+conflict,基础模型套件板,Kit de modelos de base [N],Kit de modelos de base [N],es: Kit de modelos de base
+conflict,网料颜色板,Anillo de colores de malla [N],Anillo de colores de malla [N],es: Anillo de colores de malla
+conflict,前头形状样品,Muestras de formas de contorno frontal [N],Muestras de formas de contorno frontal [N],es: Muestras de formas de contorno frontal
+conflict,皮子颜色板,Tabla de colores de piel [N],Tabla de colores de piel [N],es: Tabla de colores de piel
+conflict,稳定假发支架,Soporte estable para sistema capilar [N],Soporte estable para sistema capilar [N],es: Soporte estable para sistema capilar
+conflict,可调节假发架,Soporte de peluca ajustable [N],Soporte de peluca ajustable [N],es: Soporte de peluca ajustable
+conflict,可伸缩软尺,Cinta métrica suave retráctil [N],Cinta métrica suave retráctil [N],es: Cinta métrica suave retráctil
+conflict,密度板,Hair Volume Chart,Tabla de volumen de cabello [N],en: Density Chart
+conflict,密度板,Tabla de volumen de cabello [N],Tabla de volumen de cabello [N],es: Tabla de densidad
+conflict,挑染,Highlights / Streaks,Mechas,en: Highlight
+new,未漂,Unbleached,Sin decolorar [N],
+conflict,发色,Color de cabello [N],Color de cabello [N],es: color del cabello
+new,混合真人白发,Mixed With Gray Human Hair,Mezclado con canas humanas [N],
+new,混合化纤白发,Mixed With Gray Synthetic Hair,Mezclado con canas sintéticas [N],
+new,欧洲真人发颜色,European Human Hair Colors,Colores de cabello humano europeo [N],
+new,男士假发发色表,Men's Hair Systems Hair Color Chart,Tabla de colores para sistemas de hombre [N],
+conflict,直发,Straight hair,Cabello liso,en: Straight
+conflict,直发,Cabello liso,Cabello liso,es: Liso
+conflict,卷发,Curly hair,Cabello rizado,en: Curly
+conflict,卷发,Cabello rizado,Cabello rizado,es: Rizado
+new,卷发与波浪发,Curls and waves,Rizos y ondas [N],
+new,男士假发曲度,Curls for men's hair systems,Rizos para sistemas capilares de hombre [N],
+new,最低头发长度,Minimum Hair Length,Longitud mínima del cabello [N],
+new,曲度类型,Curl Type,Tipo de rizo [N],
+new,非永久性假发,Non-Permanent hair system,Sistema capilar no permanente [N],
+conflict,定制假发,Custom-made hair prosthesis,Prótesis capilar a medida,en: Custom hair system
+conflict,定制假发,Prótesis capilar a medida,Prótesis capilar a medida,es: Prótesis capilares personalizadas [N]
+conflict,在线商店,Tienda online [N],Tienda online [N],es: Tienda online
+conflict,在线购买,Compra online [N],Compra online [N],es: Compra online
+new,除胶剂,Adhesive remover,Limpiador de adhesivo / Disolvente de adhesivo [N],
+conflict,单根头发,Hebra de cabello única [N],Hebra de cabello única [N],es: Hebra de cabello única
+new,超稀密度(60%),Extra Light density (60%),Densidad extraligera (60%) [N],
+new,稀密度 (80%),Light density (80%),Densidad ligera (80%) [N],
+new,中稀密度(100%),Medium Light density (100%),Densidad media-ligera (100%) [N],
+new,中密度 (120%),Medium density (120%),Densidad media (120%) [N],
+new,中高密度(140%),Medium Heavy density (140%),Densidad media-alta (140%) [N],
+new,高密度(160%),Heavy density (160%),Densidad alta (160%) [N],
+new,中到中稀 (130%),Medium to Medium Heavy density (130%),Densidad media a media-alta (130%) [N],
+new,稀中到中密度(110%),Light/Medium to Medium density (110%),Densidad ligera/media a media (110%) [N],
+new,中高到高密度(150%),Medium Heavy to Heavy density (150%),Densidad media-alta a alta (150%) [N],
+new,极高密度(180%),Extra Heavy density (180%),Densidad extra-alta (180%) [N],
+conflict,蒙古发,Cabello mongol [N],Cabello mongol [N],es: Cabello mongol
+conflict,单一供体头发,De un solo donante / Cabello de coleta [N],De un solo donante / Cabello de coleta [N],es: Cabello de un solo donante
+conflict,个/年,Pieza/año [N],Pieza/año [N],es: Pieza/año
+conflict,假发专用洗发水,Shampoo for hair prosthesis,Champú para prótesis capilar,en: Hair system Shampoo
+conflict,假发专用洗发水,Champú para prótesis capilar,Champú para prótesis capilar,es: Champú para sistemas
+conflict,假发专用洗发水,Champú para sistemas [N],Champú para sistemas [N],es: Champú para sistemas
+conflict,假发专用洗发水,Hairpiece Shampoo,Champú para postizos [N],en: Hair system Shampoo
+conflict,假发专用洗发水,Champú para postizos [N],Champú para postizos [N],es: Champú para sistemas
+conflict,高效洗发水,Champú de alto rendimiento [N],Champú de alto rendimiento [N],es: Champú de alto rendimiento
+conflict,深层护发素,Acondicionador profundo [N],Acondicionador profundo [N],es: Acondicionador profundo
+conflict,免洗护发素,Acondicionador sin aclarado,Acondicionador sin aclarado,es: Acondicionador sin enjuague
+conflict,高效免洗护发素,Acondicionador sin aclarado de alto rendimiento [N],Acondicionador sin aclarado de alto rendimiento [N],es: Acondicionador sin aclarado de alto rendimiento
+new,水净化系统,water purification systems,Sistemas de purificación de agua [N],
+new,可持续发展计划,SUSTAINABLE DEVELOPMENT PROGRAMS,Programas de desarrollo sostenible [N],
+conflict,清洁,Limpieza [N],Limpieza [N],es: Limpieza
+conflict,洗涤,Lavado [N],Lavado [N],es: Lavado
+conflict,恢复/修复,Restaurar [N],Restaurar [N],es: Restaurar
+conflict,使用寿命,Useful life / Lifespan,Vida útil,en: Duration / Lifespan
+conflict,使用寿命,Vida útil,Vida útil,es: Duración
+conflict,恢复/修复,Restructure,Reestructurar,en: Restore
+conflict,恢复/修复,Reestructurar,Reestructurar,es: Restaurar
+conflict,造型,Styling / Hairstyle,Peinado,en: Styling
+conflict,造型,Peinado,Peinado,es: Estilización
+conflict,头发打结,Enredo de cabello [N],Enredo de cabello [N],es: Enredo de cabello
+new,超薄皮子底,Ultra-thin skin base,Base de skin ultrafina [N],
+conflict,扇形边缘,Escaloped / Borde festoneado [N],Escaloped / Borde festoneado [N],es: Escaloped
+new,扇形发际线,Scalloped Hairline,Línea frontal festoneada [N],
+conflict,焊接式,Soldado / Termosellado [N],Soldado / Termosellado [N],es: Welded
+conflict,注入式植发,Injected / Cabello inyectado,Injected / Cabello inyectado,es: Cabello inyectado
+conflict,V型环结,V-looped / Nudo en V [N],V-looped / Nudo en V [N],es: V-looped
+new,网底修剪指导,Base Cutting Guide,Guía de corte de base [N],
+new,勾扣技术,ventilation method,Método de ventilación / Implantación [N],
+conflict,订单表,Formulario de pedido [N],Formulario de pedido [N],es: Formulario de pedido
+conflict,色卡,Tabla de colores / Color ring [N],Tabla de colores / Color ring [N],es: Carta de colores
+conflict,委托 / 订单,Order,Pedido,en: Commission / Order
+conflict,委托 / 订单,Pedido,Pedido,es: Encargo
+conflict,发型预剪服务,Servicio de precorte [N],Servicio de precorte [N],es: Servicio de precorte
+conflict,加卡子,Añadir clips [N],Añadir clips [N],es: Añadir clips
+conflict,掉发 / 脱发,Hair Shedding,Caída del cabello [N],en: Hair loss
+conflict,掉发 / 脱发,Caída del cabello [N],Caída del cabello [N],es: Pérdida de cabello / Caída del cabello
+conflict,发旋区,Coronilla y remolino [N],Coronilla y remolino [N],es: Coronilla y remolino
+conflict,头顶区域,Parte superior completa [N],Parte superior completa [N],es: Parte superior completa
+conflict,全头用量,Cabeza completa [N],Cabeza completa [N],es: Cabeza completa
+conflict,试戴 / 应用,Fitting / Prueba [N],Fitting / Prueba [N],es: Fitting / Prueba
+conflict,应用 / 佩戴,Application / Attachment,Aplicación,en: Application
+conflict,应用 / 佩戴,Install,Instalación [N],en: Application
+conflict,应用 / 佩戴,Instalación [N],Instalación [N],es: Aplicación
+conflict,染发,Teñir el cabello [N],Teñir el cabello [N],es: Teñir el cabello
+conflict,漂发,Decolorar el cabello [N],Decolorar el cabello [N],es: Decolorar el cabello
+conflict,褪色,Pérdida de color / Desvanecimiento [N],Pérdida de color / Desvanecimiento [N],es: Pérdida de color
+conflict,染色处理,Procesamiento de color [N],Procesamiento de color [N],es: Procesamiento de color
+conflict,网底修剪,Corte de base [N],Corte de base [N],es: Corte de base
+conflict,烫发服务,Servicio de permanente [N],Servicio de permanente [N],es: Servicio de permanente
+conflict,库存充足,Inventario suficiente [N],Inventario suficiente [N],es: Inventario suficiente
+conflict,缺货,Agotado / Sin stock [N],Agotado / Sin stock [N],es: Agotado / Sin stock
+conflict,预售,Preventa / Reserva [N],Preventa / Reserva [N],es: Preventa / Reserva
+conflict,头皮保护剂,Protector de cuero cabelludo [N],Protector de cuero cabelludo [N],es: Protector de cuero cabelludo
+conflict,高效头皮保护剂,Protector de cuero cabelludo de alto rendimiento [N],Protector de cuero cabelludo de alto rendimiento [N],es: Protector de cuero cabelludo de alto rendimiento
+conflict,高效去角质产品,Peeling de alto rendimiento [N],Peeling de alto rendimiento [N],es: Peeling de alto rendimiento
+conflict,抗真菌剂,Antifungal Agent,Agente antifúngico [N],en: Antifungal
+conflict,抗真菌剂,Agente antifúngico [N],Agente antifúngico [N],es: Antifúngico
+conflict,隐形发际线,Hairline invisible [N],Hairline invisible [N],es: Línea capilar invisible
+new,渐变发际线,Graduated hairline,Hairline degradada [N],
+conflict,男士假发系统,Sistemas capilares para hombre [N],Sistemas capilares para hombre [N],es: Sistemas capilares para hombre
+conflict,研发与创新,"R&D&I (Research, Development and Innovation)","I+D+i (Investigación, Desarrollo e innovación)","en: I+D+i (Investigación, Desarrollo e innovación)"
+conflict,研发与创新,"I+D+i (Investigación, Desarrollo e innovación)","I+D+i (Investigación, Desarrollo e innovación)","es: R&D&I (Research, Development and Innovation)"
+conflict,补发系统 / 假发片 / 假发系统,Hair system,Prótesis capilar,en: Hair prosthesis / Hair system
+conflict,库存 / 现货,Stock / Ready-made,Stock,en: Stock
+conflict,库存 / 现货,Stock,Stock,es: Stock / Ready-made
+conflict,定制vs标准,Custom vs Standard,A medida vs Estándar,en: A medida vs Estándar
+conflict,定制vs标准,A medida vs Estándar,A medida vs Estándar,es: Custom vs Standard
+conflict,非侵入性的,Non-invasive,No invasivo,en: No invasivo
+conflict,非侵入性的,No invasivo,No invasivo,es: Non-invasive
+conflict,符合道德规范的来源,ethically sourced,De origen ético [N],en: De origen ético
+conflict,符合道德规范的来源,De origen ético [N],De origen ético [N],es: ethically sourced
+conflict,顺发,Remy hair,Cabello Remy / Pelo Remy,en: Remy human hair
+conflict,顺发,Cabello Remy / Pelo Remy,Cabello Remy / Pelo Remy,es: Cabello humano Remy
+conflict,化纤发,Pelo sintético,Pelo sintético,es: Cabello sintético
+conflict,密度板,Hair Volume Chart,,en: Density Chart
+conflict,假发专用洗发水,Shampoo for hair prosthesis,Champú para prótesis capilar,en: Hair system Shampoo
+conflict,假发专用洗发水,Champú para prótesis capilar,Champú para prótesis capilar,es: Champú para sistemas
+conflict,假发专用洗发水,Hairpiece Shampoo,,en: Hair system Shampoo
+conflict,高效洗发水,Hi-Shampoo,Hi-Shampoo,es: Champú de alto rendimiento
+conflict,免洗护发素,Acondicionador sin aclarado,Acondicionador sin aclarado,es: Acondicionador sin enjuague
+conflict,单一供体头发,One head,One head,es: Cabello de un solo donante
+conflict,模具 / 模板,Template,Plantilla,en: Mold / Template
+conflict,模具 / 模板,Plantilla,Plantilla,es: Molde
+conflict,薄纱 / 网底,Lace,Tul,en: Tulle / Lace
+conflict,法式蕾丝,French Lace,French Lace,es: Encaje francés
+conflict,瑞士蕾丝,Swiss lace / Micro Swiss lace,Swiss Lace / Micro Swiss,en: Swiss Lace
+conflict,瑞士蕾丝,Swiss Lace / Micro Swiss,Swiss Lace / Micro Swiss,es: Encaje suizo
+conflict,真丝顶,Silk Top,Silk Top,es: Top de seda
+conflict,头皮保护剂,Scalp Protector,Scalp Protector,es: Protector de cuero cabelludo
+conflict,抗真菌剂,Antifungal Agent,,en: Antifungal
+conflict,恢复/修复,Restructure,Reestructurar,en: Restore
+conflict,恢复/修复,Reestructurar,Reestructurar,es: Restaurar
+conflict,头皮透气 / 供氧,Scalp breathability,,en: Oxygenate the scalp
+conflict,造型,Styling / Hairstyle,Peinado,en: Styling
+conflict,造型,Peinado,Peinado,es: Estilización
+conflict,研发与创新,"R&D&I (Research, Development and Innovation)","I+D+i (Investigación, Desarrollo e innovación)","en: I+D+i (Investigación, Desarrollo e innovación)"
+conflict,研发与创新,"I+D+i (Investigación, Desarrollo e innovación)","I+D+i (Investigación, Desarrollo e innovación)","es: R&D&I (Research, Development and Innovation)"
+conflict,补发系统 / 假发片 / 假发系统,Hair system,"Prótesis
+capilar",en: Hair prosthesis / Hair system
+conflict,库存 / 现货,Stock / Ready-made,Stock,en: Stock
+conflict,库存 / 现货,Stock,Stock,es: Stock / Ready-made
+conflict,定制vs标准,Custom vs Standard,A medida vs Estándar,en: A medida vs Estándar
+conflict,定制vs标准,A medida vs Estándar,A medida vs Estándar,es: Custom vs Standard
+conflict,非侵入性的,Non-invasive,No invasivo,en: No invasivo
+conflict,非侵入性的,No invasivo,No invasivo,es: Non-invasive
+conflict,符合道德规范的来源,ethically sourced,,en: De origen ético
+conflict,头顶区,Corona,Corona,es: Coronilla
+conflict,中分,Center Part,,en: Middle Part
+conflict,注入式植发,Injected / Cabello inyectado,Injected / Cabello inyectado,es: Cabello inyectado
+conflict,试戴 / 应用,Fitting,Fitting,es: Fitting / Prueba
+conflict,应用 / 佩戴,Application / Attachment,Aplicación,en: Application
+conflict,应用 / 佩戴,Install,,en: Application
+new,30天轻松退货,30-Day Easy Return,,
+new,90天保修保证,90-Day Warranty Guarantee,,
+conflict,造型师,Stylist,Estilista,en: hairstylists
+conflict,造型师,Estilista,Estilista,es: Estilistas capilares
+conflict,专家,Specialist,Especialista,en: Expert / Specialist
+conflict,专家,Especialista,Especialista,es: Experto
+conflict,定制假发,Custom-made hair systems,,en: Custom hair system
+conflict,定制假发,Custom hair systems,,en: Custom hair system
+conflict,真人发假发,Natural hair wig,Peluca de cabello natural,en: Human Hair Wig
+conflict,真人发假发,Peluca de cabello natural,Peluca de cabello natural,es: Peluca de cabello humano
+conflict,定制假发,Customized wig,Peluca personalizada,en: Custom hair system
+conflict,定制假发,Peluca personalizada,Peluca personalizada,es: Prótesis capilares personalizadas [N]
+conflict,前发际线 / 发际线,Front Hairline,,en: Frontal hairline / Hairline
+conflict,全头假发,FULL CAP HAIR SYSTEM,,en: Full Wig / Full Head Wig
+conflict,掉发 / 脱发,Hair Shedding,,en: Hair loss
+conflict,使用寿命,Useful life / Lifespan,Vida útil,en: Duration / Lifespan
+conflict,使用寿命,Vida útil,Vida útil,es: Duración
+conflict,在线商店,Shop online,Shop online,es: Tienda online
+conflict,挑染,Highlights / Streaks,Mechas,en: Highlight
+conflict,直发,Straight hair,Cabello liso,en: Straight
+conflict,直发,Cabello liso,Cabello liso,es: Liso
+conflict,卷发,Curly hair,Cabello rizado,en: Curly
+conflict,卷发,Cabello rizado,Cabello rizado,es: Rizado
+conflict,订单表,Order form,Order form,es: Formulario de pedido
+conflict,色卡,Chart de colores,Chart de colores,es: Carta de colores
+conflict,委托 / 订单,Order,Pedido,en: Commission / Order
+conflict,委托 / 订单,Pedido,Pedido,es: Encargo
+conflict,定制假发,Custom-made hair prosthesis,Prótesis capilar a medida,en: Custom hair system
+conflict,定制假发,Prótesis capilar a medida,Prótesis capilar a medida,es: Prótesis capilares personalizadas [N]
+conflict,单结,Nudo sencillo,Nudo sencillo,es: Nudo simple

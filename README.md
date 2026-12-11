@@ -524,13 +524,19 @@ compose.yaml              本地/服务器容器启动配置
 
 ## 词库说明
 
-词库从 `resources/raw_skill/resources/*.md` 构建，再用 `scripts/merge_de_glossary.py` 并入德语产品术语。当前 911 条主术语，其中 850 条可用、27 条带德语。德语来源只有产品信息一份，覆盖远小于中/英/西，所以页面先不放德语；要开德语，先把词库那一列补齐。
+当前 983 条主术语，中/英/西/德四列齐全：
 
-重建顺序（顺序不能反，构建脚本会重写 glossary.json）：
+- 中英西来自 `resources/raw_skill/resources/*.md` 两份行业文档；
+- 德语里 28 条来自业务给的《DE产品信息统一术语》，其余由模型按中英西推导，再用两家模型交叉审校、在线词典核对，改了 29 条（见 `scripts/apply_de_fixes.py`）；
+- 另有 72 条来自飞书术语表（`resources/feishu/*.xlsx`，业务维护的西/英/中三列，德语由模型补），合并脚本 `scripts/merge_feishu_glossary.py`，冲突明细在 `resources/cleaned/glossary_feishu_changes.csv`。
+
+重建顺序（顺序不能反，每一步都会重写 glossary.json）：
 
 ```bash
-python scripts/build_glossary.py
-python scripts/merge_de_glossary.py <德语术语文件>
+python scripts/build_glossary.py                       # 中英西
+python scripts/merge_de_glossary.py <德语术语文件>      # 业务德语
+python scripts/merge_feishu_glossary.py --apply         # 飞书三列表
+python scripts/fill_missing_languages.py               # 补齐缺的语种
 ```
 
 「50顶」这类量词在 `app/unit_normalizer.py` 里统一换成「50件」再锁定成 `50 pieces / 50 piezas / 50 Stück`，避免引擎译成 50 tops。

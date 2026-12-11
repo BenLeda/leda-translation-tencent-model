@@ -4402,7 +4402,7 @@
     "status": "ready",
     "zh-CN": "定制假发",
     "en": "Custom hair system",
-    "es": "Sistema capilar personalizado",
+    "es": "Prótesis capilares personalizadas [N]",
     "variants": [
       {
         "zh-CN": "定制假发",
@@ -4417,7 +4417,7 @@
       }
     ],
     "de": "Maßgefertigtes Haarsystem",
-    "es_source": "machine",
+    "es_source": "feishu",
     "de_source": "machine"
   },
   {
@@ -20572,7 +20572,7 @@
     "status": "ready",
     "zh-CN": "皮围边",
     "en": "PU perimeter",
-    "es": "perímetro de poliuretano",
+    "es": "Perímetro de PU / Contorno de PU [N]",
     "de": "Skin-Umrandung",
     "variants": [
       {
@@ -20584,7 +20584,7 @@
       }
     ],
     "en_source": "machine",
-    "es_source": "machine"
+    "es_source": "feishu"
   },
   {
     "key": "皮边",
@@ -20610,7 +20610,7 @@
     "status": "ready",
     "zh-CN": "蕾丝前头",
     "en": "lace front",
-    "es": "frontal de encaje",
+    "es": "Lace front / Encaje frontal [N]",
     "de": "Lace Front",
     "variants": [
       {
@@ -20622,7 +20622,7 @@
       }
     ],
     "en_source": "machine",
-    "es_source": "machine"
+    "es_source": "feishu"
   },
   {
     "key": "前头",
@@ -20852,7 +20852,7 @@
     "status": "ready",
     "zh-CN": "发色",
     "en": "hair color",
-    "es": "color del cabello",
+    "es": "Color de cabello [N]",
     "de": "Haarfarbe",
     "variants": [
       {
@@ -20871,7 +20871,7 @@
       }
     ],
     "en_source": "machine",
-    "es_source": "machine"
+    "es_source": "feishu"
   },
   {
     "key": "带灰度",
@@ -20923,5 +20923,800 @@
         "de": "Basis"
       }
     ]
+  },
+  {
+    "key": "头发方向",
+    "status": "ready",
+    "zh-CN": "头发方向",
+    "en": "Hair Directions",
+    "es": "Direcciones del cabello [N]",
+    "de": "Haarrichtungen",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "自由式",
+    "status": "ready",
+    "zh-CN": "自由式",
+    "en": "Freestyle",
+    "es": "Estilo libre / Freestyle [N]",
+    "de": "Freestyle",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "前梳蓬松背头 后梳背头",
+    "status": "ready",
+    "zh-CN": "前梳蓬松背头 / 后梳背头",
+    "en": "Forward Pomp / Brush Back",
+    "es": "Tupé hacia adelante / Peinado hacia atrás [N]",
+    "de": "Nach vorn frisierter Pompadour / Nach hinten gekämmt",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "平直后脑",
+    "status": "ready",
+    "zh-CN": "平直后脑",
+    "en": "Flat Back",
+    "es": "Peinado hacia atrás plano [N]",
+    "de": "Flacher Hinterkopf",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "左分",
+    "status": "ready",
+    "zh-CN": "左分",
+    "en": "Left Part",
+    "es": "Raya a la izquierda [N]",
+    "de": "Linksscheitel",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "右分",
+    "status": "ready",
+    "zh-CN": "右分",
+    "en": "Right Part",
+    "es": "Raya a la derecha [N]",
+    "de": "Rechtsscheitel",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "左微分",
+    "status": "ready",
+    "zh-CN": "左微分",
+    "en": "Left Break",
+    "es": "Raya leve a la izquierda [N]",
+    "de": "Leichter Linksbruch",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "右微分",
+    "status": "ready",
+    "zh-CN": "右微分",
+    "en": "Right Break",
+    "es": "Raya leve a la derecha [N]",
+    "de": "Leichter Rechtsbruch",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "左旋发旋",
+    "status": "ready",
+    "zh-CN": "左旋发旋",
+    "en": "Leftward Whorl",
+    "es": "Remolino hacia la izquierda [N]",
+    "de": "Linksdrehender Wirbel",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "右旋发旋",
+    "status": "ready",
+    "zh-CN": "右旋发旋",
+    "en": "Rightward Whorl",
+    "es": "Remolino hacia la derecha [N]",
+    "de": "Rechtsdrehender Wirbel",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "中心发旋",
+    "status": "ready",
+    "zh-CN": "中心发旋",
+    "en": "Center Whorl",
+    "es": "Remolino central [N]",
+    "de": "Mittelwirbel",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "聚氨酯前额发片",
+    "status": "ready",
+    "zh-CN": "聚氨酯前额发片",
+    "en": "PU FRONTAL",
+    "es": "Frontal de PU / Borde de PU [N]",
+    "de": "PU-Frontteil",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "女士斑秃补发片",
+    "status": "ready",
+    "zh-CN": "女士斑秃补发片",
+    "en": "Women’s Patch Topper",
+    "es": "Topper para mujer / Parche capilar [N]",
+    "de": "Damen-Topper für kahle Stellen",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "混合基底假发",
+    "status": "ready",
+    "zh-CN": "混合基底假发",
+    "en": "Hybrid hair systems",
+    "es": "Sistemas capilares híbridos [N]",
+    "de": "Hybride Haarsysteme",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "毛发替代",
+    "status": "ready",
+    "zh-CN": "毛发替代",
+    "en": "hair replacement",
+    "es": "Reemplazo capilar [N]",
+    "de": "Haarersatz",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "前头形状",
+    "status": "ready",
+    "zh-CN": "前头形状",
+    "en": "Front Contour / Front shape",
+    "es": "Contorno frontal / Forma frontal [N]",
+    "de": "Frontkontur / Frontform",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "沃克胶带 品牌名",
+    "status": "ready",
+    "zh-CN": "沃克胶带（品牌名）",
+    "en": "Walker tape",
+    "es": "Walker tape [N]",
+    "de": "Walker Tape",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "双扣",
+    "status": "ready",
+    "zh-CN": "双扣",
+    "en": "Double flat knot",
+    "es": "Nudo plano doble [N]",
+    "de": "Doppelter flacher Knoten",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "反扣半",
+    "status": "ready",
+    "zh-CN": "反扣半",
+    "en": "Double split knot",
+    "es": "Nudo partido doble [N]",
+    "de": "Doppelt geteilter Knoten",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "直立扎针",
+    "status": "ready",
+    "zh-CN": "直立扎针",
+    "en": "Lift injected",
+    "es": "Inyectado con elevación [N]",
+    "de": "Aufrecht injiziert",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "常规扎针",
+    "status": "ready",
+    "zh-CN": "常规扎针",
+    "en": "Normal injected",
+    "es": "Inyectado normal / Inyectado plano [N]",
+    "de": "Normale Injektion",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "扎针或者插针",
+    "status": "ready",
+    "zh-CN": "扎针或者插针",
+    "en": "Injected kno / injection knot",
+    "es": "Nudo inyectado [N]",
+    "de": "Injektionsknoten",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "单扣",
+    "status": "ready",
+    "zh-CN": "单扣",
+    "en": "Single flat knot",
+    "es": "Nudo plano simple [N]",
+    "de": "Einfacher flacher Knoten",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "反半扣",
+    "status": "ready",
+    "zh-CN": "反半扣",
+    "en": "Single split knot",
+    "es": "Nudo partido simple [N]",
+    "de": "Einfacher geteilter Knoten",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "扣法",
+    "status": "ready",
+    "zh-CN": "扣法",
+    "en": "hair knot",
+    "es": "Nudo de cabello [N]",
+    "de": "Haarknoten",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "单蕾丝",
+    "status": "ready",
+    "zh-CN": "单蕾丝",
+    "en": "MONO LACE/ Monofilament lace",
+    "es": "Encaje de monofilamento [N]",
+    "de": "Einfaches Monofilament-Lace",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "基底类型",
+    "status": "ready",
+    "zh-CN": "基底类型",
+    "en": "Base Type",
+    "es": "Tipo de base [N]",
+    "de": "Basistyp",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "精细焊接单丝",
+    "status": "ready",
+    "zh-CN": "精细焊接单丝",
+    "en": "Fine welded Monofilament",
+    "es": "Monofilamento soldado fino [N]",
+    "de": "Feines verschweißtes Monofilament",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "超细焊接单丝",
+    "status": "ready",
+    "zh-CN": "超细焊接单丝",
+    "en": "super fine welded mono",
+    "es": "Monofilamento soldado superfino [N]",
+    "de": "Ultrafeines verschweißtes Monofilament",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "透明皮子",
+    "status": "ready",
+    "zh-CN": "透明皮子",
+    "en": "clear skin",
+    "es": "Skin transparente / Micropiel [N]",
+    "de": "Transparente PU-Haut",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "薄纱皮子",
+    "status": "ready",
+    "zh-CN": "薄纱皮子",
+    "en": "poly with gauze / skin with gauze",
+    "es": "Skin con gasa / Poliuretano con gasa [N]",
+    "de": "PU mit Gaze / Haut mit Gaze",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "聚合物涂层",
+    "status": "ready",
+    "zh-CN": "聚合物涂层",
+    "en": "poly coated / poly coating",
+    "es": "Recubrimiento de poliuretano [N]",
+    "de": "Polymerbeschichtung",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "超细单丝网",
+    "status": "ready",
+    "zh-CN": "超细单丝网",
+    "en": "super fine mono",
+    "es": "Monofilamento superfino [N]",
+    "de": "Ultrafeines Monofilament",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "精细单丝",
+    "status": "ready",
+    "zh-CN": "精细单丝",
+    "en": "fine mono",
+    "es": "Monofilamento fino [N]",
+    "de": "Feines Monofilament",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "混合基底设计",
+    "status": "ready",
+    "zh-CN": "混合基底设计",
+    "en": "HYBRID BASE DESIGN",
+    "es": "Diseño de base híbrida [N]",
+    "de": "Hybrid-Basiskonstruktion",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "全皮子",
+    "status": "ready",
+    "zh-CN": "全皮子",
+    "en": "full skin",
+    "es": "Full skin / Piel completa [N]",
+    "de": "Voll-PU",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "洗酸",
+    "status": "ready",
+    "zh-CN": "洗酸",
+    "en": "Acid Bath",
+    "es": "Baño de ácido [N]",
+    "de": "Säurebad",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "未漂扣",
+    "status": "ready",
+    "zh-CN": "未漂扣",
+    "en": "Unbleached Knots",
+    "es": "Nudos sin decolorar [N]",
+    "de": "Ungebleichte Knoten",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "反面边",
+    "status": "ready",
+    "zh-CN": "反面边",
+    "en": "undervent hai",
+    "es": "Cabello de retorno invertido [N]",
+    "de": "Invertiertes Rückhaar",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "后焗",
+    "status": "ready",
+    "zh-CN": "后焗",
+    "en": "dye after",
+    "es": "Teñido posterior [N]",
+    "de": "Nachträgliches Färben",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "折边",
+    "status": "ready",
+    "zh-CN": "折边",
+    "en": "folded net",
+    "es": "Borde doblado / Red doblada [N]",
+    "de": "Gefaltetes Netz",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "手工制作的",
+    "status": "ready",
+    "zh-CN": "手工制作的",
+    "en": "Handcrafted/handmade",
+    "es": "Hecho a mano",
+    "de": "Handgefertigt",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine",
+    "es_source": "manual"
+  },
+  {
+    "key": "未漂",
+    "status": "ready",
+    "zh-CN": "未漂",
+    "en": "Unbleached",
+    "es": "Sin decolorar [N]",
+    "de": "Ungebleicht",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "混合真人白发",
+    "status": "ready",
+    "zh-CN": "混合真人白发",
+    "en": "Mixed With Gray Human Hair",
+    "es": "Mezclado con canas humanas [N]",
+    "de": "Mit grauem Echthaar gemischt",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "混合化纤白发",
+    "status": "ready",
+    "zh-CN": "混合化纤白发",
+    "en": "Mixed With Gray Synthetic Hair",
+    "es": "Mezclado con canas sintéticas [N]",
+    "de": "Mit grauem Kunsthaar gemischt",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "欧洲真人发颜色",
+    "status": "ready",
+    "zh-CN": "欧洲真人发颜色",
+    "en": "European Human Hair Colors",
+    "es": "Colores de cabello humano europeo [N]",
+    "de": "Europäische Echthaarfarben",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "男士假发发色表",
+    "status": "ready",
+    "zh-CN": "男士假发发色表",
+    "en": "Men's Hair Systems Hair Color Chart",
+    "es": "Tabla de colores para sistemas de hombre [N]",
+    "de": "Haarfarbkarte für Herren-Haarsysteme",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "卷发与波浪发",
+    "status": "ready",
+    "zh-CN": "卷发与波浪发",
+    "en": "Curls and waves",
+    "es": "Rizos y ondas [N]",
+    "de": "Locken und Wellen",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "男士假发曲度",
+    "status": "ready",
+    "zh-CN": "男士假发曲度",
+    "en": "Curls for men's hair systems",
+    "es": "Rizos para sistemas capilares de hombre [N]",
+    "de": "Locken für Herren-Haarsysteme",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "最低头发长度",
+    "status": "ready",
+    "zh-CN": "最低头发长度",
+    "en": "Minimum Hair Length",
+    "es": "Longitud mínima del cabello [N]",
+    "de": "Minimale Haarlänge",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "曲度类型",
+    "status": "ready",
+    "zh-CN": "曲度类型",
+    "en": "Curl Type",
+    "es": "Tipo de rizo [N]",
+    "de": "Lockentyp",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "非永久性假发",
+    "status": "ready",
+    "zh-CN": "非永久性假发",
+    "en": "Non-Permanent hair system",
+    "es": "Sistema capilar no permanente [N]",
+    "de": "Nicht dauerhaftes Haarsystem",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "除胶剂",
+    "status": "ready",
+    "zh-CN": "除胶剂",
+    "en": "Adhesive remover",
+    "es": "Limpiador de adhesivo / Disolvente de adhesivo [N]",
+    "de": "Kleberentferner",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "超稀密度 60",
+    "status": "ready",
+    "zh-CN": "超稀密度(60%)",
+    "en": "Extra Light density (60%)",
+    "es": "Densidad extraligera (60%) [N]",
+    "de": "Extra leichte Haardichte (60 %)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "稀密度 80",
+    "status": "ready",
+    "zh-CN": "稀密度 (80%)",
+    "en": "Light density (80%)",
+    "es": "Densidad ligera (80%) [N]",
+    "de": "Leichte Haardichte (80 %)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "中稀密度 100",
+    "status": "ready",
+    "zh-CN": "中稀密度(100%)",
+    "en": "Medium Light density (100%)",
+    "es": "Densidad media-ligera (100%) [N]",
+    "de": "Mittelleichte Haardichte (100 %)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "中密度 120",
+    "status": "ready",
+    "zh-CN": "中密度 (120%)",
+    "en": "Medium density (120%)",
+    "es": "Densidad media (120%) [N]",
+    "de": "Mittlere Haardichte (120 %)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "中高密度 140",
+    "status": "ready",
+    "zh-CN": "中高密度(140%)",
+    "en": "Medium Heavy density (140%)",
+    "es": "Densidad media-alta (140%) [N]",
+    "de": "Mittelhohe Haardichte (140 %)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "高密度 160",
+    "status": "ready",
+    "zh-CN": "高密度(160%)",
+    "en": "Heavy density (160%)",
+    "es": "Densidad alta (160%) [N]",
+    "de": "Hohe Haardichte (160 %)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "中到中稀 130",
+    "status": "ready",
+    "zh-CN": "中到中稀 (130%)",
+    "en": "Medium to Medium Heavy density (130%)",
+    "es": "Densidad media a media-alta (130%) [N]",
+    "de": "Mittlere bis mittelhohe Haardichte (130 %)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "稀中到中密度 110",
+    "status": "ready",
+    "zh-CN": "稀中到中密度(110%)",
+    "en": "Light/Medium to Medium density (110%)",
+    "es": "Densidad ligera/media a media (110%) [N]",
+    "de": "Leichte/mittlere bis mittlere Haardichte (110%)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "中高到高密度 150",
+    "status": "ready",
+    "zh-CN": "中高到高密度(150%)",
+    "en": "Medium Heavy to Heavy density (150%)",
+    "es": "Densidad media-alta a alta (150%) [N]",
+    "de": "Mittelhohe bis hohe Haardichte (150%)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "极高密度 180",
+    "status": "ready",
+    "zh-CN": "极高密度(180%)",
+    "en": "Extra Heavy density (180%)",
+    "es": "Densidad extra-alta (180%) [N]",
+    "de": "Extra hohe Haardichte (180%)",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "水净化系统",
+    "status": "ready",
+    "zh-CN": "水净化系统",
+    "en": "water purification systems",
+    "es": "Sistemas de purificación de agua [N]",
+    "de": "Wasseraufbereitungssysteme",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "可持续发展计划",
+    "status": "ready",
+    "zh-CN": "可持续发展计划",
+    "en": "SUSTAINABLE DEVELOPMENT PROGRAMS",
+    "es": "Programas de desarrollo sostenible [N]",
+    "de": "Programme für nachhaltige Entwicklung",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "超薄皮子底",
+    "status": "ready",
+    "zh-CN": "超薄皮子底",
+    "en": "Ultra-thin skin base",
+    "es": "Base de skin ultrafina [N]",
+    "de": "Ultradünne Skin-Basis",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "扇形发际线",
+    "status": "ready",
+    "zh-CN": "扇形发际线",
+    "en": "Scalloped Hairline",
+    "es": "Línea frontal festoneada [N]",
+    "de": "Gezackter Haaransatz",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "网底修剪指导",
+    "status": "ready",
+    "zh-CN": "网底修剪指导",
+    "en": "Base Cutting Guide",
+    "es": "Guía de corte de base [N]",
+    "de": "Anleitung zum Zuschneiden der Basis",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "勾扣技术",
+    "status": "ready",
+    "zh-CN": "勾扣技术",
+    "en": "ventilation method",
+    "es": "Método de ventilación / Implantación [N]",
+    "de": "Ventilationsmethode",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "渐变发际线",
+    "status": "ready",
+    "zh-CN": "渐变发际线",
+    "en": "Graduated hairline",
+    "es": "Hairline degradada [N]",
+    "de": "Abgestufter Haaransatz",
+    "variants": [],
+    "source": "feishu",
+    "de_source": "machine"
+  },
+  {
+    "key": "30天轻松退货",
+    "status": "ready",
+    "zh-CN": "30天轻松退货",
+    "en": "30-Day Easy Return",
+    "es": "Devolución fácil en 30 días",
+    "de": "Einfache Rückgabe innerhalb von 30 Tagen",
+    "variants": [],
+    "source": "feishu",
+    "es_source": "machine",
+    "de_source": "machine"
+  },
+  {
+    "key": "90天保修保证",
+    "status": "ready",
+    "zh-CN": "90天保修保证",
+    "en": "90-Day Warranty Guarantee",
+    "es": "Garantía de 90 días",
+    "de": "90-tägige Garantie",
+    "variants": [],
+    "source": "feishu",
+    "es_source": "machine",
+    "de_source": "machine"
   }
 ]

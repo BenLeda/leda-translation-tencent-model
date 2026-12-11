@@ -11,3 +11,6 @@ eval/cross_eval_*.json
 # 合并前的词库备份，只留本地
 resources/cleaned/*.before-*.json
 
+# 飞书导出的原始表格：内容已并进 glossary.json，原表只留本地
+resources/feishu/
+
