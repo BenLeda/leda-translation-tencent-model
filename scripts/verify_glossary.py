@@ -105,6 +105,7 @@ def main() -> None:
     parser.add_argument("--judges", default="anthropic/claude-fable-5.2,google/gemini-4-hydrogen")
     parser.add_argument("--batch-size", type=int, default=25)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--min-index", type=int, default=0, help="只看这个词库下标之后的条目（新并入的用）")
     parser.add_argument("--report", type=Path, default=PROJECT_ROOT / "resources" / "cleaned" / "glossary_de_verify.csv")
     parser.add_argument("--apply", action="store_true", help="把两票一致的修正写回术语库")
     args = parser.parse_args()
@@ -129,6 +130,7 @@ def main() -> None:
     ]
     if args.limit:
         pending = pending[: args.limit]
+    pending = [item for item in pending if item["id"] >= args.min_index]
     print(f"待核 {len(pending)} 条，审校模型：{args.judges}")
 
     judges = [name.strip() for name in args.judges.split(",") if name.strip()]

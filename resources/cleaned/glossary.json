@@ -20963,10 +20963,10 @@
     "zh-CN": "平直后脑",
     "en": "Flat Back",
     "es": "Peinado hacia atrás plano [N]",
-    "de": "Flacher Hinterkopf",
+    "de": "Flach nach hinten gekämmt",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "左分",
@@ -20996,10 +20996,10 @@
     "zh-CN": "左微分",
     "en": "Left Break",
     "es": "Raya leve a la izquierda [N]",
-    "de": "Leichter Linksbruch",
+    "de": "Leichter Linksscheitel",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "右微分",
@@ -21007,10 +21007,10 @@
     "zh-CN": "右微分",
     "en": "Right Break",
     "es": "Raya leve a la derecha [N]",
-    "de": "Leichter Rechtsbruch",
+    "de": "Leichter Rechtsscheitel",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "左旋发旋",
@@ -21194,10 +21194,10 @@
     "zh-CN": "扣法",
     "en": "hair knot",
     "es": "Nudo de cabello [N]",
-    "de": "Haarknoten",
+    "de": "Knüpfart",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "单蕾丝",
@@ -21205,10 +21205,10 @@
     "zh-CN": "单蕾丝",
     "en": "MONO LACE/ Monofilament lace",
     "es": "Encaje de monofilamento [N]",
-    "de": "Einfaches Monofilament-Lace",
+    "de": "Monofilament-Lace",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "基底类型",
@@ -21348,10 +21348,10 @@
     "zh-CN": "反面边",
     "en": "undervent hai",
     "es": "Cabello de retorno invertido [N]",
-    "de": "Invertiertes Rückhaar",
+    "de": "Unterknüpftes Randhaar",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "后焗",
@@ -21657,10 +21657,10 @@
     "zh-CN": "扇形发际线",
     "en": "Scalloped Hairline",
     "es": "Línea frontal festoneada [N]",
-    "de": "Gezackter Haaransatz",
+    "de": "Wellenförmiger Haaransatz",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "网底修剪指导",
@@ -21679,10 +21679,10 @@
     "zh-CN": "勾扣技术",
     "en": "ventilation method",
     "es": "Método de ventilación / Implantación [N]",
-    "de": "Ventilationsmethode",
+    "de": "Knüpftechnik",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "渐变发际线",

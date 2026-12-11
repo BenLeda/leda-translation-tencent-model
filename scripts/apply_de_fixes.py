@@ -41,6 +41,15 @@ FIXES = {
     "V型环结": "V-Loop-Technik",                  # 与业务文件里 V针 的叫法保持一致
     "手织植发": "Handgeknüpftes Haar",
     "缝发线": "Nähgarn",                          # Webfaden 是织机纬线
+    # 第二轮：飞书新并入的 72 条里审出来的
+    "平直后脑": "Flach nach hinten gekämmt",       # Flacher Hinterkopf 是头型扁，不是梳向
+    "左微分": "Leichter Linksscheitel",            # Bruch 是断裂
+    "右微分": "Leichter Rechtsscheitel",
+    "扣法": "Knüpfart",                            # Haarknoten 是发髻
+    "单蕾丝": "Monofilament-Lace",                 # 单 = Mono，不该再译成 Einfaches
+    "反面边": "Unterknüpftes Randhaar",
+    "扇形发际线": "Wellenförmiger Haaransatz",      # gezackt 是锯齿，扇形是圆弧
+    "勾扣技术": "Knüpftechnik",                    # Ventilation 是通风
 }
 
 
