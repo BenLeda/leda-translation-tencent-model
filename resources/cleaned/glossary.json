@@ -1038,8 +1038,8 @@
         }
       }
     ],
-    "de": "Verstellbare Riemen",
-    "de_source": "machine"
+    "de": "Verstellbare Bänder",
+    "de_source": "machine_verified"
   },
   {
     "key": "adjustable wig stand",
@@ -2116,8 +2116,8 @@
         }
       }
     ],
-    "de": "Körperwelle",
-    "de_source": "machine"
+    "de": "Body Wave",
+    "de_source": "machine_verified"
   },
   {
     "key": "body wave hair",
@@ -4130,8 +4130,8 @@
         }
       }
     ],
-    "de": "Kronen- und Wirbelbereich",
-    "de_source": "machine"
+    "de": "Oberkopf- und Wirbelbereich",
+    "de_source": "machine_verified"
   },
   {
     "key": "crown topper",
@@ -4846,8 +4846,8 @@
         }
       }
     ],
-    "de": "Tiefwelle",
-    "de_source": "machine"
+    "de": "Deep Wave",
+    "de_source": "machine_verified"
   },
   {
     "key": "defined part",
@@ -5655,8 +5655,8 @@
         }
       }
     ],
-    "de": "Kantenkontrolle",
-    "de_source": "machine"
+    "de": "Edge-Control-Gel",
+    "de_source": "machine_verified"
   },
   {
     "key": "edge control powder",
@@ -5677,8 +5677,8 @@
         }
       }
     ],
-    "de": "Kantenkontrollpuder",
-    "de_source": "machine"
+    "de": "Edge-Control-Puder",
+    "de_source": "machine_verified"
   },
   {
     "key": "elastic band",
@@ -6964,8 +6964,8 @@
         }
       }
     ],
-    "de": "Glänzendes Finish",
-    "de_source": "machine"
+    "de": "Glanz / Schimmer",
+    "de_source": "machine_verified"
   },
   {
     "key": "glue",
@@ -7741,8 +7741,8 @@
         }
       }
     ],
-    "de": "Haarpuder",
-    "de_source": "machine"
+    "de": "Haarschattenpuder",
+    "de_source": "machine_verified"
   },
   {
     "key": "hair shedding",
@@ -7950,8 +7950,8 @@
         }
       }
     ],
-    "de": "Haarverdünnung",
-    "de_source": "machine"
+    "de": "Haarausdünnung",
+    "de_source": "machine_verified"
   },
   {
     "key": "hair topper",
@@ -8692,8 +8692,8 @@
         }
       }
     ],
-    "de": "Hitzefreundliche Faser",
-    "de_source": "machine"
+    "de": "Hitzebeständige Faser",
+    "de_source": "machine_verified"
   },
   {
     "key": "heat-resistant fiber",
@@ -9389,8 +9389,8 @@
         }
       }
     ],
-    "de": "Hakenventilation",
-    "de_source": "machine"
+    "de": "Hakenknüpfung",
+    "de_source": "machine_verified"
   },
   {
     "key": "human grey hair",
@@ -9818,8 +9818,8 @@
         }
       }
     ],
-    "de": "Anweisungen / Indikationen",
-    "de_source": "machine"
+    "de": "Anweisungen / Hinweise",
+    "de_source": "machine_verified"
   },
   {
     "key": "intact cuticle",
@@ -11402,8 +11402,8 @@
         }
       }
     ],
-    "de": "Wartungstermin",
-    "de_source": "machine"
+    "de": "Pflegetermin",
+    "de_source": "machine_verified"
   },
   {
     "key": "malaysian hair",
@@ -13163,8 +13163,8 @@
         }
       }
     ],
-    "de": "Off-Schwarz",
-    "de_source": "machine"
+    "de": "Off Black",
+    "de_source": "machine_verified"
   },
   {
     "key": "ombre",
@@ -15297,8 +15297,8 @@
         }
       }
     ],
-    "de": "Neuverklebung",
-    "de_source": "machine"
+    "de": "Klebebandwechsel",
+    "de_source": "machine_verified"
   },
   {
     "key": "retaping service",
@@ -15319,8 +15319,8 @@
         }
       }
     ],
-    "de": "Service zur Neuverklebung",
-    "de_source": "machine"
+    "de": "Klebebandwechsel-Service",
+    "de_source": "machine_verified"
   },
   {
     "key": "retractable soft measuring tape",
@@ -15363,8 +15363,8 @@
         }
       }
     ],
-    "de": "Rückhaar",
-    "de_source": "machine"
+    "de": "Umschlaghaare",
+    "de_source": "machine_verified"
   },
   {
     "key": "reverse knot",
@@ -15627,8 +15627,8 @@
         }
       }
     ],
-    "de": "Schuppen",
-    "de_source": "machine"
+    "de": "Schuppenschicht",
+    "de_source": "machine_verified"
   },
   {
     "key": "scalloped edge",
@@ -15649,8 +15649,8 @@
         }
       }
     ],
-    "de": "Muschelkante",
-    "de_source": "machine"
+    "de": "Bogenkante",
+    "de_source": "machine_verified"
   },
   {
     "key": "scalp",
@@ -16056,8 +16056,8 @@
         }
       }
     ],
-    "de": "Genäht / Gestickt",
-    "de_source": "machine"
+    "de": "Genäht / Vernäht",
+    "de_source": "machine_verified"
   },
   {
     "key": "sewn in concentric circles",
@@ -16254,8 +16254,8 @@
         }
       }
     ],
-    "de": "Glanz / Lüster",
-    "de_source": "machine"
+    "de": "Glanz / Schimmer",
+    "de_source": "machine_verified"
   },
   {
     "key": "shine spray",
@@ -16320,8 +16320,8 @@
         }
       }
     ],
-    "de": "Zu viele kurze Rückhaare",
-    "de_source": "machine"
+    "de": "Zu viele kurze Umschlaghaare",
+    "de_source": "machine_verified"
   },
   {
     "key": "shower",
@@ -16904,8 +16904,8 @@
         }
       }
     ],
-    "de": "Einzelne Haarsträhne",
-    "de_source": "machine"
+    "de": "Einzelnes Haar",
+    "de_source": "machine_verified"
   },
   {
     "key": "skin base",
@@ -16992,8 +16992,8 @@
         }
       }
     ],
-    "de": "Hautseide",
-    "de_source": "machine"
+    "de": "Skin-Seidenbasis",
+    "de_source": "machine_verified"
   },
   {
     "key": "slavic hair",
@@ -17124,8 +17124,8 @@
         }
       }
     ],
-    "de": "Druckclip",
-    "de_source": "machine"
+    "de": "Snap-Clip",
+    "de_source": "machine_verified"
   },
   {
     "key": "soft bond",
@@ -17410,8 +17410,8 @@
         }
       }
     ],
-    "de": "Sprunglocke",
-    "de_source": "machine"
+    "de": "Federnde Locke",
+    "de_source": "machine_verified"
   },
   {
     "key": "stable hair system stand",
@@ -19478,8 +19478,8 @@
         }
       }
     ],
-    "de": "V-förmig geknüpft",
-    "de_source": "machine"
+    "de": "V-Loop-Technik",
+    "de_source": "machine_verified"
   },
   {
     "key": "v-part wig",
@@ -19522,8 +19522,8 @@
         }
       }
     ],
-    "de": "Ventiliertes Haar",
-    "de_source": "machine"
+    "de": "Handgeknüpftes Haar",
+    "de_source": "machine_verified"
   },
   {
     "key": "very long duration",
@@ -19984,8 +19984,8 @@
         }
       }
     ],
-    "de": "Webfaden",
-    "de_source": "machine"
+    "de": "Nähgarn",
+    "de_source": "machine_verified"
   },
   {
     "key": "wefted wig",

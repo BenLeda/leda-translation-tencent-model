@@ -46,7 +46,7 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 支持语种跟着术语库走：中文（简体）、English、Español、Deutsch。不是模型只能翻四种——Hy-MT 本身支持三十多种——而是**词库里有哪几列就开哪几个语种**。没有词库兜着的语种，翻出来就是裸翻，术语、品牌名、规格全靠模型猜，拿出来给客户看没有意义。加语种的前提是先把那一列词库补起来，再改 `app/compare_service.py` 里的 `LANGUAGES`。源语言选「自动识别」时，识别结果不在这几种里会直接拦下来，提示手动选。
 
-德语列是拼起来的：28 条来自业务给的《DE产品信息统一术语》，其余 883 条由 `scripts/fill_missing_languages.py` 用 `azure/gpt-5.6-luna` 按中英西推出来的，**没经过人工校对**。业务给的译法永远优先，不会被脚本覆盖；机器补的那部分要用真实对话抽检后再当标准用。
+德语列是拼起来的：28 条来自业务给的《DE产品信息统一术语》，其余 883 条由 `scripts/fill_missing_languages.py` 用 `azure/gpt-5.6-luna` 按中英西推出来的。这 883 条又用 `scripts/verify_glossary.py` 交给另外两家模型逐条审过，命中的 35 条疑点再用在线翻译和真实德语用法核对，最终改了 29 条（改动见 `scripts/apply_de_fixes.py` 里的注释，报告是 `resources/cleaned/glossary_de_verify.csv`）。业务给的译法永远优先，不会被脚本覆盖；剩下的机器译法仍建议用真实对话抽检。
 
 接口三个：
 
