@@ -1,4 +1,5 @@
 from app.text_protector import (
+    ProtectedText,
     contains_placeholder,
     lock_terms,
     protect_text,
@@ -37,6 +38,37 @@ def test_restore_ignores_bracket_text_when_nothing_was_locked():
 
     assert missing == []
     assert "[T1]" in restored
+
+
+def test_restore_inserts_space_when_engine_glues_marker_to_word():
+    # 机翻吞掉空格：`Línea de implantación[G0]Hemos`。直接替换会拼成一个词。
+    protected = ProtectedText("[G0] we did the bleach", {"[G0]": "Hairline"}, frozenset())
+
+    restored, missing = protected.restore("Línea de implantación[G0]Hemos realizado")
+
+    assert missing == []
+    assert "implantación Hairline Hemos" in restored
+
+
+def test_restore_glued_markers_do_not_merge_two_terms():
+    protected = ProtectedText(
+        "[G0][G1]洗了三次", {"[G0]": "Cliente", "[G1]": "Comentarios"}, frozenset()
+    )
+
+    # 机翻把两个相邻标记粘成一个：`[G0][G1] Después`。
+    restored, _ = protected.restore("[G0][G1] Después de lavarlo")
+
+    assert "Cliente Comentarios" in restored
+
+
+def test_restore_keeps_chinese_output_unspaced():
+    # 中文译文不加空格：标记还原成「发际线」后应当紧挨后面的字。
+    protected = ProtectedText("[G0] we did the bleach", {"[G0]": "发际线"}, frozenset())
+
+    restored, missing = protected.restore("[G0]我们做了漂染")
+
+    assert missing == []
+    assert "发际线我们" in restored
 
 
 def test_protects_and_restores_numbers_dimensions_skus_urls_and_email():

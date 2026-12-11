@@ -55,14 +55,15 @@ class ProtectedText:
         return list(self.tokens)
 
     def restore(self, translated_text: str) -> tuple[str, list[str]]:
-        restored = translated_text
+        # 相邻两个标记会被机翻粘成「[G0][G1]」，还原后就是「客户反馈」连写。
+        restored = translated_text.replace("][", "] [")
         missing: list[str] = []
         for placeholder, original in self.tokens.items():
             if placeholder not in restored:
                 if placeholder not in self.optional_tokens:
                     missing.append(placeholder)
                 continue
-            restored = restored.replace(placeholder, original)
+            restored = _replace_placeholder(restored, placeholder, original)
         # 引擎会自作主张给标记续号：发出去 [T8]，拿回来 [T11]，按表替换永远
         # 对不上，标记就原样发到客户面前。任何残留标记都算锁定失败。
         # 没有发出过标记时不检查，避免把客户原文里的 "[T1]" 误判成泄漏。
@@ -77,6 +78,29 @@ class ProtectedText:
         for placeholder, original in self.tokens.items():
             protected_value = protected_value.replace(original, placeholder)
         return protected_value
+
+
+def _latin_word_char(char: str) -> bool:
+    """西文字母/数字才算「不能相邻」，中文原文里的字不需要补空格。"""
+    return bool(char) and char.isascii() and char.isalnum()
+
+
+def _replace_placeholder(text: str, placeholder: str, original: str) -> str:
+    """还原标记，并在引擎吞掉空格时补回一个。
+
+    机翻常把标记和相邻单词粘在一起（`Línea de implantaciónHemos`、
+    `ClienteComentarios`），直接 replace 会把两个词拼成一个。只在左右
+    确实是西文字母时补空格，中文方向不动。
+    """
+
+    def repl(match: re.Match[str]) -> str:
+        left = text[match.start() - 1] if match.start() > 0 else ""
+        right = text[match.end()] if match.end() < len(text) else ""
+        lead = " " if _latin_word_char(original[:1]) and _latin_word_char(left) else ""
+        tail = " " if _latin_word_char(original[-1:]) and _latin_word_char(right) else ""
+        return lead + original + tail
+
+    return re.sub(re.escape(placeholder), repl, text)
 
 
 def _substitute(
