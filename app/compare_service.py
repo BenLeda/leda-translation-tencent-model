@@ -11,7 +11,6 @@ from dataclasses import asdict, dataclass, field
 
 from app.glossary_service import GlossaryService
 from app.llm_client import read_usage, reset_usage
-from app.polish_agent import PolishAgent
 from app.review_agent import ReviewAgent
 from app.translation_provider import TranslationProvider
 from app.translation_service import TranslationService, TranslationServiceError
@@ -27,11 +26,9 @@ LANGUAGES: dict[str, str] = {
     "es": "Español",
 }
 
-# 成本口径：阿里通用版 ¥58/百万字符；腾讯 Hy-MT3 输入 ¥0.5、输出 ¥2 每百万 token；
-# 润色模型按百万 token ¥0.1 / ¥0.5 估。
+# 成本口径：阿里通用版 ¥58/百万字符；腾讯 Hy-MT3 输入 ¥0.5、输出 ¥2 每百万 token。
 ALIYUN_CNY_PER_CHAR = 58 / 1_000_000
 TENCENT_CNY_PER_TOKEN = (0.5 / 1_000_000, 2.0 / 1_000_000)
-POLISH_CNY_PER_TOKEN = (0.1 / 1_000_000, 0.5 / 1_000_000)
 
 # 语气不该让人选：客服打那句话的时候，心里想的是「我在道歉」还是「我在报价」，
 # 文字里本来就有信号。这里只做粗判，判不准就按常规商务。
@@ -68,7 +65,8 @@ class ArmResult:
     text: str
     latency_ms: int
     error: str = ""
-    polished: bool = False
+    review_passed: bool = True
+    review_issues: int = 0
     detected_language: str = ""
     tokens_in: int = 0
     tokens_out: int = 0
@@ -85,7 +83,6 @@ class CompareService:
         glossary: GlossaryService,
         aliyun_provider: TranslationProvider | None,
         hunyuan_provider: TranslationProvider | None,
-        polish: PolishAgent,
         reviewer: ReviewAgent,
         protected_names: list[str] | None = None,
     ):
@@ -94,7 +91,6 @@ class CompareService:
                 glossary,
                 0.80,
                 aliyun_provider,
-                polish=polish,
                 reviewer=reviewer,
                 protected_names=protected_names,
             ),
@@ -103,7 +99,6 @@ class CompareService:
                 glossary,
                 0.80,
                 hunyuan_provider,
-                polish=PolishAgent(None, enabled=False),
                 reviewer=reviewer,
                 protected_names=protected_names,
             ),
@@ -111,10 +106,6 @@ class CompareService:
 
     def readiness(self) -> dict[str, bool]:
         return {name: service.provider_ready for name, service in self._services.items()}
-
-    @property
-    def polish_ready(self) -> bool:
-        return self._services["aliyun"].polish_ready
 
     async def compare(
         self,
@@ -174,7 +165,8 @@ class CompareService:
             True,
             result.translation,
             elapsed(),
-            polished=result.polish_applied,
+            review_passed=bool((result.review or {}).get("passed", True)),
+            review_issues=len((result.review or {}).get("issues") or []),
             detected_language=result.detected_language,
             tokens_in=usage["in"],
             tokens_out=usage["out"],
@@ -184,12 +176,8 @@ class CompareService:
 
     @staticmethod
     def _cost(arm: str, source_chars: int, usage: dict) -> float:
-        model_cost = (
-            usage["in"] * POLISH_CNY_PER_TOKEN[0]
-            + usage["out"] * POLISH_CNY_PER_TOKEN[1]
-        )
         if arm == "aliyun":
-            return source_chars * ALIYUN_CNY_PER_CHAR + model_cost
+            return source_chars * ALIYUN_CNY_PER_CHAR
         return (
             usage["in"] * TENCENT_CNY_PER_TOKEN[0]
             + usage["out"] * TENCENT_CNY_PER_TOKEN[1]

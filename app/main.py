@@ -79,33 +79,10 @@ def _build_compare_service() -> CompareService:
             timeout_seconds=settings.translation_timeout_seconds,
         )
 
-    # 润色走单独的网关：TRANSLATION_* 那组凭据属于腾讯 Hy-MT，不能共用。
-    # 默认关闭：业务确认客服不会刻意措辞，润色反而会加上本人没说的话。
-    # 要开就同时设 POLISH_ENABLED=1 和 POLISH_API_KEY。
-    compare_polish = PolishAgent(None, enabled=False)
-    if settings.polish_enabled and settings.polish_api_key:
-        compare_polish = PolishAgent(
-            OpenAICompatibleChatClient(
-                api_url=settings.polish_api_url or "https://router.requesty.ai/v1",
-                api_key=settings.polish_api_key,
-                model=settings.polish_model,
-                timeout_seconds=settings.polish_timeout_seconds,
-                error_prefix="polish",
-                reasoning_effort=settings.polish_reasoning_effort,
-            ),
-            enabled=True,
-            timeout_seconds=settings.polish_timeout_seconds,
-            max_chars=settings.polish_max_chars,
-            max_growth=settings.polish_max_growth,
-            min_chars=settings.polish_min_chars,
-            cache_size=settings.polish_cache_size,
-        )
-
     return CompareService(
         glossary_service,
         aliyun_provider,
         hunyuan_provider,
-        compare_polish,
         review_agent,
         load_protected_names(settings.protected_entities_path),
     )
@@ -324,6 +301,5 @@ async def compare_translate(payload: CompareRequest, request: Request) -> JSONRe
         payload.text, payload.source_language, payload.target_language, payload.tone
     )
     result["readiness"] = compare_service.readiness()
-    result["polish_ready"] = compare_service.polish_ready
     return JSONResponse(content=result)
 

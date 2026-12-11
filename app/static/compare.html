@@ -141,9 +141,7 @@
         <select id="target"></select>
       </label>
     </div>
-    <p class="hint" id="tone-hint">语气不用选：投诉、延误、退款这类会自动按致歉处理，报价、库存按直接处理，其余按常规商务。</p>
-
-    <textarea id="text" maxlength="1500" placeholder="粘一句话进来。目前只开中文、英文、西语三种，因为只有这三套术语库；其他语种等词库补齐再放出来。"></textarea>
+    <textarea id="text" maxlength="1500" placeholder="粘贴要翻译的内容"></textarea>
 
     <div class="actions">
       <span id="count" class="count">0 / 1500</span>
@@ -153,27 +151,27 @@
 
   <section class="results">
     <article class="card">
-      <h2>阿里云<span class="sub">机翻 + 术语锁定（润色默认关，按需开）</span><span class="ms" id="ms-aliyun">—</span></h2>
+      <h2>阿里云<span class="sub">机翻 + 术语锁定</span><span class="ms" id="ms-aliyun">—</span></h2>
       <div class="out placeholder" id="out-aliyun">等待输入</div>
-      <div class="foot"><span class="pill" id="say-aliyun">润色：已关闭</span><span class="pill" id="cost-aliyun">花费 —</span><button class="copy" data-arm="aliyun">复制</button></div>
+      <div class="foot"><span class="pill" id="say-aliyun">review —</span><span class="pill" id="cost-aliyun">花费 —</span><button class="copy" data-arm="aliyun">复制</button></div>
     </article>
     <article class="card">
-      <h2>腾讯 Hy-MT3<span class="sub">一次出译文（语气写在提示词里）</span><span class="ms" id="ms-tencent">—</span></h2>
+      <h2>腾讯 Hy-MT3<span class="sub">一次出译文</span><span class="ms" id="ms-tencent">—</span></h2>
       <div class="out placeholder" id="out-tencent">等待输入</div>
-      <div class="foot"><span class="pill" id="say-tencent">单次调用</span><span class="pill" id="cost-tencent">花费 —</span><button class="copy" data-arm="tencent">复制</button></div>
+      <div class="foot"><span class="pill" id="say-tencent">review —</span><span class="pill" id="cost-tencent">花费 —</span><button class="copy" data-arm="tencent">复制</button></div>
     </article>
   </section>
   <p class="session" id="session" hidden></p>
 </main>
 
 <footer>
-  两条链路用同一份术语库和同一套保护规则，差别只在最后一步：阿里先机翻再润色，腾讯直接按提示词出译文。结果仅供内部对照，正式发给客户前请人工过一眼。
+  结果仅供内部对照，发出前人工过一眼。
 </footer>
 
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="gate-form">
     <h2>输入访问口令</h2>
-    <p>向管理员要 X-API-Key。输一次，这台浏览器会记住，下次打开直接进，不用再输。</p>
+    <p>输一次，这台浏览器会记住。</p>
     <input id="key-input" type="password" placeholder="X-API-Key" autocomplete="off">
     <div class="gate-row"><span class="gate-err" id="gate-err"></span><button type="submit">进入</button></div>
   </form>
@@ -183,7 +181,6 @@
 (function () {
   var sourceEl = document.getElementById('source');
   var targetEl = document.getElementById('target');
-  var hintEl = document.getElementById('tone-hint');
   var textEl = document.getElementById('text');
   var goEl = document.getElementById('go');
   var countEl = document.getElementById('count');
@@ -299,7 +296,7 @@
       fmtCost(session.cost) + ' · 平均 ' + (avg / 1000).toFixed(2) + 's';
   }
 
-  function setArm(arm, text, ms, error, polished, cost) {
+  function setArm(arm, text, ms, error, review, cost) {
     var out = document.getElementById('out-' + arm);
     var badge = document.getElementById('ms-' + arm);
     var say = document.getElementById('say-' + arm);
@@ -316,7 +313,9 @@
     out.className = 'out';
     out.textContent = text;
     badge.textContent = (ms / 1000).toFixed(2) + 's';
-    say.textContent = arm === 'aliyun' ? (polished ? '润色：已应用' : '润色：未开启') : '单次调用';
+    say.textContent = review && !review.passed
+      ? 'review 未过 · ' + (review.issues || 0) + ' 处'
+      : 'review 通过';
     costEl.textContent = fmtCost(cost);
     result[arm] = text;
   }
@@ -328,6 +327,7 @@
       out.textContent = '翻译中…';
       document.getElementById('ms-' + arm).textContent = '—';
       document.getElementById('cost-' + arm).textContent = '花费 —';
+      document.getElementById('say-' + arm).textContent = 'review —';
     });
   }
 
@@ -367,7 +367,8 @@
           return;
         }
         (res.body.arms || []).forEach(function (arm) {
-          setArm(arm.arm, arm.text, arm.latency_ms, arm.ok ? '' : arm.error, arm.polished, arm.cost_cny);
+          setArm(arm.arm, arm.text, arm.latency_ms, arm.ok ? '' : arm.error,
+            { passed: arm.review_passed, issues: arm.review_issues }, arm.cost_cny);
           if (arm.ok) {
             session.runs += 1;
             session.cost += typeof arm.cost_cny === 'number' ? arm.cost_cny : 0;
@@ -375,14 +376,6 @@
           }
         });
         renderSession();
-        var labels = {
-          'direct': '直接（报价 / 库存）',
-          'neutral-business': '常规商务',
-          'apologetic': '致歉（投诉 / 延误）'
-        };
-        if (res.body.tone) {
-          hintEl.textContent = '本次语气：' + (labels[res.body.tone] || res.body.tone) + ' · 按原文自动判断';
-        }
       })
       .catch(function () {
         setArm('aliyun', '', 0, '网络错误，请检查服务是否启动。');
