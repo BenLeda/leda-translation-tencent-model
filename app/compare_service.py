@@ -18,12 +18,13 @@ from app.translation_service import TranslationService, TranslationServiceError
 # 对照页是给人看的，宁可早报错也别让人干等。
 ARM_TIMEOUT_SECONDS = 25.0
 
-# 语种清单跟着术语库走，不跟着模型走：Hy-MT 能翻 30 多种，但我们的词库只有
-# 中/英/西三列，列出来的语种必须有词库兜着，否则就是在给客户看裸翻。
+# 语种清单跟着术语库走，不跟着模型走：Hy-MT 能翻 30 多种，但词库里有多少列
+# 就只开多少语种，否则就是在给客户看裸翻。
 LANGUAGES: dict[str, str] = {
     "zh-CN": "中文（简体）",
     "en": "English",
     "es": "Español",
+    "de": "Deutsch",
 }
 
 # 成本口径：阿里通用版 ¥58/百万字符；腾讯 Hy-MT3 输入 ¥0.5、输出 ¥2 每百万 token。

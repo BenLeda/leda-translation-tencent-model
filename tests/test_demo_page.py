@@ -21,7 +21,12 @@ def test_language_catalog_follows_the_glossary():
     assert response.status_code == 200
     languages = response.json()["languages"]
     # 有术语库的才放出来；模型能翻多少种不算数。
-    assert set(languages) == {"zh-CN", "en", "es"}
+    assert set(languages) == {"zh-CN", "en", "es", "de"}
+
+    entries = main_module.translation_service.glossary.entries
+    for code in languages:
+        missing = [entry["key"] for entry in entries if not entry.get(code)]
+        assert not missing, f"{code} 缺 {len(missing)} 条术语"
 
 
 def test_gate_check_endpoint_answers_without_calling_a_model():
