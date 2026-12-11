@@ -92,6 +92,14 @@ TRANSLATION_API_KEY=<腾讯云 API Key>
 TRANSLATION_MODEL=hy-mt3-pro
 ```
 
+对照页还要一行口令，缺了这行接口就是裸奔（本机调试会自动放行，线上别这么干）：
+
+```
+API_KEY=<给同事的访问口令>
+```
+
+要按人签发、单独吊销，用 `API_KEYS=ben:xxx,libra:yyy` 这种写法，`API_KEY` 等价于一个叫 `default` 的调用方。改完 `.env` 要重启容器才生效。
+
 基础地址默认 `https://tokenhub.tencentmaas.com/v1`（TokenHub 官方文档 product/1823/132252），一般不用改。
 
 模型档位：`hy-mt3-pro` 旗舰、`hy-mt3-plus` 轻量、`hy-mt3-lite` 最便宜；上一代是 `hy-mt2-*`。老的 `hunyuan-translation` / `hunyuan-translation-lite` 接口 **2026-12-21 下线**，不要用。
