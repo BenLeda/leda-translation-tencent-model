@@ -1,0 +1,44 @@
+- 网底 Basis, Basen
+- 皮制网底 Skin-Basis
+  - NPU
+  - dünnste Skin (0,02 mm Polyurethan-Folie)
+  - ultradünne Skin (0,03 mm Polyurethan-Folie)
+  - superdünne Skin (0,06 mm Polyurethan-Folie)
+  - dünne Skin (0,08 mm Polyurethan-Folie)
+- 蕾丝 Lace-Basis
+  - French Lace
+  - Swiss Lace
+- Mono Mono-Basis
+  - super feines mono
+  - feines mono
+- 混合网底 Hybrid-Basis
+  - 皮围边 Skin-Umrandung
+  - 皮边 Skin-Rand
+  - 蕾丝前头 Lace Front
+- 颜色 Basismaterial Farbe
+  - Transparent
+  - Fleischfarbe
+- 前头 Front Kontur
+  - Standard
+  - A
+- 密度 Haardichte
+  - 特稀 extra leicht
+  - 稀 leicht (80%)
+  - 稀中 mittelleicht (100%)
+  - 中 mittel (120%)
+  - 中密 mitteldicht (140%)
+  - 密 dicht (160%)
+- 头发类型 Haartyp
+  - 100% indisches Echthaar (Grau Haar ist synthetisch)
+  - europäisches Echthaar
+  - Remy Echthaar
+- 曲度 Locke und Welle
+  - Leichte Welle (30mm)
+  - V针 V-loop-Technik
+胶水+胶带的统称 Klebemittel
+胶水 Klebstoff
+胶带 Klebeband
+Gebleichte Knoten: Frontbereich (nicht erhältlich in Farbe #1,#1A,#7, #7ASH, #18, #22)
+发色 Haarfarbe
+       #1 Tiefschwarz, #1B Schwarz, #2 dunkelstes Braun, #3 Dunkelbraun, #4 mitteldunkles Braun, #5 Mittelbraun, #6 mittelhelles Braun, #7 Hellbraun, #17 Dunkelblond, #18 Dunkelblond und #20 Blond
+       带灰度 1B20 = #1B Schwarz mit 20% Grauanteil
