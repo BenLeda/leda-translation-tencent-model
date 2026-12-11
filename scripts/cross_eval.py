@@ -289,7 +289,9 @@ async def main():
                     except Exception as exc:  # noqa: BLE001
                         rows.append({"id": case["id"], "error": f"{type(exc).__name__}: {exc}"[:200]})
                         continue
-                rows.append({"id": case["id"], "scene": case["scene"], "text": out.text,
+                # source 是原文、output 是译文；早期版本把译文写在 text 里，读结果时容易搞反。
+                rows.append({"id": case["id"], "scene": case["scene"],
+                             "source": case["text"], "output": out.text,
                              "latency": out.latency, "chars": out.chars,
                              "tokens_in": out.tokens_in, "tokens_out": out.tokens_out,
                              "polished": out.polished,
