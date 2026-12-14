@@ -1,0 +1,1673 @@
+{
+  "source": "eval_zh_20261213_final.json",
+  "rows": [
+    {
+      "id": "zh2-0001",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0002",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "gemischte Länge",
+          "problem": "Die Quelle besagt, dass gemischte Längen möglich sind; im Deutschen steht hier fälschlich der Singular.",
+          "suggest": "gemischte Längen"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0003",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0004",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0005",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0006",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "injected skin base",
+          "problem": "The translation omits the meanings of 胶 (glue) and 仿 (imitation/faux).",
+          "suggest": "glue-injected imitation-skin base"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0007",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0008",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0009",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0010",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0011",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0012",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0013",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "mixed color and length",
+          "problem": "The nouns should be plural to match the meaning of mixing multiple colors and lengths.",
+          "suggest": "mixed colors and lengths"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0014",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "indian",
+          "problem": "The proper adjective should be capitalized.",
+          "suggest": "Indian"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0015",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "den anderen Farbe",
+          "problem": "„Farbe“ muss im Dativ Plural stehen.",
+          "suggest": "den anderen Farben"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0016",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0017",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0018",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0019",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0020",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0021",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0022",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0023",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0024",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "se puede hacer color mezclado y longitud del cabello mixtas",
+          "problem": "La construcción es incorrecta y hay discordancia de número: «longitud» es singular, pero «mixtas» es plural.",
+          "suggest": "se pueden mezclar los colores y las longitudes del cabello"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0025",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0026",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Bei den anderen Farbe",
+          "problem": "„Farbe“ muss hier im Dativ Plural stehen.",
+          "suggest": "Bei den anderen Farben"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0027",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0028",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Diese Kupfer-Mischhaarperücke verwendet Mischhaarperücke",
+          "problem": "Die kupferfarbene Variante wird fälschlich als eine Mischhaarperücke dargestellt, die eine weitere Mischhaarperücke verwendet. Dadurch wird der Inhalt der Quelle verfälscht.",
+          "suggest": "Bei dieser kupferfarbenen Variante wird eine Mischhaarperücke verwendet"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0029",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0030",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0031",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0032",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0033",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Die Spitze an den Ohrenlaschen sind eingetroffen",
+          "problem": "„Spitze“ ist Singular; daher muss das Verb „ist“ lauten.",
+          "suggest": "Die Spitze an den Ohrenlaschen ist eingetroffen"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0034",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "cortina genius",
+          "problem": "Se omite el significado de «超薄» (ultradelgada) y se añade «genius», que no aparece en el texto original.",
+          "suggest": "cortina ultradelgada"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0035",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "bei Mischfarbe und gemischter Länge",
+          "problem": "Die Singularformen geben nicht korrekt wieder, dass verschiedene Farben und Längen gemischt werden können.",
+          "suggest": "bei Mischfarben und gemischten Längen"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0036",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "gray yak hair",
+          "problem": "“白发” means “white hair,” not “gray hair.”",
+          "suggest": "white yak hair"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0037",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0038",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "ab 50 Stück",
+          "problem": "Die Mengenstaffel ist inhaltlich falsch wiedergegeben: Der Preis von $259 gilt für bis zu 50 Stück, nicht ab 50 Stück.",
+          "suggest": "bis zu 50 Stück"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0039",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0040",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "El muy rizado",
+          "problem": "No corresponde al sustantivo 小弹簧卷 y no forma una expresión nominal natural para designar este tipo de rizo.",
+          "suggest": "El rizo pequeño tipo resorte"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0041",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0042",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0043",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0044",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "que usted preguntó",
+          "problem": "La preposición requerida es «por» al referirse a aquello por lo que se preguntó.",
+          "suggest": "por la que usted preguntó"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0045",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "schweizer Spitze",
+          "problem": "Das von „Schweiz“ abgeleitete Adjektiv wird großgeschrieben.",
+          "suggest": "Schweizer Spitze"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0046",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "color mezclado y longitud del cabello mixtas",
+          "problem": "La concordancia de género y número es incorrecta: «longitud» es femenina singular, por lo que debe ser «mixta»; si se refiere a varios colores y longitudes, ambos sustantivos deben ir en plural.",
+          "suggest": "colores mezclados y longitudes del cabello mixtas"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0047",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0048",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0049",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0050",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0051",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Mit vorgebleichte Knoten sind Maßgefertigt möglich",
+          "problem": "Die Präposition „mit“ verlangt den Dativ Plural („vorgebleichten Knoten“), und „Maßgefertigt“ ist hier grammatikalisch falsch verwendet.",
+          "suggest": "Vorgebleichte Knoten können maßgefertigt werden"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0052",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Die Muster",
+          "problem": "Die chinesische Vorlage bezeichnet ein Muster im Singular.",
+          "suggest": "Das Muster"
+        },
+        {
+          "span": "einen Stretch-Cap",
+          "problem": "„Cap“ ist feminin; außerdem fehlt die Information, dass es sich um eine Netzkappe handelt.",
+          "suggest": "eine Stretch-Netz-Cap"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0053",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "die Mindestbestellmenge sind 30 Stück",
+          "problem": "Das singuläre Subjekt „die Mindestbestellmenge“ erfordert das Verb „ist“.",
+          "suggest": "die Mindestbestellmenge ist 30 Stück"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0054",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0055",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "que preguntó la última vez",
+          "problem": "Para referirse a aquello por lo que se preguntó, el verbo «preguntar» requiere la preposición «por».",
+          "suggest": "por el que preguntó la última vez"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0056",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0057",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "color mezclado y cualquier longitud del cabello",
+          "problem": "“任何长度” significa cualquier longitud, pero 原文 indica que se pueden mezclar colores y longitudes.",
+          "suggest": "mezcla de colores y mezcla de longitudes"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0058",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0059",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "los demás color",
+          "problem": "“Color” must agree in number with “los demás”.",
+          "suggest": "los demás colores"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0060",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0061",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0062",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Custom-made",
+          "problem": "The word is incorrectly capitalized in the middle of the sentence.",
+          "suggest": "custom-made"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0063",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "it's a fixed part",
+          "problem": "“分缝” means “parting,” so “part” is missing the intended meaning.",
+          "suggest": "it has a fixed parting"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0064",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "ajustable",
+          "problem": "Añade una característica que no aparece en el texto original.",
+          "suggest": ""
+        }
+      ]
+    },
+    {
+      "id": "zh2-0065",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0066",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0067",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0068",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "se puede hacer color mezclado con cualquier longitud del cabello",
+          "problem": "No expresa que se pueden mezclar longitudes; indica únicamente que se puede hacer un color mezclado con cualquier longitud.",
+          "suggest": "se pueden hacer mezclas de colores y de longitudes"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0069",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0070",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0071",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "las canas sintéticas de sus comentarios",
+          "problem": "La construcción indica que las canas pertenecen a los comentarios, en lugar de expresar que fueron reportadas por el cliente.",
+          "suggest": "las canas sintéticas que nos indicó"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0072",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0073",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Virgin-Haar-Haarverlust",
+          "problem": "Die Zusammensetzung ist im Deutschen fehlerhaft bzw. ungrammatisch gebildet.",
+          "suggest": "Haarausfall beim Virgin-Haar"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0074",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0075",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0076",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0077",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0078",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "des Monofilament-Top",
+          "problem": "Das neutrale Substantiv „Top“ benötigt im Genitiv die Endung „-s“.",
+          "suggest": "des Monofilament-Tops"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0079",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0080",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0081",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "on golden tone",
+          "problem": "The specific golden tone requires a determiner in this context.",
+          "suggest": "regarding the golden tone"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0082",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "your feedback for the Clip-in bangs does have an issue",
+          "problem": "The source says the clip-in bangs have a problem, not that the customer's feedback has a problem.",
+          "suggest": "the Clip-in bangs you reported do have an issue"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0083",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0084",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "mit der Monofilament-Perücke-Monofilament-Perücke und dem Haarverlust-Haarverlust",
+          "problem": "Die Bezeichnungen sind jeweils doppelt enthalten; dadurch ist die Wortgruppe fehlerhaft.",
+          "suggest": "mit dem Haarausfall bei der Monofilament-Perücke"
+        },
+        {
+          "span": "wurde bereits über das Feedback-Feedback in der Fabrik-Fabrik bearbeitet",
+          "problem": "Dies bedeutet nicht, dass das Problem an die Fabrik gemeldet wurde, und enthält zudem doppelte Begriffe.",
+          "suggest": "wurde bereits an die Fabrik gemeldet"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0085",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "dieser atmungsaktive Kappe/Montur-Chargen",
+          "problem": "Die Adjektivendung und die Form des Kompositums stimmen im Genitiv nicht.",
+          "suggest": "dieser atmungsaktiven Kappen-/Montur-Charge"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0086",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0087",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0088",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0089",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0090",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0091",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0092",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0093",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "your feedback does have an issue with the silky texture",
+          "problem": "This says the customer's feedback has an issue, whereas the source says the silky hair texture itself has an issue.",
+          "suggest": "there is indeed an issue with the silky texture you reported"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0094",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0095",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Flat-Tip-Extensions-Flat-Tip-Extensions",
+          "problem": "Die Produktbezeichnung wurde doppelt eingefügt und entspricht dadurch nicht dem Ausgangstext.",
+          "suggest": "Flat-Tip-Extensions"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0096",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0097",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0098",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0099",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0100",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0101",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0102",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0103",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "eine Antwort zu dem Remy-Echthaar",
+          "problem": "Der Inhalt ist falsch: Im Original geht es um die Antwort von 顺发 (Shunfa), nicht um eine Antwort zum Remy-Echthaar.",
+          "suggest": "die Antwort von Shunfa"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0104",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0105",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0106",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "has been feedback at the factory",
+          "problem": "“Feedback” is not used as a verb in this construction.",
+          "suggest": "has been reported to the factory"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0107",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0108",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0109",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0110",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0111",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0112",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0113",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0114",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0115",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0116",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "wurde bereits im Feedback in der Fabrik bearbeitet",
+          "problem": "Der Inhalt wurde verändert: Im chinesischen Ausgangstext wurde das Problem der Fabrik bereits gemeldet, nicht in der Fabrik im Feedback bearbeitet.",
+          "suggest": "wurde bereits an die Fabrik gemeldet"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0117",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Das Haarnetz dieser Charge der leichten Kappe ist etwas eng",
+          "problem": "Die chinesische Aussage bezieht sich auf die Haarnetze einer Charge leichter Netzhauben im Plural, nicht auf ein einzelnes Haarnetz einer einzelnen Kappe.",
+          "suggest": "Die Haarnetze dieser Charge der leichten Kappen sind etwas eng"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0118",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0119",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0120",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0121",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0122",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0123",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0124",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "la base de piel de sus comentarios",
+          "problem": "“仿皮肤底” significa una base de imitación de piel que el cliente reportó; esta expresión omite la idea de imitación y hace que parezca que la base pertenece a los comentarios.",
+          "suggest": "la base de imitación de piel que nos indicó"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0125",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0126",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0127",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Der Seidentop wird in 200 Länder exportiert",
+          "problem": "Das im Ausgangstext ausdrücklich genannte Subjekt „wir“ fehlt; die passive Form nennt nicht, dass der Absender selbst exportiert.",
+          "suggest": "Wir exportieren den Seidentop in 200 Länder"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0128",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "starting with Clip-in extensions 100 pieces",
+          "problem": "The word order is ungrammatical.",
+          "suggest": "starting with 100 pieces of clip-in extensions"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0129",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "correas ajustables",
+          "problem": "Se omite el elemento 扣, que indica que las correas llevan hebilla.",
+          "suggest": "correas ajustables con hebilla"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0130",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0131",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "kann Ihnen der handgeknüpfte Topper einen regional geschützten Preis anbieten",
+          "problem": "Der handgeknüpfte Topper ist fälschlich als Anbieter des Preises dargestellt; gemeint ist, dass der Anbieter dem Kunden diesen Preis anbieten kann.",
+          "suggest": "können wir Ihnen für den handgeknüpften Topper einen regional geschützten Preis anbieten"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0132",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "for jet black",
+          "problem": "The preposition changes the meaning: the source refers to details of the jet-black color, not details intended for jet black.",
+          "suggest": "of the jet-black color"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0133",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0134",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0135",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0136",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0137",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "una fábrica de degradado",
+          "problem": "La construcción es incorrecta y no expresa que la fábrica produce artículos con colores degradados.",
+          "suggest": "una fábrica especializada en colores degradados"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0138",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0139",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "starting at Pre-cut lace 20 pieces",
+          "problem": "The word order is ungrammatical, and the quantity should modify the product.",
+          "suggest": "starting at 20 pieces of pre-cut lace"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0140",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0141",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "auf maschinengefertigtes Haarteil",
+          "problem": "Bei dem zählbaren Substantiv fehlt der Artikel; außerdem ist der Singular hier unpassend als allgemeine Produktkategorie.",
+          "suggest": "auf maschinengefertigte Haarteile"
+        },
+        {
+          "span": "passenden Schattenansatz",
+          "problem": "Bei dem zählbaren Substantiv fehlt der Artikel.",
+          "suggest": "einen passenden Schattenansatz"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0142",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Frei scheitelbare",
+          "problem": "„frei“ wird in einer attributiven Adjektivgruppe kleingeschrieben.",
+          "suggest": "frei scheitelbare"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0143",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0144",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0145",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0146",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "la producción mensual",
+          "problem": "Se omite el significado de 产能 («capacidad de producción»); «producción mensual» indica la cantidad producida, no la capacidad mensual.",
+          "suggest": "la capacidad de producción mensual"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0147",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0148",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "chinesisches Virgin-/Remy-Haar",
+          "problem": "Der Inhalt entspricht nicht dem chinesischen „细条辫发“; „Virgin-/Remy-Haar“ wurde hinzugefügt und die Angabe zu fein gestreiftem/geflochtenem Haar fehlt.",
+          "suggest": "chinesisches fein geflochtenes Haar"
+        },
+        {
+          "span": "bieten Maßgefertigt an",
+          "problem": "„Maßgefertigt“ ist hier grammatikalisch falsch verwendet und muss als Substantiv oder mit einem Bezugswort stehen.",
+          "suggest": "bieten maßgefertigte Produkte an"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0149",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Die maschinengefertigte Tresse wird in 100 Länder exportiert",
+          "problem": "Der chinesische Ausgangstext sagt, dass wir maschinengefertigte Tressen in 100 Länder exportieren. Die Übersetzung macht daraus, dass die Tresse exportiert wird, und verwendet zudem den Singular statt des nicht näher bestimmten Produkts.",
+          "suggest": "Wir exportieren maschinengefertigte Tressen in 100 Länder"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0150",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "starting at silicone grip of 100 pieces",
+          "problem": "The phrase is ungrammatical and does not clearly express that the minimum order is 100 silicone grip strips.",
+          "suggest": "with a minimum order quantity of 100 silicone grip strips"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0151",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0152",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0153",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0154",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Agreguemos WeChat",
+          "problem": "La construcción no expresa correctamente que ambas partes se agreguen como contactos en WeChat; falta indicar la acción recíproca y la plataforma.",
+          "suggest": "Agreguémonos en WeChat"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0155",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "die hitzebeständige Faser-Muster",
+          "problem": "„Muster“ ist sächlich; außerdem ist die Zusammensetzung so grammatikalisch falsch.",
+          "suggest": "das Muster aus hitzebeständiger Faser"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0156",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0157",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "the monthly output of partial hair toppers",
+          "problem": "“产能” means “production capacity,” not “output.”",
+          "suggest": "the monthly production capacity for partial hair toppers"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0158",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0159",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Tape-in topper",
+          "problem": "The source describes a factory specializing in adhesive/tape attachment, but “topper” adds a product type not stated in the source.",
+          "suggest": "adhesive/tape-attached products"
+        },
+        {
+          "span": "support Custom-made",
+          "problem": "“Support custom-made” is ungrammatical because “custom-made” is an adjective used without a noun.",
+          "suggest": "support customization"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0160",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "The closure wig is exported",
+          "problem": "The source says that we export lace closure wigs; “lace” is missing and the subject/action have been changed to a passive singular construction.",
+          "suggest": "We export lace closure wigs"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0161",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "starting at bulk hair 100 pieces",
+          "problem": "The word order is ungrammatical.",
+          "suggest": "starting at 100 pieces of bulk hair"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0162",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "Aschbraun",
+          "problem": "亚麻棕指“亚麻棕/亚麻色棕”，不是“灰棕”。",
+          "suggest": "Leinenbraun"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0163",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0164",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "combs can offer you a regional protected price",
+          "problem": "The translation makes the combs the party offering the price and omits the meaning of “内置梳夹” (built-in comb clips).",
+          "suggest": "we can offer you a regionally protected price for products with built-in comb clips"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0165",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "los detalles del color de tres tonos",
+          "problem": "No expresa que se trata de una mezcla de tres colores; falta el concepto de mezcla.",
+          "suggest": "los detalles de la mezcla de tres colores"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0166",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "cabello remy indio",
+          "problem": "“顺发” significa “cabello liso”, no “cabello remy”; se añade un tipo de cabello que no aparece en el original.",
+          "suggest": "cabello liso indio"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0167",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0168",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0169",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0170",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "we support Custom-made",
+          "problem": "“Custom-made” is an adjective and cannot function as the object of “support” on its own.",
+          "suggest": "we support custom-made orders"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0171",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0172",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0173",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0174",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0175",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0176",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0177",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "korean",
+          "problem": "The nationality adjective must be capitalized.",
+          "suggest": "Korean"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0178",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0179",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0180",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "está en tránsito por centro",
+          "problem": "La expresión es gramaticalmente incorrecta; falta un artículo y la preposición no corresponde al sentido de que el paquete está en un centro de transferencia.",
+          "suggest": "está en un centro de transferencia"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0181",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "can all make the ship departure on 1 month 12 day",
+          "problem": "This phrase is ungrammatical, and the date format is incorrect.",
+          "suggest": "can all catch the January 12 sailing"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0182",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0183",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0184",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0185",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "dieser Haar fällt groß aus",
+          "problem": "„Haar“ ist sächlich; das Demonstrativpronomen muss „dieses“ lauten.",
+          "suggest": "dieses Haar fällt groß aus"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0186",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0187",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0188",
+      "target": "es",
+      "ok": false,
+      "errors": [
+        {
+          "span": "el topper de monofilamento",
+          "problem": "Se omite que el topper de monofilamento será enviado como reposición o reenvío.",
+          "suggest": "el envío de reposición del topper de monofilamento"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0189",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "the color is consistent with that lot number",
+          "problem": "This does not convey that the color is consistent among products with the same lot number; it suggests that the color is consistent with the lot number itself.",
+          "suggest": "the color is consistent within the same lot"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0190",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0191",
+      "target": "en",
+      "ok": false,
+      "errors": [
+        {
+          "span": "The package with the tulle base is in transit at the center",
+          "problem": "“在转运中心” means the package is at the transit center, not that it is in transit at the center. The translation also omits that this is shown by the logistics tracking.",
+          "suggest": "The logistics show that the package with the tulle base is at the transit center"
+        }
+      ]
+    },
+    {
+      "id": "zh2-0192",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0193",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0194",
+      "target": "es",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0195",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0196",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0197",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0198",
+      "target": "de",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0199",
+      "target": "en",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "zh2-0200",
+      "target": "de",
+      "ok": false,
+      "errors": [
+        {
+          "span": "dieser lockere Welle",
+          "problem": "Adjektivendung und Numerus sind falsch; „dieser“ im Genitiv erfordert „lockeren“, und „这批“ bezeichnet eine Mehrzahl bzw. Charge.",
+          "suggest": "dieser lockeren Wellen"
+        },
+        {
+          "span": "des gleichen Chargens",
+          "problem": "„Charge“ ist feminin und wird im Genitiv nicht als „Chargens“ dekliniert.",
+          "suggest": "der gleichen Charge"
+        }
+      ]
+    }
+  ]
+}
