@@ -162,6 +162,13 @@ def write_report(entries: list[dict]) -> None:
         options = "；".join(f"{item.get('en')} = {item.get('de')}" for item in items)
         lines.append(f"| {zh} | {options} | {items[-1].get('en')} |")
     lines.append("")
+
+    lines.append("## 四、拆格子的边界")
+    lines.append("")
+    lines.append("「掉发 / 脱发」这种一格两个说法、但只有一个译文的，拆开后两个说法都能锁到同一个译文，没问题。")
+    lines.append("英文也给了两个译文的格子（比如「化疗/医疗专用假发」），两边共用第一个译文：")
+    lines.append("单说「化疗」会锁成 Oncology wig。这类格子建议在表格里拆成两行，各写自己的译法。")
+    lines.append("")
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(lines), encoding="utf-8")
     print(f"清单写入 {REPORT.relative_to(PROJECT_ROOT)}")

@@ -52,3 +52,9 @@
 | 直发 | Straight = Glatt；Straight Hair = Glattes Haar | Straight Hair |
 | 洗涤 | Wash = Waschen；Washing = Waschen | Washing |
 | 穿戴式假发 | Wear & Go Wig = Wear-and-Go-Perücke；Wear and Go Wig = Wear-and-Go-Perücke | Wear and Go Wig |
+
+## 四、拆格子的边界
+
+「掉发 / 脱发」这种一格两个说法、但只有一个译文的，拆开后两个说法都能锁到同一个译文，没问题。
+英文也给了两个译文的格子（比如「化疗/医疗专用假发」），两边共用第一个译文：
+单说「化疗」会锁成 Oncology wig。这类格子建议在表格里拆成两行，各写自己的译法。
