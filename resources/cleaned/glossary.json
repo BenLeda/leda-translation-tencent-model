@@ -812,8 +812,8 @@
         }
       }
     ],
-    "de": "Volumen hinzufügen",
-    "de_source": "machine"
+    "de": "mehr Volumen",
+    "de_source": "machine_verified"
   },
   {
     "key": "added length",
@@ -922,8 +922,8 @@
         }
       }
     ],
-    "de": "Klebstoffrückstände",
-    "de_source": "machine"
+    "de": "Kleberückstände",
+    "de_source": "machine_verified"
   },
   {
     "key": "adhesive tabs",
@@ -1104,8 +1104,8 @@
         }
       }
     ],
-    "de": "Kurs für fortgeschrittene Perückenherstellung",
-    "de_source": "machine"
+    "de": "Perückenseminar für Fortgeschrittene",
+    "de_source": "machine_verified"
   },
   {
     "key": "affordable",
@@ -3051,8 +3051,8 @@
         }
       }
     ],
-    "de": "Sauber",
-    "de_source": "machine"
+    "de": "Reinigung",
+    "de_source": "machine_verified"
   },
   {
     "key": "clean silhouette",
@@ -6535,8 +6535,8 @@
         }
       }
     ],
-    "de": "Vorderseite",
-    "de_source": "machine"
+    "de": "Vorderkopf",
+    "de_source": "machine_verified"
   },
   {
     "key": "front contour shape samples",
@@ -6678,8 +6678,8 @@
         }
       }
     ],
-    "de": "Gesamter Kopf",
-    "de_source": "machine"
+    "de": "Vollkopf",
+    "de_source": "machine_verified"
   },
   {
     "key": "full lace",
@@ -6744,8 +6744,8 @@
         }
       }
     ],
-    "de": "Vollständige Randkonstruktion",
-    "de_source": "machine"
+    "de": "Rundumkonstruktion",
+    "de_source": "machine_verified"
   },
   {
     "key": "full top coverage",
@@ -9466,8 +9466,8 @@
         }
       }
     ],
-    "de": "Echthaar-Mischperücke",
-    "de_source": "machine"
+    "de": "Mischhaarperücke",
+    "de_source": "machine_verified"
   },
   {
     "key": "human hair wig",
@@ -10181,8 +10181,8 @@
         }
       }
     ],
-    "de": "Keratin-Bond-Riss",
-    "de_source": "machine"
+    "de": "Riss im Keratin-Bond",
+    "de_source": "machine_verified"
   },
   {
     "key": "keratin bonding",
@@ -14692,8 +14692,8 @@
         }
       }
     ],
-    "de": "Angehobener Haaransatz",
-    "de_source": "machine"
+    "de": "zurückgezogener Haaransatz",
+    "de_source": "machine_verified"
   },
   {
     "key": "raw hair",
@@ -15231,8 +15231,8 @@
         }
       }
     ],
-    "de": "Wiederherstellen",
-    "de_source": "machine"
+    "de": "Wiederherstellung",
+    "de_source": "machine_verified"
   },
   {
     "key": "restructure",
@@ -15253,8 +15253,8 @@
         }
       }
     ],
-    "de": "Reparatur / Umgestaltung",
-    "de_source": "machine"
+    "de": "Reparatur / Aufarbeitung",
+    "de_source": "machine_verified"
   },
   {
     "key": "result",
@@ -15363,7 +15363,7 @@
         }
       }
     ],
-    "de": "Umschlaghaare",
+    "de": "Rückhaare",
     "de_source": "machine_verified"
   },
   {
@@ -16320,7 +16320,7 @@
         }
       }
     ],
-    "de": "Zu viele kurze Umschlaghaare",
+    "de": "Zu viele kurze Rückhaare",
     "de_source": "machine_verified"
   },
   {
@@ -16552,8 +16552,8 @@
         }
       }
     ],
-    "de": "Silikonbeschichtete Ringe",
-    "de_source": "machine"
+    "de": "Microringe mit Silikon",
+    "de_source": "machine_verified"
   },
   {
     "key": "silk base",
@@ -20226,8 +20226,8 @@
         }
       }
     ],
-    "de": "Perückenvernähung",
-    "de_source": "machine"
+    "de": "Perücke einnähen",
+    "de_source": "machine_verified"
   },
   {
     "key": "wig taping",
@@ -21492,10 +21492,10 @@
     "zh-CN": "非永久性假发",
     "en": "Non-Permanent hair system",
     "es": "Sistema capilar no permanente [N]",
-    "de": "Nicht dauerhaftes Haarsystem",
+    "de": "Nicht-permanentes Haarsystem",
     "variants": [],
     "source": "feishu",
-    "de_source": "machine"
+    "de_source": "machine_verified"
   },
   {
     "key": "除胶剂",

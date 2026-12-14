@@ -50,6 +50,26 @@ FIXES = {
     "反面边": "Unterknüpftes Randhaar",
     "扇形发际线": "Wellenförmiger Haaransatz",      # gezackt 是锯齿，扇形是圆弧
     "勾扣技术": "Knüpftechnik",                    # Ventilation 是通风
+    # 第三轮：perplexity/sonar 带联网检索逐条核，证据明确的这些
+    "增加发量": "mehr Volumen",                     # 德语原文：um mehr Volumen zu schaffen
+    "胶残留": "Kleberückstände",                    # Kleberückstände 是网页原词
+    "清洁": "Reinigung",                            # 原先是形容词 Sauber
+    "前部": "Vorderkopf",                           # am Vorderkopf 是行业说法
+    "全头用量": "Vollkopf",
+    "混合发假发": "Mischhaarperücke",                # Mischhaarperücken 是网页原词
+    "高级假发制作课程": "Perückenseminar für Fortgeschrittene",
+    "全周结构": "Rundumkonstruktion",
+    "角蛋白接头开裂": "Riss im Keratin-Bond",
+    "上提的发际线": "zurückgezogener Haaransatz",     # 网页用 zurückgezogen，不用 angehoben
+    "恢复/修复": "Wiederherstellung",
+    "修复 / 重塑": "Reparatur / Aufarbeitung",
+    "硅胶内衬环": "Microringe mit Silikon",
+    "假发缝制固定": "Perücke einnähen",
+    "非永久性假发": "Nicht-permanentes Haarsystem",
+    # 这两条把上一轮改反了：德语假发厂的原文用的是 Rückhaare（"umgelegte
+    # Haarenden, sogenannte Rückhaare oder Bärte"），比模型判断可靠，改回来。
+    "回发": "Rückhaare",
+    "返短发过多": "Zu viele kurze Rückhaare",
 }
 
 

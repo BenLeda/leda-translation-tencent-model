@@ -48,7 +48,7 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 加语种只做一件事：在 `resources/cleaned/glossary.json` 里给每条加一列（如 `"fr": "perruque"`）。只要这一列每条都有值，页面下拉和 `/v1/compare/languages` 就会自动多出这个语种，代码不用改（逻辑在 `app/language_catalog.py`，显示名登记在 `LANGUAGE_NAMES`，没登记的用代码当名字）。列补不齐的语种不会出现。源语言选「自动识别」时，识别结果不在已开放语种里会直接拦下来，提示手动选。
 
-德语列是拼出来的：983 条里 28 条来自业务给的《DE产品信息统一术语》，其余 955 条由模型按中英西推导（其中 37 条后来经两家模型交叉审校 + 在线核对改过）。逐条来源见 [docs/glossary-de-sources.md](docs/glossary-de-sources.md) 和 `resources/cleaned/glossary_de_audit.csv`。业务给的译法永远优先，不会被脚本覆盖。
+德语列是拼出来的：983 条里 28 条来自业务给的《DE产品信息统一术语》，其余 955 条由模型按中英西推导。这 955 条逐条拿德语网页核过一遍（`scripts/web_verify_sonar.py`，用带联网检索的模型），928 条通过，27 条有问题：16 条按原文证据直接改掉，11 条拿不准留在 [docs/glossary-de-review.md](docs/glossary-de-review.md) 等业务确认。逐条来源见 [docs/glossary-de-sources.md](docs/glossary-de-sources.md) 和 `resources/cleaned/glossary_de_audit.csv`。业务给的译法永远优先，不会被脚本覆盖。
 
 接口三个：
 
