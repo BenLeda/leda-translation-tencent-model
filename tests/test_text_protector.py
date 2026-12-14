@@ -207,3 +207,12 @@ def test_locks_latin_term_written_next_to_chinese():
         {"source": "cap", "translation": "发帽", "locked": True, "placeholder": "[G0]"}
     ]
     assert locked.restore(locked.text)[0] == "这款发帽很紧"
+def test_lock_terms_gives_the_model_only_the_primary_variant():
+    protected = protect_text("我们现在有库存")
+    _, locked, _ = lock_terms(
+        protected, [{"source": "库存", "translation": "Lagerbestand / sofort verfügbar"}]
+    )
+
+    assert locked[0]["translation"] == "Lagerbestand"
+
+

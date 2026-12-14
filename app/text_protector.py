@@ -234,7 +234,15 @@ def lock_terms(
         tokens[placeholder] = translation
         # placeholder 记下来：模型得知道 [G0] 里装的是个名词还是型号，
         # 否则它只能把占位符当哑变量硬塞进句子。
-        locked.append({**term, "locked": True, "placeholder": placeholder})
+        # 这份对照是给模型看的，也只能是主译法；带上「/ 备选」它会照抄。
+        locked.append(
+            {
+                **term,
+                "translation": translation,
+                "locked": True,
+                "placeholder": placeholder,
+            }
+        )
 
     if not locked:
         return protected, locked, remaining

@@ -25,6 +25,11 @@ _PAREN = re.compile(r"[（(][^（）()]*[）)]")
 # 词头少于 3 个字母时按整词比对，否则 "cap" 会匹配到 "capacity"。
 _MIN_PREFIX = 5
 
+# 德语形容词、西语名词都会跟着格和性变尾巴：Freier Scheitel 在句子里写成
+# der freie Scheitel 是对的。比词时先把这些尾巴去掉，否则 review 会把
+# 语法正确的译文判成丢术语。
+_INFLECTIONS = ("ern", "em", "en", "er", "es", "e", "s", "n", "r", "m")
+
 # 这些词出现与否不影响术语对不对：术语「Línea de implantación」里的 de，
 # 换个说法写成「línea frontal de implantación」也得算命中。
 _STOPWORDS = {
@@ -118,6 +123,8 @@ def _token_present(token: str, hay: list[str]) -> bool:
     for other in hay:
         if other == token:
             return True
+        if _same_stem(token, other):
+            return True
         # 复数：encaje -> encajes、net -> nets、Spitzenfront -> Spitzenfronts
         if other in {token + "s", token + "es"} or token in {other + "s", other + "es"}:
             return True
@@ -125,6 +132,19 @@ def _token_present(token: str, hay: list[str]) -> bool:
         if len(token) >= _MIN_PREFIX and other.startswith(token):
             return True
     return False
+
+
+def _same_stem(left: str, right: str) -> bool:
+    """freier / freie、medianas / mediana：只差词尾时算同一个词。"""
+    stem_left = _stem(left)
+    return len(stem_left) >= 4 and stem_left == _stem(right)
+
+
+def _stem(token: str) -> str:
+    for suffix in _INFLECTIONS:
+        if token.endswith(suffix) and len(token) - len(suffix) >= 4:
+            return token[: -len(suffix)]
+    return token
 
 
 def term_present(value: str, translated: str, fixed: bool) -> bool:

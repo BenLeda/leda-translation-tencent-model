@@ -49,7 +49,43 @@ async def run(cases: list[dict]) -> dict:
 
     for index, case in enumerate(cases, start=1):
         started = time.perf_counter()
-        result = await service.translate(case["text"], "zh-CN", case["target_language"])
+        result = None
+        error = None
+        for attempt in range(2):
+            try:
+                result = await service.translate(
+                    case["text"], "zh-CN", case["target_language"]
+                )
+                break
+            except Exception as exc:  # noqa: BLE001  网络抖动重试一次再算失败
+                error = exc
+                if attempt == 0:
+                    await asyncio.sleep(1.5)
+        if result is None:
+            exc = error
+            elapsed = time.perf_counter() - started
+            rows.append(
+                {
+                    "id": case["id"],
+                    "scene": case["scene"],
+                    "target": case["target_language"],
+                    "source": case["text"],
+                    "output": "",
+                    "latency_ms": int(elapsed * 1000),
+                    "missing_terms": [t["source"] for t in case.get("expected_terms") or []],
+                    "missing_must_keep": list(case.get("must_keep") or []),
+                    "review_passed": False,
+                    "review_issues": [f"error: {exc}"],
+                    "needs_human": True,
+                    "warnings": ["request_failed"],
+                }
+            )
+            term_total += len(case.get("expected_terms") or [])
+            keep_total += len(case.get("must_keep") or [])
+            needs_human += 1
+            if index % 25 == 0:
+                print(f"  ...{index}/{len(cases)}", flush=True)
+            continue
         elapsed = time.perf_counter() - started
         latencies.append(elapsed)
         out = result.translation

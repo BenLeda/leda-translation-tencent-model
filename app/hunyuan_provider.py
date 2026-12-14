@@ -17,7 +17,19 @@ HUNYUAN_BASE_URL = "https://tokenhub.tencentmaas.com/v1"
 _LANGUAGE_NAMES = {
     "en": "English",
     "es": "Spanish",
+    "de": "German",
     "zh-CN": "Simplified Chinese",
+}
+
+# 德语词库里存的是词典形（Freier Scheitel）。照着抄进 "der ..." 后面就是
+# 语法错误，必须让模型按冠词和格变形容词词尾。
+_LANGUAGE_NOTES = {
+    "de": (
+        "German grammar: approved values are dictionary forms with strong "
+        "endings. Decline them to fit the article and case - der freie Scheitel, "
+        "ein freier Scheitel, des freien Scheitels - otherwise the sentence reads "
+        "as a grammar error."
+    ),
 }
 
 _TONE_RULES = {
@@ -121,6 +133,9 @@ class HunyuanTranslationProvider:
 
         example = _ORDER_EXAMPLES.get(request.target_language, _ORDER_EXAMPLES["en"])
         system = SYSTEM_PROMPT.format(target=target, example=example, tone=tone)
+        note = _LANGUAGE_NOTES.get(request.target_language)
+        if note:
+            system += "\n\n" + note
         terms = [t for t in request.glossary_terms if t.get("translation")]
         if terms:
             lines = "\n".join(

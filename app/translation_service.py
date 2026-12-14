@@ -13,6 +13,7 @@ from app.text_protector import (
     contains_placeholder,
     entity_present,
     match_sentence_case,
+    primary_variant,
     protect_pipeline,
     text_contains_term,
     tighten_cjk_spacing,
@@ -420,7 +421,11 @@ class TranslationService:
         return [
             {
                 "source": protected.apply_to_glossary_value(term["source"]),
-                "translation": protected.apply_to_glossary_value(term["translation"]),
+                # 词库里「库存 / 现货」这种备选写法只能给模型第一段，
+                # 否则它会照抄整串，把斜杠带进客户看的句子里。
+                "translation": protected.apply_to_glossary_value(
+                    primary_variant(term["translation"])
+                ),
             }
             for term in terms
         ]

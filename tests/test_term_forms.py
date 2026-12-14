@@ -81,3 +81,15 @@ def test_german_negation_is_recognised():
         "de",
     )
     assert review.passed, review.issues
+def test_inflected_adjective_still_counts_as_the_same_term():
+    assert term_present(
+        "Freier Scheitel",
+        "der freie Scheitel wird heute vorrangig bearbeitet",
+        False,
+    )
+    assert not term_present(
+        "Freier Scheitel",
+        "der offene Scheitel wird heute vorrangig bearbeitet",
+        False,
+    )
+

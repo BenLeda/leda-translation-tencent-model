@@ -1,6 +1,7 @@
 import asyncio
 
 from app.review_agent import ReviewAgent
+from app.text_protector import ProtectedText
 from app.translation_service import TranslationService
 from app.translation_provider import OpenAICompatibleProvider
 
@@ -65,3 +66,12 @@ def test_provider_accepts_base_or_full_chat_completions_url():
 
     assert base.chat_completions_url == "https://example.com/v1/chat/completions"
     assert full.chat_completions_url == "https://example.com/v1/chat/completions"
+def test_provider_terms_keep_only_the_primary_glossary_variant():
+    protected = ProtectedText("库存还有 20 条", {})
+    terms = TranslationService._protect_terms(
+        [{"source": "库存", "translation": "Stock / Ready-made"}], protected
+    )
+
+    assert terms == [{"source": "库存", "translation": "Stock"}]
+
+
