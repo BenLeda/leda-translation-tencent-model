@@ -69,3 +69,15 @@ def test_review_still_flags_a_missing_term():
     )
     assert not review.passed
     assert review.issues[0].type == "term"
+
+
+def test_german_negation_is_recognised():
+    # 「别拧干」译成「wringen Sie sie nicht aus」，以前只认英西的否定词，会误报丢否定。
+    agent = ReviewAgent(length_max=20.0)
+    review = agent.review(
+        "用凉水手洗，别拧干",
+        "Mit kaltem Wasser von Hand waschen und nicht auswringen.",
+        "zh-CN",
+        "de",
+    )
+    assert review.passed, review.issues

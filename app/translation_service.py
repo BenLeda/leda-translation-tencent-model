@@ -277,12 +277,14 @@ class TranslationService:
                 )
 
         if not review.passed:
-            # Still broken after a deterministic fix and one retry. Ship the
-            # first machine translation (never a half-repaired one) and let a
-            # human decide.
+            # 修不回就退回第一版：宁可发原始机翻，也不发半修好的句子。退回以后
+            # 必须重新评审，否则报出去的状态和真正发出去的文本对不上。
             final_text = machine_text
             polish_applied = False
-            warnings.append("review_failed")
+            review = self.reviewer.review(
+                source_text, final_text, detected, target_language, terms
+            )
+            warnings.append("review_reverted" if review.passed else "review_failed")
 
         if review.needs_human:
             warnings.append("needs_human")

@@ -26,6 +26,13 @@ _ES_NEGATION_RE = re.compile(
     re.IGNORECASE,
 )
 _ZH_NEGATION_RE = re.compile(r"不|没|无法|未|别|勿")
+# 德语否定靠 nicht / kein 家族，「别拧干」译成「wringen Sie nicht aus」原来会被
+# 当成丢否定，因为只认英西两种写法。
+_DE_NEGATION_RE = re.compile(
+    r"\b(nicht|kein|keine|keinen|keiner|keinem|keines|nie|niemals|ohne|"
+    r"außer|ausser|nichts)\b",
+    re.IGNORECASE,
+)
 # Idioms that contain a negation character without negating anything.
 _ZH_NEGATION_EXCEPTIONS = ("非常", "未来")
 
@@ -360,6 +367,8 @@ class ReviewAgent:
             return len(_ZH_NEGATION_RE.findall(cleaned))
         if language == "es":
             return len(_ES_NEGATION_RE.findall(text))
+        if language == "de":
+            return len(_DE_NEGATION_RE.findall(text))
         return len(_EN_NEGATION_RE.findall(text))
 
     def _check_promise(
