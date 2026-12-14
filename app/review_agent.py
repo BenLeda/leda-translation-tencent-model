@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from app.glossary_builder import normalize_term
 from app.language_detector import LanguageDetector
+from app.term_forms import is_fixed, term_present
 from app.text_protector import entity_present, protect_text
 
 
@@ -209,7 +209,6 @@ class ReviewAgent:
         issues: list[ReviewIssue] = []
         if not glossary_terms:
             return issues
-        normalized_translation = normalize_term(translated_text)
         for term in glossary_terms:
             source = str(term.get("source") or "").strip()
             translation = str(term.get("translation") or "").strip()
@@ -218,7 +217,9 @@ class ReviewAgent:
             candidates = [part.strip() for part in translation.split("/") if part.strip()]
             if not candidates:
                 continue
-            if self._term_present(candidates, translated_text, normalized_translation, target_language):
+            # 型号、品牌必须原样；名词短语允许跟着语法变形态，只认词头。
+            fixed = bool(term.get("fixed")) or is_fixed(translation)
+            if term_present(translation, translated_text, fixed):
                 continue
 
             # 长短术语重叠：原文「蕾丝边的」里同时命中「蕾丝边」和「蕾丝」，
@@ -236,8 +237,6 @@ class ReviewAgent:
                 glossary_terms,
                 longer_sources,
                 translated_text,
-                normalized_translation,
-                target_language,
             ):
                 continue
 
@@ -266,41 +265,15 @@ class ReviewAgent:
         glossary_terms,
         sources: list[str],
         translated_text: str,
-        normalized_translation: str,
-        target_language: str,
     ) -> bool:
         wanted = set(sources)
         for other in glossary_terms:
             if str(other.get("source") or "").strip() not in wanted:
                 continue
-            candidates = [
-                part.strip()
-                for part in str(other.get("translation") or "").split("/")
-                if part.strip()
-            ]
-            if candidates and self._term_present(
-                candidates, translated_text, normalized_translation, target_language
+            value = str(other.get("translation") or "")
+            if value and term_present(
+                value, translated_text, bool(other.get("fixed")) or is_fixed(value)
             ):
-                return True
-        return False
-
-    @staticmethod
-    def _term_present(
-        candidates: list[str],
-        translated_text: str,
-        normalized_translation: str,
-        target_language: str,
-    ) -> bool:
-        if target_language == "zh-CN":
-            return any(
-                normalize_term(candidate) in normalized_translation
-                for candidate in candidates
-            )
-        for candidate in candidates:
-            pattern = re.compile(
-                r"(?<!\w)" + re.escape(candidate) + r"(?!\w)", re.IGNORECASE
-            )
-            if pattern.search(translated_text):
                 return True
         return False
 

@@ -1,0 +1,146 @@
+"""术语的可变形性：能不能跟着目标语言的语法变。
+
+词库里两类东西混在一起，翻译时必须区别对待：
+
+- 固定：13x4、$189、100%、HD、品牌名。插进句子就得一字不改，模型给它加冠词、
+  变复数都是错。
+- 可变形：蕾丝、中密、发际线这类名词短语。西语要接 de/con/la、德语要变格、
+  英语要带冠词，硬贴进去就是错句——「Encaje malla frontal densidad media-alta」
+  这种句子词全对，语法是烂的。
+
+变形本身交给模型，这里只回答两件事：这个词归哪类、译文里的词头还在不在。
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+
+_CJK = re.compile(r"[\u3400-\u9fff]")
+# 数字、金额、百分比、尺寸分隔符：出现了就归入固定类。
+_CODE_HINT = re.compile(r"[0-9$€¥%]")
+_TOKEN_SPLIT = re.compile(r"[^0-9A-Za-z\u00c0-\u024f\u0400-\u04ff]+")
+_PAREN = re.compile(r"[（(][^（）()]*[）)]")
+
+# 词头少于 3 个字母时按整词比对，否则 "cap" 会匹配到 "capacity"。
+_MIN_PREFIX = 5
+
+# 这些词出现与否不影响术语对不对：术语「Línea de implantación」里的 de，
+# 换个说法写成「línea frontal de implantación」也得算命中。
+_STOPWORDS = {
+    "de", "del", "la", "el", "los", "las", "con", "y", "e", "en",
+    "para", "por", "the", "of", "and", "a", "an", "with", "for", "to",
+    "der", "die", "das", "des", "dem", "den", "mit", "und", "aus",
+    "fur", "von", "im", "in",
+}
+
+
+def strip_accents(value: str) -> str:
+    """Línea -> linea，方便比词头时不因重音符号漏判。"""
+    decomposed = unicodedata.normalize("NFKD", value or "")
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+
+
+def _tokens(value: str) -> list[str]:
+    return [
+        strip_accents(token).casefold()
+        for token in _TOKEN_SPLIT.split(value or "")
+        if token
+    ]
+
+
+def is_fixed(value: str, brand_names=()) -> bool:
+    """这个术语能不能让模型按语法改形态。"""
+    text = (value or "").strip()
+    if not text:
+        return True
+    if _CODE_HINT.search(text):
+        return True
+
+    folded = strip_accents(text).casefold()
+    tokens = set(_tokens(text))
+    for name in brand_names or ():
+        candidate = strip_accents(str(name or "")).casefold().strip()
+        if candidate and (candidate == folded or candidate in tokens):
+            return True
+
+    letters = [ch for ch in text if ch.isalpha()]
+    # HD、LACE、MOQ 这类缩写当成代号，不参与变形。
+    if letters and len(letters) >= 2 and all(ch.isupper() for ch in letters):
+        return True
+    # LuvmeHair、iWig：中间冒出大写字母的连写，基本是品牌或型号。
+    # 带连字符的复合词（Wear-and-Go-Perücke）不算，德语里它们照样要变格。
+    if (
+        " " not in text
+        and "-" not in text
+        and not _CJK.search(text)
+        and any(ch.isupper() for ch in text[1:])
+    ):
+        return True
+    return False
+
+
+def head_word(value: str) -> str:
+    """取术语值里真正不能换的那个词：densidad media-alta -> densidad。"""
+    cleaned = _PAREN.sub(" ", (value or "").split("/")[0])
+    for token in _tokens(cleaned):
+        if not token.isdigit():
+            return token
+    return ""
+
+
+def _content_tokens(value: str) -> list[str]:
+    """术语里真正决定含义的词：densidad media-alta -> [densidad, media, alta]。"""
+    cleaned = _PAREN.sub(" ", (value or "").split("/")[0])
+    return [
+        token
+        for token in _tokens(cleaned)
+        if len(token) >= 2 and not token.isdigit() and token not in _STOPWORDS
+    ]
+
+
+def _alternates(value: str) -> list[str]:
+    return [part.strip() for part in (value or "").split("/") if part.strip()]
+
+
+def _contains_verbatim(needle: str, haystack: str) -> bool:
+    if not needle or not haystack:
+        return False
+    flat_needle = strip_accents(needle).casefold()
+    flat_hay = strip_accents(haystack).casefold()
+    if not _CJK.search(flat_needle):
+        pattern = r"(?<![\w])" + re.escape(flat_needle) + r"(?![\w])"
+        return re.search(pattern, flat_hay) is not None
+    return flat_needle in flat_hay
+
+
+def _token_present(token: str, hay: list[str]) -> bool:
+    for other in hay:
+        if other == token:
+            return True
+        # 复数：encaje -> encajes、net -> nets、Spitzenfront -> Spitzenfronts
+        if other in {token + "s", token + "es"} or token in {other + "s", other + "es"}:
+            return True
+        # densidades、Spitzenfrontbereich：术语词是译文词的前缀就算过。
+        if len(token) >= _MIN_PREFIX and other.startswith(token):
+            return True
+    return False
+
+
+def term_present(value: str, translated: str, fixed: bool) -> bool:
+    """译文里是否用了这个术语的标准译法。
+
+    固定类要求原样出现；可变形类只要求词头在，冠词、介词、性数可以变。
+    """
+    hay = _tokens(translated)
+    for alt in _alternates(value):
+        if _contains_verbatim(alt, translated):
+            return True
+        if fixed:
+            continue
+        content = _content_tokens(alt)
+        # 只认词头会把「densidad baja」判成「densidad media-alta」，密度档位
+        # 恰恰是这个词的全部意思，所以每个实词都得在，顺序和词形不限。
+        if content and all(_token_present(token, hay) for token in content):
+            return True
+    return False

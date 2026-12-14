@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from app.errors import ProviderError
 from app.llm_client import OpenAICompatibleChatClient
+from app.term_forms import is_fixed
 from app.translation_provider import ProviderTranslationRequest
 
 # TokenHub 官方文档（cloud.tencent.com/document/product/1823/132252）给出的地址。
@@ -42,7 +43,9 @@ Translate the message into {target}. Write it the way a native {target} service 
 
 Hard rules:
 - Keep every number, price, size, SKU, link, email, placeholder like [T0] and product code exactly as written.
-- Use the approved terms below exactly when the source uses their Chinese equivalent.
+- Use the approved terms below when the source uses their Chinese equivalent.
+- A term tagged [fixed] is a code or brand: copy it byte for byte, never add an article and never change its ending.
+- A term tagged [inflectable] is ordinary vocabulary: keep its head word exactly as given, but adapt articles, prepositions and singular/plural/gender endings so the sentence is grammatically correct {target}. Never swap the head word for a synonym and never leave it stacked without the preposition or article the sentence needs.
 - Do not add facts, promises, discounts, lead times, apologies or guarantees that are not in the source.
 - Do not add sentences, closing lines, offers or follow-up questions the source does not contain. A one-sentence source stays one sentence.
 - Do not drop information.
@@ -97,7 +100,12 @@ class HunyuanTranslationProvider:
         terms = [t for t in request.glossary_terms if t.get("translation")]
         if terms:
             lines = "\n".join(
-                f"- {t.get('source')} => {t.get('translation')}" for t in terms[:40]
+                "- {source} => {translation} [{kind}]".format(
+                    source=t.get("source"),
+                    translation=t.get("translation"),
+                    kind="fixed" if is_fixed(str(t.get("translation") or "")) else "inflectable",
+                )
+                for t in terms[:40]
             )
             system += "\n\nApproved terms:\n" + lines
         if request.feedback:

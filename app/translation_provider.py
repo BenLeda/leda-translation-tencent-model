@@ -5,6 +5,7 @@ from typing import Protocol
 
 from app.errors import ProviderError
 from app.llm_client import OpenAICompatibleChatClient
+from app.term_forms import is_fixed
 
 
 OPENAI_BASE_URL = "https://api.openai.com/v1"
@@ -119,7 +120,11 @@ class OpenAICompatibleProvider:
             )
 
         glossary_lines = [
-            f"- {item['source']} => {item['translation']}"
+            "- {source} => {translation} [{kind}]".format(
+                source=item["source"],
+                translation=item["translation"],
+                kind="fixed" if is_fixed(str(item["translation"])) else "inflectable",
+            )
             for item in request.glossary_terms
         ]
         placeholder_lines = [f"- {item}" for item in request.protected_placeholders]
@@ -129,6 +134,7 @@ class OpenAICompatibleProvider:
             f"Translate from {request.source_language} to {request.target_language}.",
             "Preserve every protected placeholder exactly as written.",
             "Use the supplied glossary translations whenever the matching source term appears.",
+            "Terms tagged [fixed] are copied byte for byte. Terms tagged [inflectable] keep their head word but take the articles, prepositions and endings the sentence needs.",
         ]
         if glossary_lines:
             instructions.append("Required glossary:\n" + "\n".join(glossary_lines))
