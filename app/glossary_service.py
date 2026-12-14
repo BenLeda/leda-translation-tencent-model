@@ -30,13 +30,36 @@ def _match_forms(value: str) -> list[str]:
 
     replaced = _BRACKETED.sub(stash, text)
     forms: list[str] = []
-    for part in (piece.strip() for piece in _ALT_SPLIT.split(replaced)):
+    parts = [piece.strip() for piece in _ALT_SPLIT.split(replaced) if piece.strip()]
+    if len(parts) < 2 or not _splittable(parts, text):
+        parts = [replaced]
+    for part in parts:
         for index, original in enumerate(masked):
             part = part.replace(f"\x00{index}\x00", original)
         part = part.strip()
         if part and part not in forms:
             forms.append(part)
     return forms
+
+
+_CJK = re.compile(r"[\u3400-\u9fff]")
+_TIME_PARTS = {
+    "year", "years", "jahr", "jahre", "año", "años", "ano", "anos",
+    "month", "months", "monat", "monate", "tag", "tage", "día", "días",
+}
+
+
+def _splittable(parts: list[str], text: str) -> bool:
+    """斜杠不是并列说法的时候，整格当成一个词。"""
+    if any(part.casefold() in _TIME_PARTS for part in parts):
+        return False
+    if any(part.startswith("-") or part.endswith("-") for part in parts):
+        return False
+    if any(len(part) < 2 for part in parts):
+        return False
+    if not _CJK.search(text) and any(len(part) < 3 for part in parts):
+        return False
+    return True
 
 
 class GlossaryService:

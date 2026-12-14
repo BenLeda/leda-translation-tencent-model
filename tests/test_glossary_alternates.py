@@ -50,6 +50,37 @@ def test_english_alternates_match_too(tmp_path):
     ]
 
 
+def test_rate_and_compound_cells_are_not_split(tmp_path):
+    service = _service(
+        tmp_path,
+        [
+            _entry("个/年", "piece/year", "Pieza/año", "Stück/Jahr"),
+            _entry(
+                "中国细条辫发",
+                "Chinese virgin/remy hair",
+                "Cabello chino virgen/Remy",
+                "Chinesisches Virgin-/Remy-Haar",
+            ),
+        ],
+    )
+
+    assert service.find_terms("im Jahr 2025", "de", "zh-CN") == []
+    assert service.find_terms("el año pasado", "es", "zh-CN") == []
+    assert service.find_terms("el piece pasado", "en", "zh-CN") == []
+    assert service.find_terms("Chinesisches Virgin-/Remy-Haar", "de", "zh-CN") == [
+        {"source": "Chinesisches Virgin-/Remy-Haar", "translation": "中国细条辫发"}
+    ]
+
+
+def test_chinese_alternates_without_spaces_still_split(tmp_path):
+    service = _service(tmp_path, [_entry("化疗/医疗专用假发", "Chemo wig", "", "Perücke")])
+
+    assert service.find_terms("客户要化疗/医疗专用假发", "zh-CN", "en") == [
+        {"source": "医疗专用假发", "translation": "Chemo wig"},
+        {"source": "化疗", "translation": "Chemo wig"},
+    ]
+
+
 def test_shipped_glossary_has_no_leaked_markers_and_locks_cleanly():
     entries = json.loads(GLOSSARY.read_text(encoding="utf-8"))
     assert len(entries) == 983
