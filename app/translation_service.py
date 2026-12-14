@@ -6,10 +6,13 @@ from app.glossary_service import GlossaryService
 from app.language_detector import LanguageDetector
 from app.polish_agent import DEFAULT_TONE, PolishAgent
 from app.review_agent import ReviewAgent
+from app.term_forms import is_fixed, term_present
 from app.text_protector import (
     ProtectedText,
+    collapse_repeated_values,
     contains_placeholder,
     entity_present,
+    match_sentence_case,
     protect_pipeline,
     text_contains_term,
     tighten_cjk_spacing,
@@ -172,12 +175,20 @@ class TranslationService:
         if locked_terms or len(applicable_terms) != len(remaining_terms):
             terms = locked_terms + applicable_terms
         protected_terms = self._protect_terms(applicable_terms, protected)
+        # 硬锁的术语也要告诉模型：占位符里装的是名词还是型号、能不能变形。
+        # 不给这份对照，模型只能把 [G2] 当哑变量塞进句子，语法一定是坏的
+        # （「Encaje malla frontal densidad media-alta Línea de implantación」）。
+        provider_terms = self._locked_prompt_terms(locked_terms)
+        provider_terms += protected_terms
+        raw_terms = self._locked_raw_terms(locked_terms)
+        raw_terms += protected_terms
         resolved_tone = self._resolve_tone(tone, scene)
         machine_text = await self._run_provider(
             protected,
-            protected_terms,
+            provider_terms,
             detected,
             target_language,
+            raw_terms=raw_terms,
             warnings=warnings,
             original_text=text,
             tone=resolved_tone,
@@ -187,7 +198,8 @@ class TranslationService:
             source_text=text,
             machine_text=machine_text,
             protected=protected,
-            protected_terms=protected_terms,
+            provider_terms=provider_terms,
+            raw_terms=raw_terms,
             detected=detected,
             target_language=target_language,
             terms=terms,
@@ -202,7 +214,8 @@ class TranslationService:
         source_text: str,
         machine_text: str,
         protected: ProtectedText,
-        protected_terms: list[dict],
+        provider_terms: list[dict],
+        raw_terms: list[dict],
         detected: str,
         target_language: str,
         terms: list[dict],
@@ -245,10 +258,11 @@ class TranslationService:
             feedback = tuple(issue.detail for issue in review.issues)
             retried = await self._run_provider(
                 protected,
-                protected_terms,
+                provider_terms,
                 detected,
                 target_language,
                 feedback,
+                raw_terms=raw_terms,
                 warnings=warnings,
                 original_text=source_text,
                 tone=tone,
@@ -296,10 +310,11 @@ class TranslationService:
     async def _run_provider(
         self,
         protected: ProtectedText,
-        protected_terms: list[dict],
+        provider_terms: list[dict],
         detected: str,
         target_language: str,
         feedback: tuple[str, ...] = (),
+        raw_terms: list[dict] | None = None,
         warnings: list[str] | None = None,
         original_text: str = "",
         tone: str = "neutral-business",
@@ -310,7 +325,7 @@ class TranslationService:
                     text=protected.text,
                     source_language=detected,
                     target_language=target_language,
-                    glossary_terms=protected_terms,
+                    glossary_terms=provider_terms,
                     protected_placeholders=protected.placeholders,
                     feedback=feedback,
                     tone=tone,
@@ -319,13 +334,48 @@ class TranslationService:
         except ProviderError as exc:
             raise TranslationServiceError(exc.code, exc.message, exc.status_code) from exc
 
-        dropped_locks = [
-            token for token in protected.optional_tokens if token not in translated
-        ]
-        if dropped_locks and warnings is not None:
-            warnings.append("term_lock_dropped")
-
         restored, missing = protected.restore(translated)
+        restored = collapse_repeated_values(
+            restored,
+            [
+                str(term.get("translation"))
+                for term in provider_terms
+                if str(term.get("source", "")).startswith("[G")
+            ],
+        )
+        restored = match_sentence_case(
+            restored,
+            [
+                str(term.get("translation"))
+                for term in provider_terms
+                if str(term.get("source", "")).startswith("[G")
+                and not is_fixed(str(term.get("translation") or ""))
+            ],
+            target_language,
+        )
+        if missing:
+            # 模型有时不写占位符，而是自己把术语译对了（「de encaje」而不是
+            # 「de [G2]」）。那不该算丢锁，否则会白重译一遍。
+            locked_values = {
+                str(term.get("source")): str(term.get("translation"))
+                for term in provider_terms
+                if str(term.get("source", "")).startswith("[G")
+            }
+            missing = [
+                token
+                for token in missing
+                if not (
+                    locked_values.get(token)
+                    and term_present(
+                        locked_values[token],
+                        restored,
+                        is_fixed(locked_values[token]),
+                    )
+                )
+            ]
+            if missing and warnings is not None:
+                warnings.append("term_lock_dropped")
+
         if missing:
             # Engines occasionally rewrite placeholders: Aliyun turned [T0]
             # into [mm] inside a Chinese sentence. Retranslate the raw text so
@@ -337,7 +387,7 @@ class TranslationService:
                     text=fallback_text,
                     source_language=detected,
                     target_language=target_language,
-                    glossary_terms=protected_terms,
+                    glossary_terms=raw_terms if raw_terms is not None else provider_terms,
                     protected_placeholders=[],
                     feedback=feedback,
                     tone=tone,
@@ -371,6 +421,28 @@ class TranslationService:
                 "translation": protected.apply_to_glossary_value(term["translation"]),
             }
             for term in terms
+        ]
+
+    @staticmethod
+    def _locked_prompt_terms(locked_terms: list[dict]) -> list[dict]:
+        """占位符 -> 规范译法，让模型知道 [G0] 里装的是个什么词。"""
+        return [
+            {
+                "source": term.get("placeholder") or term["source"],
+                "translation": term["translation"],
+            }
+            for term in locked_terms
+        ]
+
+    @staticmethod
+    def _locked_raw_terms(locked_terms: list[dict]) -> list[dict]:
+        """占位符还原失败时要重译原文，那时得按中文词给对照。"""
+        return [
+            {
+                "source": term["source"],
+                "translation": term["translation"],
+            }
+            for term in locked_terms
         ]
 
     @staticmethod

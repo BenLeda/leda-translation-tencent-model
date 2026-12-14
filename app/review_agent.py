@@ -48,9 +48,11 @@ _PUNCT_RE = re.compile(r"[\s\W_]+", re.UNICODE)
 # would flag almost every Chinese-to-English translation, so the bounds are
 # per direction. They only exist to catch gross truncation or padding.
 _LENGTH_BOUNDS_BY_DIRECTION = {
-    ("zh-CN", "en"): (0.5, 6.0),
-    ("zh-CN", "es"): (0.5, 6.0),
-    ("zh-CN", "de"): (0.5, 6.0),
+    # 中文短句扩成西文本来就长，德语还有连字符复合词，一句 20 字的德语能到
+    # 150 字。这里只拦「漏译成半句」和「翻了两遍」，别再误伤正常长译。
+    ("zh-CN", "en"): (0.4, 7.0),
+    ("zh-CN", "es"): (0.4, 8.0),
+    ("zh-CN", "de"): (0.4, 9.0),
     ("en", "zh-CN"): (0.15, 2.5),
     ("es", "zh-CN"): (0.15, 2.5),
     ("de", "zh-CN"): (0.15, 2.5),

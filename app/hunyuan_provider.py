@@ -44,14 +44,37 @@ Translate the message into {target}. Write it the way a native {target} service 
 Hard rules:
 - Keep every number, price, size, SKU, link, email, placeholder like [T0] and product code exactly as written.
 - Use the approved terms below when the source uses their Chinese equivalent.
-- A term tagged [fixed] is a code or brand: copy it byte for byte, never add an article and never change its ending.
-- A term tagged [inflectable] is ordinary vocabulary: keep its head word exactly as given, but adapt articles, prepositions and singular/plural/gender endings so the sentence is grammatically correct {target}. Never swap the head word for a synonym and never leave it stacked without the preposition or article the sentence needs.
+- A term noted "code" is a code or a brand: copy it byte for byte, never add an article, never change its ending.
+- A term noted "noun" is ordinary vocabulary: keep the word itself exactly as given, but add the article, preposition and singular/plural/gender ending the sentence needs.
+- The note in parentheses after a term is an instruction for you. Never print it.
+- Placeholders are movable. Put each one where a native {target} speaker would say it, even when that changes the order of the source. Never keep the source order just because the source uses it, and never chain several placeholders together with commas.
+- Write each placeholder once, and never write its value yourself next to it.
 - Do not add facts, promises, discounts, lead times, apologies or guarantees that are not in the source.
 - Do not add sentences, closing lines, offers or follow-up questions the source does not contain. A one-sentence source stays one sentence.
 - Do not drop information.
 - Return only the translation: no quotes, no notes, no explanations.
 
+Example
+Source: 这款是[G9]前网[G8][G7]，[T0]，[G6]，下周一到货。
+{target}: {example}
+
 Tone baseline: {tone}"""
+
+# 语序例子必须用目标语言写，否则模型会把例子里的词混进译文。
+_ORDER_EXAMPLES = {
+    "en": (
+        "This model has a [G9] front lace with [G8] at the [G7], "
+        "size [T0], made of [G6], and arrives next Monday."
+    ),
+    "es": (
+        "Este modelo tiene malla frontal de [G9] con [G8] en la [G7], "
+        "talla [T0], hecho de [G6], y llega el próximo lunes."
+    ),
+    "de": (
+        "Dieses Modell hat ein [G9]-Vordernetz mit [G8] im [G7], "
+        "Größe [T0], aus [G6], und kommt nächsten Montag an."
+    ),
+}
 
 
 class HunyuanTranslationProvider:
@@ -96,14 +119,15 @@ class HunyuanTranslationProvider:
         target = _LANGUAGE_NAMES.get(request.target_language, request.target_language)
         tone = _TONE_RULES.get(request.tone, _TONE_RULES["neutral-business"])
 
-        system = SYSTEM_PROMPT.format(target=target, tone=tone)
+        example = _ORDER_EXAMPLES.get(request.target_language, _ORDER_EXAMPLES["en"])
+        system = SYSTEM_PROMPT.format(target=target, example=example, tone=tone)
         terms = [t for t in request.glossary_terms if t.get("translation")]
         if terms:
             lines = "\n".join(
-                "- {source} => {translation} [{kind}]".format(
+                "- {source} => {translation}  ({kind})".format(
                     source=t.get("source"),
                     translation=t.get("translation"),
-                    kind="fixed" if is_fixed(str(t.get("translation") or "")) else "inflectable",
+                    kind="code" if is_fixed(str(t.get("translation") or "")) else "noun",
                 )
                 for t in terms[:40]
             )

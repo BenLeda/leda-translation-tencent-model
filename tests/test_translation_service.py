@@ -36,7 +36,11 @@ def test_service_locks_glossary_terms_before_calling_the_engine():
     # The engine never sees the locked term, so it cannot mistranslate it.
     assert "HD lace" not in provider.request.text.lower()
     assert "[G0]" in provider.request.text
-    assert provider.request.glossary_terms == []
+    # 模型得知道 [G0] 里装的是什么词，否则只能把占位符当哑变量塞进句子，
+    # 出来就是「Encaje malla frontal densidad media-alta」这种烂语法。
+    assert provider.request.glossary_terms == [
+        {"source": "[G0]", "translation": "高清蕾丝"}
+    ]
     # Numbers and SKUs stay protected exactly as before.
     assert "$199" not in provider.request.text
     assert "HD-613" not in provider.request.text
@@ -44,7 +48,12 @@ def test_service_locks_glossary_terms_before_calling_the_engine():
     # The approved glossary wording is restored verbatim.
     assert result.translation == "This 高清蕾丝 wig is $199, SKU HD-613, size 13x4."
     assert result.glossary_terms == [
-        {"source": "HD lace", "translation": "高清蕾丝", "locked": True}
+        {
+            "source": "HD lace",
+            "translation": "高清蕾丝",
+            "locked": True,
+            "placeholder": "[G0]",
+        }
     ]
 
 

@@ -113,7 +113,14 @@ def test_lock_terms_replaces_the_term_and_restores_the_approved_wording():
 
     assert "HD lace" not in locked_text.text
     assert remaining == []
-    assert locked == [{"source": "HD lace", "translation": "高清蕾丝", "locked": True}]
+    assert locked == [
+        {
+            "source": "HD lace",
+            "translation": "高清蕾丝",
+            "locked": True,
+            "placeholder": "[G0]",
+        }
+    ]
     assert locked_text.restore(locked_text.text)[0] == "This 高清蕾丝 wig is ready."
 
 
@@ -196,5 +203,7 @@ def test_locks_latin_term_written_next_to_chinese():
     protected = protect_text("这款cap很紧")
     locked, terms, _ = lock_terms(protected, [{"source": "cap", "translation": "发帽"}])
 
-    assert terms == [{"source": "cap", "translation": "发帽", "locked": True}]
+    assert terms == [
+        {"source": "cap", "translation": "发帽", "locked": True, "placeholder": "[G0]"}
+    ]
     assert locked.restore(locked.text)[0] == "这款发帽很紧"

@@ -232,7 +232,9 @@ def lock_terms(
         placeholder = _TERM_PLACEHOLDER.format(index=len(locked))
         text = pattern.sub(placeholder, text)
         tokens[placeholder] = translation
-        locked.append({**term, "locked": True})
+        # placeholder 记下来：模型得知道 [G0] 里装的是个名词还是型号，
+        # 否则它只能把占位符当哑变量硬塞进句子。
+        locked.append({**term, "locked": True, "placeholder": placeholder})
 
     if not locked:
         return protected, locked, remaining
@@ -246,6 +248,59 @@ def lock_terms(
 _CJK_GAP_RE = re.compile(
     r"(?<=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])\s+(?=[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef])"
 )
+
+
+def collapse_repeated_values(text: str, values: list[str]) -> str:
+    """把「Encaje Encaje」收成一个。
+
+    模型偶尔先自己把术语译出来，又照着占位符写一遍，还原后就成了重复词。
+    只处理锁定术语的原值，不动别的重复。
+    """
+    result = text
+    for value in values:
+        candidate = (value or "").strip()
+        if len(candidate) < 3:
+            continue
+        pattern = re.compile(
+            r"(?<!\w)(" + re.escape(candidate) + r")([,;]?\s+)\1(?!\w)",
+            re.IGNORECASE,
+        )
+        previous = None
+        while previous != result:
+            previous = result
+            result = pattern.sub(r"\1", result)
+    return result
+
+
+def match_sentence_case(text: str, values: list[str], target_language: str) -> str:
+    """术语表里的值都是首字母大写，插到句子中间就成了「de Encaje」。
+
+    西语、英语的普通名词在句中要小写；德语名词必须大写，中文不适用。
+    """
+    language = (target_language or "").lower()
+    if language.startswith("de") or language.startswith("zh"):
+        return text
+    result = text
+    for value in values:
+        candidate = (value or "").strip()
+        lowered = _sentence_form(candidate)
+        if lowered == candidate:
+            continue
+        # 前面还有字（不是句首、不是句末标点之后）才需要降成小写。
+        pattern = re.compile(r"(?<=[^\n.!?]\s)" + re.escape(candidate))
+        result = pattern.sub(lambda _match: lowered, result)
+    return result
+
+
+def _sentence_form(value: str) -> str:
+    """Human Hair -> human hair；U Part、HD 这类缩写不动。"""
+    words = []
+    for word in value.split(" "):
+        core = word.strip(".,;:()")
+        if core.isalpha() and len(core) > 1 and not core.isupper():
+            word = word.replace(core, core[0].lower() + core[1:])
+        words.append(word)
+    return " ".join(words)
 
 
 def tighten_cjk_spacing(text: str) -> str:

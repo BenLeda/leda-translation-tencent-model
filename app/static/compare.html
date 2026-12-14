@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>客服翻译对照 · 阿里 vs 腾讯</title>
+<title>假发客服翻译</title>
 <style>
   :root {
     --bg: #f6f7f9;
@@ -66,6 +66,17 @@
   }
   .go:disabled { opacity: .55; cursor: progress; }
   .results { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .results.single { grid-template-columns: 1fr; }
+  .compare { margin-top: 12px; }
+  .compare summary {
+    cursor: pointer; color: var(--muted); font-size: 13px; padding: 8px 2px;
+    list-style: none;
+  }
+  .compare summary::-webkit-details-marker { display: none; }
+  .compare summary::before { content: "▸ "; }
+  .compare[open] summary::before { content: "▾ "; }
+  .compare summary:hover { color: var(--ink); }
+  .compare .card { margin-top: 8px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
     padding: 16px; min-height: 190px; display: flex; flex-direction: column;
@@ -120,7 +131,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">假发客服翻译<span class="tag">双引擎对照</span></div>
+  <div class="brand">假发客服翻译<span class="tag">腾讯 Hy-MT3</span></div>
   <div>
     <button class="link-btn" id="change-key">换口令</button>
     <a href="/docs" target="_blank" rel="noreferrer">接口文档</a>
@@ -148,18 +159,22 @@
     </div>
   </section>
 
-  <section class="results">
+  <section class="results single">
+    <article class="card">
+      <h2>腾讯 Hy-MT3<span class="sub">术语锁定 · 一次出译文</span><span class="ms" id="ms-tencent">—</span></h2>
+      <div class="out placeholder" id="out-tencent">等待输入</div>
+      <div class="foot"><span class="pill" id="say-tencent">review —</span><span class="pill" id="cost-tencent">花费 —</span><button class="copy" data-arm="tencent">复制</button></div>
+    </article>
+  </section>
+
+  <details class="compare">
+    <summary>对照：阿里云机翻 + 术语锁定</summary>
     <article class="card">
       <h2>阿里云<span class="sub">机翻 + 术语锁定</span><span class="ms" id="ms-aliyun">—</span></h2>
       <div class="out placeholder" id="out-aliyun">等待输入</div>
       <div class="foot"><span class="pill" id="say-aliyun">review —</span><span class="pill" id="cost-aliyun">花费 —</span><button class="copy" data-arm="aliyun">复制</button></div>
     </article>
-    <article class="card">
-      <h2>腾讯 Hy-MT3<span class="sub">一次出译文</span><span class="ms" id="ms-tencent">—</span></h2>
-      <div class="out placeholder" id="out-tencent">等待输入</div>
-      <div class="foot"><span class="pill" id="say-tencent">review —</span><span class="pill" id="cost-tencent">花费 —</span><button class="copy" data-arm="tencent">复制</button></div>
-    </article>
-  </section>
+  </details>
   <p class="session" id="session" hidden></p>
 </main>
 

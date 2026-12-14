@@ -1,0 +1,4278 @@
+{
+  "version": 1,
+  "note": "中文客服话术用例，模板生成，术语取自词库真值",
+  "cases": [
+    {
+      "id": "zh2-0001",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这款根部渐变我们现在有现货，单价$89，满20顶可以走批发价。",
+      "expected_terms": [
+        {
+          "source": "根部渐变",
+          "translation": "Schattenansatz",
+          "variants": [
+            "Schattenansatz"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$89",
+        "20"
+      ],
+      "notes": "模板生成；术语 根部渐变"
+    },
+    {
+      "id": "zh2-0002",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "蕾丝网底的起订量是每款50顶，混色混长度都可以做，交期25天。",
+      "expected_terms": [
+        {
+          "source": "蕾丝网底",
+          "translation": "Lace-Basis",
+          "variants": [
+            "Lace-Basis"
+          ]
+        }
+      ],
+      "must_keep": [
+        "25",
+        "50"
+      ],
+      "notes": "模板生成；术语 蕾丝网底"
+    },
+    {
+      "id": "zh2-0003",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这批马尾接发要25天出货，运费另外算，走空运还是海运您定。",
+      "expected_terms": [
+        {
+          "source": "马尾接发",
+          "translation": "Pferdeschwanzverlängerung",
+          "variants": [
+            "Pferdeschwanzverlängerung"
+          ]
+        }
+      ],
+      "must_keep": [
+        "25"
+      ],
+      "notes": "模板生成；术语 马尾接发"
+    },
+    {
+      "id": "zh2-0004",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "挑染色现在只剩200顶库存，其他颜色要等10天。",
+      "expected_terms": [
+        {
+          "source": "挑染色",
+          "translation": "Con mechas",
+          "variants": [
+            "Con mechas"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10",
+        "200"
+      ],
+      "notes": "模板生成；术语 挑染色"
+    },
+    {
+      "id": "zh2-0005",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "给您报个价：非瑞米发200顶以内单价$99，30顶以上$189。",
+      "expected_terms": [
+        {
+          "source": "非瑞米发",
+          "translation": "Cabello no Remy",
+          "variants": [
+            "Cabello no Remy"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$189",
+        "$99",
+        "200",
+        "30"
+      ],
+      "notes": "模板生成；术语 非瑞米发"
+    },
+    {
+      "id": "zh2-0006",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这款单一供体头发用的是注胶仿皮肤，手感比上一批更自然。",
+      "expected_terms": [
+        {
+          "source": "单一供体头发",
+          "translation": "Single Donor Hair",
+          "variants": [
+            "Single Donor Hair"
+          ]
+        },
+        {
+          "source": "注胶仿皮肤",
+          "translation": "Injected Skin Base",
+          "variants": [
+            "Injected Skin Base"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单一供体头发"
+    },
+    {
+      "id": "zh2-0007",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "头发可以做定制，长度和颜色都能改，加价$99。",
+      "expected_terms": [
+        {
+          "source": "头发",
+          "translation": "Haar",
+          "variants": [
+            "Haar"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$99"
+      ],
+      "notes": "模板生成；术语 头发"
+    },
+    {
+      "id": "zh2-0008",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "样品已经寄出，是手绑发帘，单号稍后发您。",
+      "expected_terms": [
+        {
+          "source": "手绑发帘",
+          "translation": "Cortina cosida a mano",
+          "variants": [
+            "Cortina cosida a mano"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 手绑发帘"
+    },
+    {
+      "id": "zh2-0009",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "耐热纤维的批发价是$129一顶，100顶起订。",
+      "expected_terms": [
+        {
+          "source": "耐热纤维",
+          "translation": "Fibra resistente al calor",
+          "variants": [
+            "Fibra resistente al calor"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "100"
+      ],
+      "notes": "模板生成；术语 耐热纤维"
+    },
+    {
+      "id": "zh2-0010",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这个月单丝头顶补发有活动，50顶以上打15%折扣。",
+      "expected_terms": [
+        {
+          "source": "单丝头顶补发",
+          "translation": "Monofilament-Topper",
+          "variants": [
+            "Monofilament-Topper"
+          ]
+        }
+      ],
+      "must_keep": [
+        "15%",
+        "50"
+      ],
+      "notes": "模板生成；术语 单丝头顶补发"
+    },
+    {
+      "id": "zh2-0011",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您上次问的透明仿皮肤到货了，需要给您留10顶吗？",
+      "expected_terms": [
+        {
+          "source": "透明仿皮肤",
+          "translation": "Clear Skin Base",
+          "variants": [
+            "Clear Skin Base"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10"
+      ],
+      "notes": "模板生成；术语 透明仿皮肤"
+    },
+    {
+      "id": "zh2-0012",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这款单片扣夹式接发我们现在有现货，单价$129，满100顶可以走批发价。",
+      "expected_terms": [
+        {
+          "source": "单片扣夹式接发",
+          "translation": "Clip-in (Single)",
+          "variants": [
+            "Clip-in (Single)"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "100"
+      ],
+      "notes": "模板生成；术语 单片扣夹式接发"
+    },
+    {
+      "id": "zh2-0013",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "薄纱底的起订量是每款100顶，混色混长度都可以做，交期25天。",
+      "expected_terms": [
+        {
+          "source": "薄纱底",
+          "translation": "Tulle Base",
+          "variants": [
+            "Tulle Base"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100",
+        "25"
+      ],
+      "notes": "模板生成；术语 薄纱底"
+    },
+    {
+      "id": "zh2-0014",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这批印度发要15天出货，运费另外算，走空运还是海运您定。",
+      "expected_terms": [
+        {
+          "source": "印度发",
+          "translation": "Indian hair",
+          "variants": [
+            "Indian hair"
+          ]
+        }
+      ],
+      "must_keep": [
+        "15"
+      ],
+      "notes": "模板生成；术语 印度发"
+    },
+    {
+      "id": "zh2-0015",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "蝴蝶发帘现在只剩50顶库存，其他颜色要等7天。",
+      "expected_terms": [
+        {
+          "source": "蝴蝶发帘",
+          "translation": "Schmetterlingstresse",
+          "variants": [
+            "Schmetterlingstresse"
+          ]
+        }
+      ],
+      "must_keep": [
+        "50",
+        "7"
+      ],
+      "notes": "模板生成；术语 蝴蝶发帘"
+    },
+    {
+      "id": "zh2-0016",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "给您报个价：蕾丝头顶补发20顶以内单价$129，100顶以上$59。",
+      "expected_terms": [
+        {
+          "source": "蕾丝头顶补发",
+          "translation": "Lace Topper",
+          "variants": [
+            "Lace Topper"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "$59",
+        "100",
+        "20"
+      ],
+      "notes": "模板生成；术语 蕾丝头顶补发"
+    },
+    {
+      "id": "zh2-0017",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这款原生发用的是蕾丝加固边，手感比上一批更自然。",
+      "expected_terms": [
+        {
+          "source": "原生发",
+          "translation": "Raw Hair",
+          "variants": [
+            "Raw Hair"
+          ]
+        },
+        {
+          "source": "蕾丝加固边",
+          "translation": "Reinforced Lace Edge",
+          "variants": [
+            "Reinforced Lace Edge"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 原生发"
+    },
+    {
+      "id": "zh2-0018",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "微环接发可以做定制，长度和颜色都能改，加价$189。",
+      "expected_terms": [
+        {
+          "source": "微环接发",
+          "translation": "Extensiones de micro anilla",
+          "variants": [
+            "Extensiones de micro anilla"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$189"
+      ],
+      "notes": "模板生成；术语 微环接发"
+    },
+    {
+      "id": "zh2-0019",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "样品已经寄出，是优级瑞米发，单号稍后发您。",
+      "expected_terms": [
+        {
+          "source": "优级瑞米发",
+          "translation": "Hochwertiges Remy-Haar",
+          "variants": [
+            "Hochwertiges Remy-Haar"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 优级瑞米发"
+    },
+    {
+      "id": "zh2-0020",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "混色的批发价是$189一顶，200顶起订。",
+      "expected_terms": [
+        {
+          "source": "混色",
+          "translation": "Mischfarbe",
+          "variants": [
+            "Mischfarbe"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$189",
+        "200"
+      ],
+      "notes": "模板生成；术语 混色"
+    },
+    {
+      "id": "zh2-0021",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这个月深分缝有活动，30顶以上打20%折扣。",
+      "expected_terms": [
+        {
+          "source": "深分缝",
+          "translation": "Tiefer Scheitel / tiefe Scheitellinie",
+          "variants": [
+            "Tiefer Scheitel / tiefe Scheitellinie"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20%",
+        "30"
+      ],
+      "notes": "模板生成；术语 深分缝"
+    },
+    {
+      "id": "zh2-0022",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您上次问的松散波浪到货了，需要给您留50顶吗？",
+      "expected_terms": [
+        {
+          "source": "松散波浪",
+          "translation": "Loose Wave",
+          "variants": [
+            "Loose Wave"
+          ]
+        }
+      ],
+      "must_keep": [
+        "50"
+      ],
+      "notes": "模板生成；术语 松散波浪"
+    },
+    {
+      "id": "zh2-0023",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这款瑞米发我们现在有现货，单价$129，满200顶可以走批发价。",
+      "expected_terms": [
+        {
+          "source": "瑞米发",
+          "translation": "Cabello Remy",
+          "variants": [
+            "Cabello Remy"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "200"
+      ],
+      "notes": "模板生成；术语 瑞米发"
+    },
+    {
+      "id": "zh2-0024",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "蕾丝底补发的起订量是每款30顶，混色混长度都可以做，交期15天。",
+      "expected_terms": [
+        {
+          "source": "蕾丝底补发",
+          "translation": "Topper con base de encaje",
+          "variants": [
+            "Topper con base de encaje"
+          ]
+        }
+      ],
+      "must_keep": [
+        "15",
+        "30"
+      ],
+      "notes": "模板生成；术语 蕾丝底补发"
+    },
+    {
+      "id": "zh2-0025",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这批毛鳞片完整发要30天出货，运费另外算，走空运还是海运您定。",
+      "expected_terms": [
+        {
+          "source": "毛鳞片完整发",
+          "translation": "Cabello con cutícula intacta",
+          "variants": [
+            "Cabello con cutícula intacta"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30"
+      ],
+      "notes": "模板生成；术语 毛鳞片完整发"
+    },
+    {
+      "id": "zh2-0026",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "注胶贴片接发现在只剩100顶库存，其他颜色要等10天。",
+      "expected_terms": [
+        {
+          "source": "注胶贴片接发",
+          "translation": "Injizierte Tape-in-Extensions",
+          "variants": [
+            "Injizierte Tape-in-Extensions"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10",
+        "100"
+      ],
+      "notes": "模板生成；术语 注胶贴片接发"
+    },
+    {
+      "id": "zh2-0027",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "给您报个价：单丝冠顶30顶以内单价$219，20顶以上$89。",
+      "expected_terms": [
+        {
+          "source": "单丝冠顶",
+          "translation": "Mono Crown",
+          "variants": [
+            "Mono Crown"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$219",
+        "$89",
+        "20",
+        "30"
+      ],
+      "notes": "模板生成；术语 单丝冠顶"
+    },
+    {
+      "id": "zh2-0028",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这款铜色用的是混合发假发，手感比上一批更自然。",
+      "expected_terms": [
+        {
+          "source": "铜色",
+          "translation": "Kupfer",
+          "variants": [
+            "Kupfer"
+          ]
+        },
+        {
+          "source": "混合发假发",
+          "translation": "Mischhaarperücke",
+          "variants": [
+            "Mischhaarperücke"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 铜色"
+    },
+    {
+      "id": "zh2-0029",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "真丝底补发可以做定制，长度和颜色都能改，加价$79。",
+      "expected_terms": [
+        {
+          "source": "真丝底补发",
+          "translation": "Topper con base de seda",
+          "variants": [
+            "Topper con base de seda"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$79"
+      ],
+      "notes": "模板生成；术语 真丝底补发"
+    },
+    {
+      "id": "zh2-0030",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "样品已经寄出，是蕾丝前额片，单号稍后发您。",
+      "expected_terms": [
+        {
+          "source": "蕾丝前额片",
+          "translation": "Lace Frontal",
+          "variants": [
+            "Lace Frontal"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 蕾丝前额片"
+    },
+    {
+      "id": "zh2-0031",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "整套扣夹式接发的批发价是$189一顶，10顶起订。",
+      "expected_terms": [
+        {
+          "source": "整套扣夹式接发",
+          "translation": "Set completo de extensiones de clip",
+          "variants": [
+            "Set completo de extensiones de clip"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$189",
+        "10"
+      ],
+      "notes": "模板生成；术语 整套扣夹式接发"
+    },
+    {
+      "id": "zh2-0032",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这个月水波纹有活动，10顶以上打15%折扣。",
+      "expected_terms": [
+        {
+          "source": "水波纹",
+          "translation": "Water Wave",
+          "variants": [
+            "Water Wave"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10",
+        "15%"
+      ],
+      "notes": "模板生成；术语 水波纹"
+    },
+    {
+      "id": "zh2-0033",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "您上次问的耳边蕾丝到货了，需要给您留200顶吗？",
+      "expected_terms": [
+        {
+          "source": "耳边蕾丝",
+          "translation": "Spitze an den Ohrenlaschen",
+          "variants": [
+            "Spitze an den Ohrenlaschen"
+          ]
+        }
+      ],
+      "must_keep": [
+        "200"
+      ],
+      "notes": "模板生成；术语 耳边蕾丝"
+    },
+    {
+      "id": "zh2-0034",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这款超薄发帘我们现在有现货，单价$99，满10顶可以走批发价。",
+      "expected_terms": [
+        {
+          "source": "超薄发帘",
+          "translation": "Cortina genius",
+          "variants": [
+            "Cortina genius"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$99",
+        "10"
+      ],
+      "notes": "模板生成；术语 超薄发帘"
+    },
+    {
+      "id": "zh2-0035",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "蕾丝底材的起订量是每款50顶，混色混长度都可以做，交期30天。",
+      "expected_terms": [
+        {
+          "source": "蕾丝底材",
+          "translation": "Lace-Material",
+          "variants": [
+            "Lace-Material"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30",
+        "50"
+      ],
+      "notes": "模板生成；术语 蕾丝底材"
+    },
+    {
+      "id": "zh2-0036",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这批牦牛白发要20天出货，运费另外算，走空运还是海运您定。",
+      "expected_terms": [
+        {
+          "source": "牦牛白发",
+          "translation": "Gray Yak Hair",
+          "variants": [
+            "Gray Yak Hair"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "模板生成；术语 牦牛白发"
+    },
+    {
+      "id": "zh2-0037",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "巧克力色调现在只剩50顶库存，其他颜色要等30天。",
+      "expected_terms": [
+        {
+          "source": "巧克力色调",
+          "translation": "Schokoladenton",
+          "variants": [
+            "Schokoladenton"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30",
+        "50"
+      ],
+      "notes": "模板生成；术语 巧克力色调"
+    },
+    {
+      "id": "zh2-0038",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "给您报个价：头顶补发底50顶以内单价$259，50顶以上$129。",
+      "expected_terms": [
+        {
+          "source": "头顶补发底",
+          "translation": "Topper-Basis",
+          "variants": [
+            "Topper-Basis"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "$259",
+        "50"
+      ],
+      "notes": "模板生成；术语 头顶补发底"
+    },
+    {
+      "id": "zh2-0039",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这款缝制发帘用的是深棕色，手感比上一批更自然。",
+      "expected_terms": [
+        {
+          "source": "缝制发帘",
+          "translation": "Eingenähte Tresse",
+          "variants": [
+            "Eingenähte Tresse"
+          ]
+        },
+        {
+          "source": "深棕色",
+          "translation": "Dunkelbraun",
+          "variants": [
+            "Dunkelbraun"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 缝制发帘"
+    },
+    {
+      "id": "zh2-0040",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "小弹簧卷可以做定制，长度和颜色都能改，加价$79。",
+      "expected_terms": [
+        {
+          "source": "小弹簧卷",
+          "translation": "Muy rizado",
+          "variants": [
+            "Muy rizado"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$79"
+      ],
+      "notes": "模板生成；术语 小弹簧卷"
+    },
+    {
+      "id": "zh2-0041",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "样品已经寄出，是抽绳马尾发，单号稍后发您。",
+      "expected_terms": [
+        {
+          "source": "抽绳马尾发",
+          "translation": "Cabello para coleta con cordón",
+          "variants": [
+            "Cabello para coleta con cordón"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 抽绳马尾发"
+    },
+    {
+      "id": "zh2-0042",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "深波浪的批发价是$189一顶，200顶起订。",
+      "expected_terms": [
+        {
+          "source": "深波浪",
+          "translation": "Onda profunda",
+          "variants": [
+            "Onda profunda"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$189",
+        "200"
+      ],
+      "notes": "模板生成；术语 深波浪"
+    },
+    {
+      "id": "zh2-0043",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这个月黑色有活动，100顶以上打5%折扣。",
+      "expected_terms": [
+        {
+          "source": "黑色",
+          "translation": "Black",
+          "variants": [
+            "Black"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100",
+        "5%"
+      ],
+      "notes": "模板生成；术语 黑色"
+    },
+    {
+      "id": "zh2-0044",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您上次问的注胶仿皮肤到货了，需要给您留20顶吗？",
+      "expected_terms": [
+        {
+          "source": "注胶仿皮肤",
+          "translation": "Base de piel inyectada",
+          "variants": [
+            "Base de piel inyectada"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "模板生成；术语 注胶仿皮肤"
+    },
+    {
+      "id": "zh2-0045",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这款瑞士蕾丝我们现在有现货，单价$129，满20顶可以走批发价。",
+      "expected_terms": [
+        {
+          "source": "瑞士蕾丝",
+          "translation": "Schweizer Spitze",
+          "variants": [
+            "Schweizer Spitze"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "20"
+      ],
+      "notes": "模板生成；术语 瑞士蕾丝"
+    },
+    {
+      "id": "zh2-0046",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "中性色调的起订量是每款30顶，混色混长度都可以做，交期15天。",
+      "expected_terms": [
+        {
+          "source": "中性色调",
+          "translation": "Tono neutro",
+          "variants": [
+            "Tono neutro"
+          ]
+        }
+      ],
+      "must_keep": [
+        "15",
+        "30"
+      ],
+      "notes": "模板生成；术语 中性色调"
+    },
+    {
+      "id": "zh2-0047",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这批蕾丝边要30天出货，运费另外算，走空运还是海运您定。",
+      "expected_terms": [
+        {
+          "source": "蕾丝边",
+          "translation": "Lace Edge",
+          "variants": [
+            "Lace Edge"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30"
+      ],
+      "notes": "模板生成；术语 蕾丝边"
+    },
+    {
+      "id": "zh2-0048",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "光环式接发现在只剩100顶库存，其他颜色要等20天。",
+      "expected_terms": [
+        {
+          "source": "光环式接发",
+          "translation": "Extensiones halo",
+          "variants": [
+            "Extensiones halo"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100",
+        "20"
+      ],
+      "notes": "模板生成；术语 光环式接发"
+    },
+    {
+      "id": "zh2-0049",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "给您报个价：医疗假发50顶以内单价$79，30顶以上$99。",
+      "expected_terms": [
+        {
+          "source": "医疗假发",
+          "translation": "Medical Wig",
+          "variants": [
+            "Medical Wig"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$79",
+        "$99",
+        "30",
+        "50"
+      ],
+      "notes": "模板生成；术语 医疗假发"
+    },
+    {
+      "id": "zh2-0050",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这款医疗头顶补发用的是平织发帘，手感比上一批更自然。",
+      "expected_terms": [
+        {
+          "source": "医疗头顶补发",
+          "translation": "Medical Topper",
+          "variants": [
+            "Medical Topper"
+          ]
+        },
+        {
+          "source": "平织发帘",
+          "translation": "Flat Weft",
+          "variants": [
+            "Flat Weft"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 医疗头顶补发"
+    },
+    {
+      "id": "zh2-0051",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "预漂结可以做定制，长度和颜色都能改，加价$79。",
+      "expected_terms": [
+        {
+          "source": "预漂结",
+          "translation": "Vorgebleichte Knoten",
+          "variants": [
+            "Vorgebleichte Knoten"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$79"
+      ],
+      "notes": "模板生成；术语 预漂结"
+    },
+    {
+      "id": "zh2-0052",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "样品已经寄出，是弹力网帽，单号稍后发您。",
+      "expected_terms": [
+        {
+          "source": "弹力网帽",
+          "translation": "Stretch-Cap",
+          "variants": [
+            "Stretch-Cap"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 弹力网帽"
+    },
+    {
+      "id": "zh2-0053",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "耐热纤维假发的批发价是$129一顶，30顶起订。",
+      "expected_terms": [
+        {
+          "source": "耐热纤维假发",
+          "translation": "Hitzebeständige Kunsthaarperücke",
+          "variants": [
+            "Hitzebeständige Kunsthaarperücke"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "30"
+      ],
+      "notes": "模板生成；术语 耐热纤维假发"
+    },
+    {
+      "id": "zh2-0054",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这个月深金色有活动，10顶以上打5%折扣。",
+      "expected_terms": [
+        {
+          "source": "深金色",
+          "translation": "Dark Blonde",
+          "variants": [
+            "Dark Blonde"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10",
+        "5%"
+      ],
+      "notes": "模板生成；术语 深金色"
+    },
+    {
+      "id": "zh2-0055",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您上次问的蕾丝加固边到货了，需要给您留200顶吗？",
+      "expected_terms": [
+        {
+          "source": "蕾丝加固边",
+          "translation": "Borde de encaje reforzado",
+          "variants": [
+            "Borde de encaje reforzado"
+          ]
+        }
+      ],
+      "must_keep": [
+        "200"
+      ],
+      "notes": "模板生成；术语 蕾丝加固边"
+    },
+    {
+      "id": "zh2-0056",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这款漂浅发我们现在有现货，单价$79，满100顶可以走批发价。",
+      "expected_terms": [
+        {
+          "source": "漂浅发",
+          "translation": "Cabello decolorado",
+          "variants": [
+            "Cabello decolorado"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$79",
+        "100"
+      ],
+      "notes": "模板生成；术语 漂浅发"
+    },
+    {
+      "id": "zh2-0057",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "多供体头发的起订量是每款50顶，混色混长度都可以做，交期15天。",
+      "expected_terms": [
+        {
+          "source": "多供体头发",
+          "translation": "Cabello de múltiples donantes",
+          "variants": [
+            "Cabello de múltiples donantes"
+          ]
+        }
+      ],
+      "must_keep": [
+        "15",
+        "50"
+      ],
+      "notes": "模板生成；术语 多供体头发"
+    },
+    {
+      "id": "zh2-0058",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这批前发际线补发要15天出货，运费另外算，走空运还是海运您定。",
+      "expected_terms": [
+        {
+          "source": "前发际线补发",
+          "translation": "Topper für die vordere Haarlinie",
+          "variants": [
+            "Topper für die vordere Haarlinie"
+          ]
+        }
+      ],
+      "must_keep": [
+        "15"
+      ],
+      "notes": "模板生成；术语 前发际线补发"
+    },
+    {
+      "id": "zh2-0059",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "颈部松紧带现在只剩20顶库存，其他颜色要等20天。",
+      "expected_terms": [
+        {
+          "source": "颈部松紧带",
+          "translation": "Elástico en la nuca",
+          "variants": [
+            "Elástico en la nuca"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "模板生成；术语 颈部松紧带"
+    },
+    {
+      "id": "zh2-0060",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "给您报个价：柔黑色10顶以内单价$59，30顶以上$129。",
+      "expected_terms": [
+        {
+          "source": "柔黑色",
+          "translation": "Off Black",
+          "variants": [
+            "Off Black"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129",
+        "$59",
+        "10",
+        "30"
+      ],
+      "notes": "模板生成；术语 柔黑色"
+    },
+    {
+      "id": "zh2-0061",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这款穿戴式假发用的是分缝区域，手感比上一批更自然。",
+      "expected_terms": [
+        {
+          "source": "穿戴式假发",
+          "translation": "Wear-and-Go-Perücke",
+          "variants": [
+            "Wear-and-Go-Perücke"
+          ]
+        },
+        {
+          "source": "分缝区域",
+          "translation": "Scheitelbereich",
+          "variants": [
+            "Scheitelbereich"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 穿戴式假发"
+    },
+    {
+      "id": "zh2-0062",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "定向分缝可以做定制，长度和颜色都能改，加价$129。",
+      "expected_terms": [
+        {
+          "source": "定向分缝",
+          "translation": "Defined Part / Fixed Part",
+          "variants": [
+            "Defined Part / Fixed Part"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129"
+      ],
+      "notes": "模板生成；术语 定向分缝"
+    },
+    {
+      "id": "zh2-0063",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "样品已经寄出，是固定分缝，单号稍后发您。",
+      "expected_terms": [
+        {
+          "source": "固定分缝",
+          "translation": "Fixed Part",
+          "variants": [
+            "Fixed Part"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 固定分缝"
+    },
+    {
+      "id": "zh2-0064",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "弹力带的批发价是$59一顶，20顶起订。",
+      "expected_terms": [
+        {
+          "source": "弹力带",
+          "translation": "Banda elástica ajustable",
+          "variants": [
+            "Banda elástica ajustable"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$59",
+        "20"
+      ],
+      "notes": "模板生成；术语 弹力带"
+    },
+    {
+      "id": "zh2-0065",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这个月半头假发有活动，100顶以上打20%折扣。",
+      "expected_terms": [
+        {
+          "source": "半头假发",
+          "translation": "Half Wig",
+          "variants": [
+            "Half Wig"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100",
+        "20%"
+      ],
+      "notes": "模板生成；术语 半头假发"
+    },
+    {
+      "id": "zh2-0066",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "您上次问的混合发假发到货了，需要给您留30顶吗？",
+      "expected_terms": [
+        {
+          "source": "混合发假发",
+          "translation": "Mischhaarperücke",
+          "variants": [
+            "Mischhaarperücke"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30"
+      ],
+      "notes": "模板生成；术语 混合发假发"
+    },
+    {
+      "id": "zh2-0067",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这款中棕色我们现在有现货，单价$259，满10顶可以走批发价。",
+      "expected_terms": [
+        {
+          "source": "中棕色",
+          "translation": "Castaño medio",
+          "variants": [
+            "Castaño medio"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$259",
+        "10"
+      ],
+      "notes": "模板生成；术语 中棕色"
+    },
+    {
+      "id": "zh2-0068",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "无胶结构的起订量是每款30顶，混色混长度都可以做，交期15天。",
+      "expected_terms": [
+        {
+          "source": "无胶结构",
+          "translation": "Construcción sin pegamento",
+          "variants": [
+            "Construcción sin pegamento"
+          ]
+        }
+      ],
+      "must_keep": [
+        "15",
+        "30"
+      ],
+      "notes": "模板生成；术语 无胶结构"
+    },
+    {
+      "id": "zh2-0069",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这批结点隐形要25天出货，运费另外算，走空运还是海运您定。",
+      "expected_terms": [
+        {
+          "source": "结点隐形",
+          "translation": "Nudos invisibles",
+          "variants": [
+            "Nudos invisibles"
+          ]
+        }
+      ],
+      "must_keep": [
+        "25"
+      ],
+      "notes": "模板生成；术语 结点隐形"
+    },
+    {
+      "id": "zh2-0070",
+      "origin": "synthetic",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "机器假发现在只剩10顶库存，其他颜色要等20天。",
+      "expected_terms": [
+        {
+          "source": "机器假发",
+          "translation": "Maschinengefertigte Perücke",
+          "variants": [
+            "Maschinengefertigte Perücke"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10",
+        "20"
+      ],
+      "notes": "模板生成；术语 机器假发"
+    },
+    {
+      "id": "zh2-0071",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "抱歉，您反馈的化纤白发确实有问题，我们安排补发100顶。",
+      "expected_terms": [
+        {
+          "source": "化纤白发",
+          "translation": "Canas sintéticas / Pelo gris sintético",
+          "variants": [
+            "Canas sintéticas / Pelo gris sintético"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100"
+      ],
+      "notes": "模板生成；术语 化纤白发"
+    },
+    {
+      "id": "zh2-0072",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "关于耳到耳结构的色差，我们核对过批次，可以给您换一批。",
+      "expected_terms": [
+        {
+          "source": "耳到耳结构",
+          "translation": "Construcción de oreja a oreja",
+          "variants": [
+            "Construcción de oreja a oreja"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 耳到耳结构"
+    },
+    {
+      "id": "zh2-0073",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "处女发掉发的问题已经反馈工厂，会给您补偿$59。",
+      "expected_terms": [
+        {
+          "source": "处女发",
+          "translation": "Virgin-Haar",
+          "variants": [
+            "Virgin-Haar"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$59"
+      ],
+      "notes": "模板生成；术语 处女发"
+    },
+    {
+      "id": "zh2-0074",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这批胶贴式接发的发网偏紧，建议先用护理液软化一下。",
+      "expected_terms": [
+        {
+          "source": "胶贴式接发",
+          "translation": "Extensiones adhesivas",
+          "variants": [
+            "Extensiones adhesivas"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 胶贴式接发"
+    },
+    {
+      "id": "zh2-0075",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "您说的合成纤维假发破损，麻烦拍张照片，我们走售后流程。",
+      "expected_terms": [
+        {
+          "source": "合成纤维假发",
+          "translation": "Kunsthaarperücke",
+          "variants": [
+            "Kunsthaarperücke"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 合成纤维假发"
+    },
+    {
+      "id": "zh2-0076",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "退款已经提交，7个工作日内到账，抱歉给您添麻烦。",
+      "expected_terms": [],
+      "must_keep": [
+        "7"
+      ],
+      "notes": "模板生成；无术语"
+    },
+    {
+      "id": "zh2-0077",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "上次补发的深棕色收到了吗？还有问题随时告诉我。",
+      "expected_terms": [
+        {
+          "source": "深棕色",
+          "translation": "Dark Brown",
+          "variants": [
+            "Dark Brown"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 深棕色"
+    },
+    {
+      "id": "zh2-0078",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "单丝顶的接缝处开线，是我们工艺问题，免费返修。",
+      "expected_terms": [
+        {
+          "source": "单丝顶",
+          "translation": "Mono-Top / Monofilament-Oberkopf",
+          "variants": [
+            "Mono-Top / Monofilament-Oberkopf"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单丝顶"
+    },
+    {
+      "id": "zh2-0079",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "理解您的着急，前额蕾丝今天安排优先处理。",
+      "expected_terms": [
+        {
+          "source": "前额蕾丝",
+          "translation": "Frontal de encaje",
+          "variants": [
+            "Frontal de encaje"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 前额蕾丝"
+    },
+    {
+      "id": "zh2-0080",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "订单号SO20261213-4515的处理发我们查到了，确实少发30顶。",
+      "expected_terms": [
+        {
+          "source": "处理发",
+          "translation": "Processed Hair",
+          "variants": [
+            "Processed Hair"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30",
+        "SO20261213-4515"
+      ],
+      "notes": "模板生成；术语 处理发"
+    },
+    {
+      "id": "zh2-0081",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉让您等这么久，金色调的回复我们下午一定给您。",
+      "expected_terms": [
+        {
+          "source": "金色调",
+          "translation": "Golden Tone",
+          "variants": [
+            "Golden Tone"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 金色调"
+    },
+    {
+      "id": "zh2-0082",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉，您反馈的刘海发片确实有问题，我们安排补发50顶。",
+      "expected_terms": [
+        {
+          "source": "刘海发片",
+          "translation": "Clip-in Bangs",
+          "variants": [
+            "Clip-in Bangs"
+          ]
+        }
+      ],
+      "must_keep": [
+        "50"
+      ],
+      "notes": "模板生成；术语 刘海发片"
+    },
+    {
+      "id": "zh2-0083",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "关于结点加固的色差，我们核对过批次，可以给您换一批。",
+      "expected_terms": [
+        {
+          "source": "结点加固",
+          "translation": "Nudos reforzados",
+          "variants": [
+            "Nudos reforzados"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 结点加固"
+    },
+    {
+      "id": "zh2-0084",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "单丝假发掉发的问题已经反馈工厂，会给您补偿$79。",
+      "expected_terms": [
+        {
+          "source": "单丝假发",
+          "translation": "Monofilament-Perücke",
+          "variants": [
+            "Monofilament-Perücke"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$79"
+      ],
+      "notes": "模板生成；术语 单丝假发"
+    },
+    {
+      "id": "zh2-0085",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这批透气网底的发网偏紧，建议先用护理液软化一下。",
+      "expected_terms": [
+        {
+          "source": "透气网底",
+          "translation": "atmungsaktive Kappe/Montur",
+          "variants": [
+            "atmungsaktive Kappe/Montur"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 透气网底"
+    },
+    {
+      "id": "zh2-0086",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "您说的纳米环接发破损，麻烦拍张照片，我们走售后流程。",
+      "expected_terms": [
+        {
+          "source": "纳米环接发",
+          "translation": "Nano-Ring-Extensions",
+          "variants": [
+            "Nano-Ring-Extensions"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 纳米环接发"
+    },
+    {
+      "id": "zh2-0087",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "退款已经提交，25个工作日内到账，抱歉给您添麻烦。",
+      "expected_terms": [],
+      "must_keep": [
+        "25"
+      ],
+      "notes": "模板生成；无术语"
+    },
+    {
+      "id": "zh2-0088",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "上次补发的平织发帘收到了吗？还有问题随时告诉我。",
+      "expected_terms": [
+        {
+          "source": "平织发帘",
+          "translation": "Flat Weft",
+          "variants": [
+            "Flat Weft"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 平织发帘"
+    },
+    {
+      "id": "zh2-0089",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "头顶补发片的接缝处开线，是我们工艺问题，免费返修。",
+      "expected_terms": [
+        {
+          "source": "头顶补发片",
+          "translation": "Topper capilar",
+          "variants": [
+            "Topper capilar"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 头顶补发片"
+    },
+    {
+      "id": "zh2-0090",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "理解您的着急，自由分缝今天安排优先处理。",
+      "expected_terms": [
+        {
+          "source": "自由分缝",
+          "translation": "Freier Scheitel",
+          "variants": [
+            "Freier Scheitel"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 自由分缝"
+    },
+    {
+      "id": "zh2-0091",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "订单号SO20261213-9578的灰色我们查到了，确实少发50顶。",
+      "expected_terms": [
+        {
+          "source": "灰色",
+          "translation": "Gray",
+          "variants": [
+            "Gray"
+          ]
+        }
+      ],
+      "must_keep": [
+        "50",
+        "SO20261213-9578"
+      ],
+      "notes": "模板生成；术语 灰色"
+    },
+    {
+      "id": "zh2-0092",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉让您等这么久，前额蕾丝假发的回复我们下午一定给您。",
+      "expected_terms": [
+        {
+          "source": "前额蕾丝假发",
+          "translation": "Lace Front Wig",
+          "variants": [
+            "Lace Front Wig"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 前额蕾丝假发"
+    },
+    {
+      "id": "zh2-0093",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉，您反馈的丝滑发质确实有问题，我们安排补发20顶。",
+      "expected_terms": [
+        {
+          "source": "丝滑发质",
+          "translation": "Silky Texture",
+          "variants": [
+            "Silky Texture"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "模板生成；术语 丝滑发质"
+    },
+    {
+      "id": "zh2-0094",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "关于真人白发的色差，我们核对过批次，可以给您换一批。",
+      "expected_terms": [
+        {
+          "source": "真人白发",
+          "translation": "Canas humanas / Pelo gris humano",
+          "variants": [
+            "Canas humanas / Pelo gris humano"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 真人白发"
+    },
+    {
+      "id": "zh2-0095",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "扁平接发掉发的问题已经反馈工厂，会给您补偿$59。",
+      "expected_terms": [
+        {
+          "source": "扁平接发",
+          "translation": "Flat-Tip-Extensions",
+          "variants": [
+            "Flat-Tip-Extensions"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$59"
+      ],
+      "notes": "模板生成；术语 扁平接发"
+    },
+    {
+      "id": "zh2-0096",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "这批日本纤维的发网偏紧，建议先用护理液软化一下。",
+      "expected_terms": [
+        {
+          "source": "日本纤维",
+          "translation": "Fibra japonesa",
+          "variants": [
+            "Fibra japonesa"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 日本纤维"
+    },
+    {
+      "id": "zh2-0097",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "您说的真人发假发破损，麻烦拍张照片，我们走售后流程。",
+      "expected_terms": [
+        {
+          "source": "真人发假发",
+          "translation": "Echthaarperücke",
+          "variants": [
+            "Echthaarperücke"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 真人发假发"
+    },
+    {
+      "id": "zh2-0098",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "退款已经提交，30个工作日内到账，抱歉给您添麻烦。",
+      "expected_terms": [],
+      "must_keep": [
+        "30"
+      ],
+      "notes": "模板生成；无术语"
+    },
+    {
+      "id": "zh2-0099",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "上次补发的分缝区域收到了吗？还有问题随时告诉我。",
+      "expected_terms": [
+        {
+          "source": "分缝区域",
+          "translation": "Espacio de raya",
+          "variants": [
+            "Espacio de raya"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 分缝区域"
+    },
+    {
+      "id": "zh2-0100",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "法式蕾丝的接缝处开线，是我们工艺问题，免费返修。",
+      "expected_terms": [
+        {
+          "source": "法式蕾丝",
+          "translation": "Encaje francés",
+          "variants": [
+            "Encaje francés"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 法式蕾丝"
+    },
+    {
+      "id": "zh2-0101",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "理解您的着急，单色今天安排优先处理。",
+      "expected_terms": [
+        {
+          "source": "单色",
+          "translation": "Color sólido",
+          "variants": [
+            "Color sólido"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单色"
+    },
+    {
+      "id": "zh2-0102",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "订单号SO20261213-2541的真丝底我们查到了，确实少发10顶。",
+      "expected_terms": [
+        {
+          "source": "真丝底",
+          "translation": "Base de seda",
+          "variants": [
+            "Base de seda"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10",
+        "SO20261213-2541"
+      ],
+      "notes": "模板生成；术语 真丝底"
+    },
+    {
+      "id": "zh2-0103",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "抱歉让您等这么久，顺发的回复我们下午一定给您。",
+      "expected_terms": [
+        {
+          "source": "顺发",
+          "translation": "Remy-Echthaar",
+          "variants": [
+            "Remy-Echthaar"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 顺发"
+    },
+    {
+      "id": "zh2-0104",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "抱歉，您反馈的蜂蜜色调确实有问题，我们安排补发20顶。",
+      "expected_terms": [
+        {
+          "source": "蜂蜜色调",
+          "translation": "Honigton",
+          "variants": [
+            "Honigton"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "模板生成；术语 蜂蜜色调"
+    },
+    {
+      "id": "zh2-0105",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "关于中金色的色差，我们核对过批次，可以给您换一批。",
+      "expected_terms": [
+        {
+          "source": "中金色",
+          "translation": "Rubio medio",
+          "variants": [
+            "Rubio medio"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 中金色"
+    },
+    {
+      "id": "zh2-0106",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "分缝补发片掉发的问题已经反馈工厂，会给您补偿$129。",
+      "expected_terms": [
+        {
+          "source": "分缝补发片",
+          "translation": "Parting Topper",
+          "variants": [
+            "Parting Topper"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$129"
+      ],
+      "notes": "模板生成；术语 分缝补发片"
+    },
+    {
+      "id": "zh2-0107",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这批全蕾丝的发网偏紧，建议先用护理液软化一下。",
+      "expected_terms": [
+        {
+          "source": "全蕾丝",
+          "translation": "Full Lace",
+          "variants": [
+            "Full Lace"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 全蕾丝"
+    },
+    {
+      "id": "zh2-0108",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "您说的仿头皮破损，麻烦拍张照片，我们走售后流程。",
+      "expected_terms": [
+        {
+          "source": "仿头皮",
+          "translation": "Kopfhaut-Effekt / Kopfhautillusion",
+          "variants": [
+            "Kopfhaut-Effekt / Kopfhautillusion"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 仿头皮"
+    },
+    {
+      "id": "zh2-0109",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "上次补发的透明蕾丝收到了吗？还有问题随时告诉我。",
+      "expected_terms": [
+        {
+          "source": "透明蕾丝",
+          "translation": "Transparent Lace",
+          "variants": [
+            "Transparent Lace"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 透明蕾丝"
+    },
+    {
+      "id": "zh2-0110",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "低光染的接缝处开线，是我们工艺问题，免费返修。",
+      "expected_terms": [
+        {
+          "source": "低光染",
+          "translation": "Lowlight",
+          "variants": [
+            "Lowlight"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 低光染"
+    },
+    {
+      "id": "zh2-0111",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "理解您的着急，全头假发今天安排优先处理。",
+      "expected_terms": [
+        {
+          "source": "全头假发",
+          "translation": "Vollperücke / Vollkopfperücke",
+          "variants": [
+            "Vollperücke / Vollkopfperücke"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 全头假发"
+    },
+    {
+      "id": "zh2-0112",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "订单号SO20261213-2632的单丝丝带我们查到了，确实少发200顶。",
+      "expected_terms": [
+        {
+          "source": "单丝丝带",
+          "translation": "Malla mono",
+          "variants": [
+            "Malla mono"
+          ]
+        }
+      ],
+      "must_keep": [
+        "200",
+        "SO20261213-2632"
+      ],
+      "notes": "模板生成；术语 单丝丝带"
+    },
+    {
+      "id": "zh2-0113",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉让您等这么久，手织假发的回复我们下午一定给您。",
+      "expected_terms": [
+        {
+          "source": "手织假发",
+          "translation": "Hand-Tied Wig",
+          "variants": [
+            "Hand-Tied Wig"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 手织假发"
+    },
+    {
+      "id": "zh2-0114",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "抱歉，您反馈的银色确实有问题，我们安排补发100顶。",
+      "expected_terms": [
+        {
+          "source": "银色",
+          "translation": "Silver",
+          "variants": [
+            "Silver"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100"
+      ],
+      "notes": "模板生成；术语 银色"
+    },
+    {
+      "id": "zh2-0115",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "关于夹式头顶补发的色差，我们核对过批次，可以给您换一批。",
+      "expected_terms": [
+        {
+          "source": "夹式头顶补发",
+          "translation": "Clip-in-Topper",
+          "variants": [
+            "Clip-in-Topper"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 夹式头顶补发"
+    },
+    {
+      "id": "zh2-0116",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "浅棕色掉发的问题已经反馈工厂，会给您补偿$219。",
+      "expected_terms": [
+        {
+          "source": "浅棕色",
+          "translation": "Hellbraun",
+          "variants": [
+            "Hellbraun"
+          ]
+        }
+      ],
+      "must_keep": [
+        "$219"
+      ],
+      "notes": "模板生成；术语 浅棕色"
+    },
+    {
+      "id": "zh2-0117",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这批轻薄网帽的发网偏紧，建议先用护理液软化一下。",
+      "expected_terms": [
+        {
+          "source": "轻薄网帽",
+          "translation": "Leichte Kappe",
+          "variants": [
+            "Leichte Kappe"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 轻薄网帽"
+    },
+    {
+      "id": "zh2-0118",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您说的全周结构破损，麻烦拍张照片，我们走售后流程。",
+      "expected_terms": [
+        {
+          "source": "全周结构",
+          "translation": "Full Perimeter Construction",
+          "variants": [
+            "Full Perimeter Construction"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 全周结构"
+    },
+    {
+      "id": "zh2-0119",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "上次补发的单丝底补发收到了吗？还有问题随时告诉我。",
+      "expected_terms": [
+        {
+          "source": "单丝底补发",
+          "translation": "Mono-Basis-Topper / Mono-Topper",
+          "variants": [
+            "Mono-Basis-Topper / Mono-Topper"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单丝底补发"
+    },
+    {
+      "id": "zh2-0120",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "蕾丝闭合的接缝处开线，是我们工艺问题，免费返修。",
+      "expected_terms": [
+        {
+          "source": "蕾丝闭合",
+          "translation": "Lace Closure",
+          "variants": [
+            "Lace Closure"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 蕾丝闭合"
+    },
+    {
+      "id": "zh2-0121",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "理解您的着急，中分蕾丝今天安排优先处理。",
+      "expected_terms": [
+        {
+          "source": "中分蕾丝",
+          "translation": "Middle Part Lace",
+          "variants": [
+            "Middle Part Lace"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 中分蕾丝"
+    },
+    {
+      "id": "zh2-0122",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "订单号SO20261213-9409的蕾丝前额假发我们查到了，确实少发30顶。",
+      "expected_terms": [
+        {
+          "source": "蕾丝前额假发",
+          "translation": "Peluca con frontal",
+          "variants": [
+            "Peluca con frontal"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30",
+        "SO20261213-9409"
+      ],
+      "notes": "模板生成；术语 蕾丝前额假发"
+    },
+    {
+      "id": "zh2-0123",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "抱歉让您等这么久，大波浪发的回复我们下午一定给您。",
+      "expected_terms": [
+        {
+          "source": "大波浪发",
+          "translation": "Body-Wave-Haar",
+          "variants": [
+            "Body-Wave-Haar"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 大波浪发"
+    },
+    {
+      "id": "zh2-0124",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "抱歉，您反馈的仿皮肤底确实有问题，我们安排补发20顶。",
+      "expected_terms": [
+        {
+          "source": "仿皮肤底",
+          "translation": "Base de piel",
+          "variants": [
+            "Base de piel"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "模板生成；术语 仿皮肤底"
+    },
+    {
+      "id": "zh2-0125",
+      "origin": "synthetic",
+      "scene": "maintenance",
+      "tone": "apologetic",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "关于漂结的色差，我们核对过批次，可以给您换一批。",
+      "expected_terms": [
+        {
+          "source": "漂结",
+          "translation": "Bleached Knots",
+          "variants": [
+            "Bleached Knots"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 漂结"
+    },
+    {
+      "id": "zh2-0126",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "我们是做自然黑的工厂，支持定制，可以先寄样品。",
+      "expected_terms": [
+        {
+          "source": "自然黑",
+          "translation": "Negro natural",
+          "variants": [
+            "Negro natural"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 自然黑"
+    },
+    {
+      "id": "zh2-0127",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "真丝顶我们出口200个国家，可以给您发一份报价单。",
+      "expected_terms": [
+        {
+          "source": "真丝顶",
+          "translation": "Seidentop",
+          "variants": [
+            "Seidentop"
+          ]
+        }
+      ],
+      "must_keep": [
+        "200"
+      ],
+      "notes": "模板生成；术语 真丝顶"
+    },
+    {
+      "id": "zh2-0128",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "第一次合作可以小批量试单，扣夹式接发100顶起。",
+      "expected_terms": [
+        {
+          "source": "扣夹式接发",
+          "translation": "Clip-in Extensions",
+          "variants": [
+            "Clip-in Extensions"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100"
+      ],
+      "notes": "模板生成；术语 扣夹式接发"
+    },
+    {
+      "id": "zh2-0129",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您那边可调节扣带的市场价大概多少？我们可以按量给价。",
+      "expected_terms": [
+        {
+          "source": "可调节扣带",
+          "translation": "Correas ajustables",
+          "variants": [
+            "Correas ajustables"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 可调节扣带"
+    },
+    {
+      "id": "zh2-0130",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "我们主做双层齐发，也做配套的爆卷。",
+      "expected_terms": [
+        {
+          "source": "双层齐发",
+          "translation": "Double Drawn Hair",
+          "variants": [
+            "Double Drawn Hair"
+          ]
+        },
+        {
+          "source": "爆卷",
+          "translation": "Kinky Curly",
+          "variants": [
+            "Kinky Curly"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 双层齐发"
+    },
+    {
+      "id": "zh2-0131",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "如果做代理，手织补发可以给您区域保护价。",
+      "expected_terms": [
+        {
+          "source": "手织补发",
+          "translation": "Handgeknüpfter Topper",
+          "variants": [
+            "Handgeknüpfter Topper"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 手织补发"
+    },
+    {
+      "id": "zh2-0132",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "加个微信方便沟通，乌黑色的细节我发图片给您。",
+      "expected_terms": [
+        {
+          "source": "乌黑色",
+          "translation": "Jet Black",
+          "variants": [
+            "Jet Black"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 乌黑色"
+    },
+    {
+      "id": "zh2-0133",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "白色的样品费可以退，下单后从货款里扣。",
+      "expected_terms": [
+        {
+          "source": "白色",
+          "translation": "Weiß",
+          "variants": [
+            "Weiß"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 白色"
+    },
+    {
+      "id": "zh2-0134",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您主要做线上还是门店？浅金色的款式我按渠道推荐。",
+      "expected_terms": [
+        {
+          "source": "浅金色",
+          "translation": "Rubio claro",
+          "variants": [
+            "Rubio claro"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 浅金色"
+    },
+    {
+      "id": "zh2-0135",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "我们工厂在青岛，酒红色月产能30顶。",
+      "expected_terms": [
+        {
+          "source": "酒红色",
+          "translation": "Burgunderrot",
+          "variants": [
+            "Burgunderrot"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30"
+      ],
+      "notes": "模板生成；术语 酒红色"
+    },
+    {
+      "id": "zh2-0136",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "可以先看看我们的挑染渐层目录，有喜欢的我寄实物。",
+      "expected_terms": [
+        {
+          "source": "挑染渐层",
+          "translation": "Balayage",
+          "variants": [
+            "Balayage"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 挑染渐层"
+    },
+    {
+      "id": "zh2-0137",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "我们是做渐变色的工厂，支持定制，可以先寄样品。",
+      "expected_terms": [
+        {
+          "source": "渐变色",
+          "translation": "Degradado",
+          "variants": [
+            "Degradado"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 渐变色"
+    },
+    {
+      "id": "zh2-0138",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "化纤发我们出口100个国家，可以给您发一份报价单。",
+      "expected_terms": [
+        {
+          "source": "化纤发",
+          "translation": "Kunsthaar",
+          "variants": [
+            "Kunsthaar"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100"
+      ],
+      "notes": "模板生成；术语 化纤发"
+    },
+    {
+      "id": "zh2-0139",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "第一次合作可以小批量试单，预剪蕾丝20顶起。",
+      "expected_terms": [
+        {
+          "source": "预剪蕾丝",
+          "translation": "Pre-cut Lace",
+          "variants": [
+            "Pre-cut Lace"
+          ]
+        }
+      ],
+      "must_keep": [
+        "20"
+      ],
+      "notes": "模板生成；术语 预剪蕾丝"
+    },
+    {
+      "id": "zh2-0140",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您那边直发的市场价大概多少？我们可以按量给价。",
+      "expected_terms": [
+        {
+          "source": "直发",
+          "translation": "Straight",
+          "variants": [
+            "Straight"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 直发"
+    },
+    {
+      "id": "zh2-0141",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "我们主做机器补发，也做配套的根部渐变。",
+      "expected_terms": [
+        {
+          "source": "机器补发",
+          "translation": "Maschinengefertigtes Haarteil",
+          "variants": [
+            "Maschinengefertigtes Haarteil"
+          ]
+        },
+        {
+          "source": "根部渐变",
+          "translation": "Schattenansatz",
+          "variants": [
+            "Schattenansatz"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 机器补发"
+    },
+    {
+      "id": "zh2-0142",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "如果做代理，可自由分缝可以给您区域保护价。",
+      "expected_terms": [
+        {
+          "source": "可自由分缝",
+          "translation": "Frei scheitelbar / freies Scheiteln",
+          "variants": [
+            "Frei scheitelbar / freies Scheiteln"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 可自由分缝"
+    },
+    {
+      "id": "zh2-0143",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "加个微信方便沟通，灰色调的细节我发图片给您。",
+      "expected_terms": [
+        {
+          "source": "灰色调",
+          "translation": "Aschton",
+          "variants": [
+            "Aschton"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 灰色调"
+    },
+    {
+      "id": "zh2-0144",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "透明蕾丝假发的样品费可以退，下单后从货款里扣。",
+      "expected_terms": [
+        {
+          "source": "透明蕾丝假发",
+          "translation": "Transparent Lace Wig",
+          "variants": [
+            "Transparent Lace Wig"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 透明蕾丝假发"
+    },
+    {
+      "id": "zh2-0145",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您主要做线上还是门店？无胶假发的款式我按渠道推荐。",
+      "expected_terms": [
+        {
+          "source": "无胶假发",
+          "translation": "Peluca sin pegamento",
+          "variants": [
+            "Peluca sin pegamento"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 无胶假发"
+    },
+    {
+      "id": "zh2-0146",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "我们工厂在青岛，染色发月产能50顶。",
+      "expected_terms": [
+        {
+          "source": "染色发",
+          "translation": "Cabello teñido",
+          "variants": [
+            "Cabello teñido"
+          ]
+        }
+      ],
+      "must_keep": [
+        "50"
+      ],
+      "notes": "模板生成；术语 染色发"
+    },
+    {
+      "id": "zh2-0147",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "可以先看看我们的卡尼卡纶纤维目录，有喜欢的我寄实物。",
+      "expected_terms": [
+        {
+          "source": "卡尼卡纶纤维",
+          "translation": "Kanekalon Fiber",
+          "variants": [
+            "Kanekalon Fiber"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 卡尼卡纶纤维"
+    },
+    {
+      "id": "zh2-0148",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "我们是做中国细条辫发的工厂，支持定制，可以先寄样品。",
+      "expected_terms": [
+        {
+          "source": "中国细条辫发",
+          "translation": "Chinesisches Virgin-/Remy-Haar",
+          "variants": [
+            "Chinesisches Virgin-/Remy-Haar"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 中国细条辫发"
+    },
+    {
+      "id": "zh2-0149",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "机织发帘我们出口100个国家，可以给您发一份报价单。",
+      "expected_terms": [
+        {
+          "source": "机织发帘",
+          "translation": "Maschinengefertigte Tresse",
+          "variants": [
+            "Maschinengefertigte Tresse"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100"
+      ],
+      "notes": "模板生成；术语 机织发帘"
+    },
+    {
+      "id": "zh2-0150",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "第一次合作可以小批量试单，硅胶防滑条100顶起。",
+      "expected_terms": [
+        {
+          "source": "硅胶防滑条",
+          "translation": "Silicone Grip / Silicone Strip",
+          "variants": [
+            "Silicone Grip / Silicone Strip"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100"
+      ],
+      "notes": "模板生成；术语 硅胶防滑条"
+    },
+    {
+      "id": "zh2-0151",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您那边红色的市场价大概多少？我们可以按量给价。",
+      "expected_terms": [
+        {
+          "source": "红色",
+          "translation": "Rojo",
+          "variants": [
+            "Rojo"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 红色"
+    },
+    {
+      "id": "zh2-0152",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "我们主做合成纤维，也做配套的单片扣夹式接发。",
+      "expected_terms": [
+        {
+          "source": "合成纤维",
+          "translation": "Fibra sintética",
+          "variants": [
+            "Fibra sintética"
+          ]
+        },
+        {
+          "source": "单片扣夹式接发",
+          "translation": "Extensión de clip individual",
+          "variants": [
+            "Extensión de clip individual"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 合成纤维"
+    },
+    {
+      "id": "zh2-0153",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "如果做代理，卷发可以给您区域保护价。",
+      "expected_terms": [
+        {
+          "source": "卷发",
+          "translation": "Curly",
+          "variants": [
+            "Curly"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 卷发"
+    },
+    {
+      "id": "zh2-0154",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "加个微信方便沟通，中国原生发的细节我发图片给您。",
+      "expected_terms": [
+        {
+          "source": "中国原生发",
+          "translation": "Cabello virgen chino",
+          "variants": [
+            "Cabello virgen chino"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 中国原生发"
+    },
+    {
+      "id": "zh2-0155",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "耐热纤维的样品费可以退，下单后从货款里扣。",
+      "expected_terms": [
+        {
+          "source": "耐热纤维",
+          "translation": "Hitzebeständige Faser",
+          "variants": [
+            "Hitzebeständige Faser"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 耐热纤维"
+    },
+    {
+      "id": "zh2-0156",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您主要做线上还是门店？金色的款式我按渠道推荐。",
+      "expected_terms": [
+        {
+          "source": "金色",
+          "translation": "Rubio",
+          "variants": [
+            "Rubio"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 金色"
+    },
+    {
+      "id": "zh2-0157",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "我们工厂在青岛，局部补发片月产能30顶。",
+      "expected_terms": [
+        {
+          "source": "局部补发片",
+          "translation": "Partial Hair Topper",
+          "variants": [
+            "Partial Hair Topper"
+          ]
+        }
+      ],
+      "must_keep": [
+        "30"
+      ],
+      "notes": "模板生成；术语 局部补发片"
+    },
+    {
+      "id": "zh2-0158",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "可以先看看我们的粗卷发质目录，有喜欢的我寄实物。",
+      "expected_terms": [
+        {
+          "source": "粗卷发质",
+          "translation": "Textura afro rizada",
+          "variants": [
+            "Textura afro rizada"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 粗卷发质"
+    },
+    {
+      "id": "zh2-0159",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "我们是做胶贴固定的工厂，支持定制，可以先寄样品。",
+      "expected_terms": [
+        {
+          "source": "胶贴固定",
+          "translation": "Tape-in Topper",
+          "variants": [
+            "Tape-in Topper"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 胶贴固定"
+    },
+    {
+      "id": "zh2-0160",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "蕾丝闭合假发我们出口200个国家，可以给您发一份报价单。",
+      "expected_terms": [
+        {
+          "source": "蕾丝闭合假发",
+          "translation": "Closure Wig",
+          "variants": [
+            "Closure Wig"
+          ]
+        }
+      ],
+      "must_keep": [
+        "200"
+      ],
+      "notes": "模板生成；术语 蕾丝闭合假发"
+    },
+    {
+      "id": "zh2-0161",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "第一次合作可以小批量试单，散发100顶起。",
+      "expected_terms": [
+        {
+          "source": "散发",
+          "translation": "Bulk Hair",
+          "variants": [
+            "Bulk Hair"
+          ]
+        }
+      ],
+      "must_keep": [
+        "100"
+      ],
+      "notes": "模板生成；术语 散发"
+    },
+    {
+      "id": "zh2-0162",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "您那边亚麻棕的市场价大概多少？我们可以按量给价。",
+      "expected_terms": [
+        {
+          "source": "亚麻棕",
+          "translation": "Aschbraun",
+          "variants": [
+            "Aschbraun"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 亚麻棕"
+    },
+    {
+      "id": "zh2-0163",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "我们主做极直发，也做配套的瑞米发。",
+      "expected_terms": [
+        {
+          "source": "极直发",
+          "translation": "Cabello liso tabla",
+          "variants": [
+            "Cabello liso tabla"
+          ]
+        },
+        {
+          "source": "瑞米发",
+          "translation": "Cabello Remy",
+          "variants": [
+            "Cabello Remy"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 极直发"
+    },
+    {
+      "id": "zh2-0164",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "如果做代理，内置梳夹可以给您区域保护价。",
+      "expected_terms": [
+        {
+          "source": "内置梳夹",
+          "translation": "Combs / Clips",
+          "variants": [
+            "Combs / Clips"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 内置梳夹"
+    },
+    {
+      "id": "zh2-0165",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "加个微信方便沟通，三色混合的细节我发图片给您。",
+      "expected_terms": [
+        {
+          "source": "三色混合",
+          "translation": "Color de tres tonos",
+          "variants": [
+            "Color de tres tonos"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 三色混合"
+    },
+    {
+      "id": "zh2-0166",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "印度顺发的样品费可以退，下单后从货款里扣。",
+      "expected_terms": [
+        {
+          "source": "印度顺发",
+          "translation": "Cabello Remy indio",
+          "variants": [
+            "Cabello Remy indio"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 印度顺发"
+    },
+    {
+      "id": "zh2-0167",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您主要做线上还是门店？全蕾丝假发的款式我按渠道推荐。",
+      "expected_terms": [
+        {
+          "source": "全蕾丝假发",
+          "translation": "Peluca de encaje completo",
+          "variants": [
+            "Peluca de encaje completo"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 全蕾丝假发"
+    },
+    {
+      "id": "zh2-0168",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "我们工厂在青岛，爆卷月产能200顶。",
+      "expected_terms": [
+        {
+          "source": "爆卷",
+          "translation": "Kinky Curly",
+          "variants": [
+            "Kinky Curly"
+          ]
+        }
+      ],
+      "must_keep": [
+        "200"
+      ],
+      "notes": "模板生成；术语 爆卷"
+    },
+    {
+      "id": "zh2-0169",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "可以先看看我们的米色调目录，有喜欢的我寄实物。",
+      "expected_terms": [
+        {
+          "source": "米色调",
+          "translation": "Tono beige",
+          "variants": [
+            "Tono beige"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 米色调"
+    },
+    {
+      "id": "zh2-0170",
+      "origin": "synthetic",
+      "scene": "expansion",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "我们是做冷色调的工厂，支持定制，可以先寄样品。",
+      "expected_terms": [
+        {
+          "source": "冷色调",
+          "translation": "Cool Tone",
+          "variants": [
+            "Cool Tone"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 冷色调"
+    },
+    {
+      "id": "zh2-0171",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "包裹已经清关，预计7天派送到您手上。",
+      "expected_terms": [],
+      "must_keep": [
+        "7"
+      ],
+      "notes": "模板生成；无术语"
+    },
+    {
+      "id": "zh2-0172",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "单丝局部的付款方式支持电汇和信用卡，定金10%。",
+      "expected_terms": [
+        {
+          "source": "单丝局部",
+          "translation": "Mono-Part / Monofilament-Scheitel",
+          "variants": [
+            "Mono-Part / Monofilament-Scheitel"
+          ]
+        }
+      ],
+      "must_keep": [
+        "10%"
+      ],
+      "notes": "模板生成；术语 单丝局部"
+    },
+    {
+      "id": "zh2-0173",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您的真丝头顶补发订单已经安排生产，进度我每周同步。",
+      "expected_terms": [
+        {
+          "source": "真丝头顶补发",
+          "translation": "Topper con base de seda",
+          "variants": [
+            "Topper con base de seda"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 真丝头顶补发"
+    },
+    {
+      "id": "zh2-0174",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "尺码按头围选，单丝网这款偏大，建议选小一号。",
+      "expected_terms": [
+        {
+          "source": "单丝网",
+          "translation": "Monofilament",
+          "variants": [
+            "Monofilament"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单丝网"
+    },
+    {
+      "id": "zh2-0175",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "铂金色的洗护说明我发您，用凉水手洗，别拧干。",
+      "expected_terms": [
+        {
+          "source": "铂金色",
+          "translation": "Rubio platino",
+          "variants": [
+            "Rubio platino"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 铂金色"
+    },
+    {
+      "id": "zh2-0176",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "地址有变动吗？挑染明天出库。",
+      "expected_terms": [
+        {
+          "source": "挑染",
+          "translation": "Strähnen",
+          "variants": [
+            "Strähnen"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 挑染"
+    },
+    {
+      "id": "zh2-0177",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "发票和装箱单会随韩国纤维一起寄出。",
+      "expected_terms": [
+        {
+          "source": "韩国纤维",
+          "translation": "Korean Fiber",
+          "variants": [
+            "Korean Fiber"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 韩国纤维"
+    },
+    {
+      "id": "zh2-0178",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这批高温纤维的缸号是A-17，同缸号颜色一致。",
+      "expected_terms": [
+        {
+          "source": "高温纤维",
+          "translation": "High Temperature Fiber",
+          "variants": [
+            "High Temperature Fiber"
+          ]
+        }
+      ],
+      "must_keep": [
+        "A-17"
+      ],
+      "notes": "模板生成；术语 高温纤维"
+    },
+    {
+      "id": "zh2-0179",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您要的根部渐变图片我整理好了，稍后发邮件。",
+      "expected_terms": [
+        {
+          "source": "根部渐变",
+          "translation": "Raíz sombreada",
+          "variants": [
+            "Raíz sombreada"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 根部渐变"
+    },
+    {
+      "id": "zh2-0180",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "物流显示蕾丝网底的包裹在转运中心，明天更新。",
+      "expected_terms": [
+        {
+          "source": "蕾丝网底",
+          "translation": "Base de encaje",
+          "variants": [
+            "Base de encaje"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 蕾丝网底"
+    },
+    {
+      "id": "zh2-0181",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "月底前下单的马尾接发都可以赶上1月12日的船期。",
+      "expected_terms": [
+        {
+          "source": "马尾接发",
+          "translation": "Ponytail Extension",
+          "variants": [
+            "Ponytail Extension"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 马尾接发"
+    },
+    {
+      "id": "zh2-0182",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "包裹已经清关，预计10天派送到您手上。",
+      "expected_terms": [],
+      "must_keep": [
+        "10"
+      ],
+      "notes": "模板生成；无术语"
+    },
+    {
+      "id": "zh2-0183",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "非瑞米发的付款方式支持电汇和信用卡，定金5%。",
+      "expected_terms": [
+        {
+          "source": "非瑞米发",
+          "translation": "Non-Remy Hair",
+          "variants": [
+            "Non-Remy Hair"
+          ]
+        }
+      ],
+      "must_keep": [
+        "5%"
+      ],
+      "notes": "模板生成；术语 非瑞米发"
+    },
+    {
+      "id": "zh2-0184",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "您的单一供体头发订单已经安排生产，进度我每周同步。",
+      "expected_terms": [
+        {
+          "source": "单一供体头发",
+          "translation": "Cabello de un solo donante",
+          "variants": [
+            "Cabello de un solo donante"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单一供体头发"
+    },
+    {
+      "id": "zh2-0185",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "尺码按头围选，头发这款偏大，建议选小一号。",
+      "expected_terms": [
+        {
+          "source": "头发",
+          "translation": "Haar",
+          "variants": [
+            "Haar"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 头发"
+    },
+    {
+      "id": "zh2-0186",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "手绑发帘的洗护说明我发您，用凉水手洗，别拧干。",
+      "expected_terms": [
+        {
+          "source": "手绑发帘",
+          "translation": "Handgeknüpfte Tresse",
+          "variants": [
+            "Handgeknüpfte Tresse"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 手绑发帘"
+    },
+    {
+      "id": "zh2-0187",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "地址有变动吗？耐热纤维明天出库。",
+      "expected_terms": [
+        {
+          "source": "耐热纤维",
+          "translation": "Heat-Resistant Fiber",
+          "variants": [
+            "Heat-Resistant Fiber"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 耐热纤维"
+    },
+    {
+      "id": "zh2-0188",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "发票和装箱单会随单丝头顶补发一起寄出。",
+      "expected_terms": [
+        {
+          "source": "单丝头顶补发",
+          "translation": "Topper de monofilamento",
+          "variants": [
+            "Topper de monofilamento"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单丝头顶补发"
+    },
+    {
+      "id": "zh2-0189",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "这批透明仿皮肤的缸号是B-08，同缸号颜色一致。",
+      "expected_terms": [
+        {
+          "source": "透明仿皮肤",
+          "translation": "Clear Skin Base",
+          "variants": [
+            "Clear Skin Base"
+          ]
+        }
+      ],
+      "must_keep": [
+        "B-08"
+      ],
+      "notes": "模板生成；术语 透明仿皮肤"
+    },
+    {
+      "id": "zh2-0190",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您要的单片扣夹式接发图片我整理好了，稍后发邮件。",
+      "expected_terms": [
+        {
+          "source": "单片扣夹式接发",
+          "translation": "Clip-in (Single)",
+          "variants": [
+            "Clip-in (Single)"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 单片扣夹式接发"
+    },
+    {
+      "id": "zh2-0191",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "物流显示薄纱底的包裹在转运中心，明天更新。",
+      "expected_terms": [
+        {
+          "source": "薄纱底",
+          "translation": "Tulle Base",
+          "variants": [
+            "Tulle Base"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 薄纱底"
+    },
+    {
+      "id": "zh2-0192",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "月底前下单的印度发都可以赶上12月28日的船期。",
+      "expected_terms": [
+        {
+          "source": "印度发",
+          "translation": "Cabello indio",
+          "variants": [
+            "Cabello indio"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 印度发"
+    },
+    {
+      "id": "zh2-0193",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "包裹已经清关，预计25天派送到您手上。",
+      "expected_terms": [],
+      "must_keep": [
+        "25"
+      ],
+      "notes": "模板生成；无术语"
+    },
+    {
+      "id": "zh2-0194",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "es",
+      "text": "蕾丝头顶补发的付款方式支持电汇和信用卡，定金5%。",
+      "expected_terms": [
+        {
+          "source": "蕾丝头顶补发",
+          "translation": "Topper con base de encaje",
+          "variants": [
+            "Topper con base de encaje"
+          ]
+        }
+      ],
+      "must_keep": [
+        "5%"
+      ],
+      "notes": "模板生成；术语 蕾丝头顶补发"
+    },
+    {
+      "id": "zh2-0195",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "您的原生发订单已经安排生产，进度我每周同步。",
+      "expected_terms": [
+        {
+          "source": "原生发",
+          "translation": "Raw Hair",
+          "variants": [
+            "Raw Hair"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 原生发"
+    },
+    {
+      "id": "zh2-0196",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "尺码按头围选，微环接发这款偏大，建议选小一号。",
+      "expected_terms": [
+        {
+          "source": "微环接发",
+          "translation": "Micro Ring Extensions",
+          "variants": [
+            "Micro Ring Extensions"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 微环接发"
+    },
+    {
+      "id": "zh2-0197",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "优级瑞米发的洗护说明我发您，用凉水手洗，别拧干。",
+      "expected_terms": [
+        {
+          "source": "优级瑞米发",
+          "translation": "Prime Remy Hair",
+          "variants": [
+            "Prime Remy Hair"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 优级瑞米发"
+    },
+    {
+      "id": "zh2-0198",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "地址有变动吗？混色明天出库。",
+      "expected_terms": [
+        {
+          "source": "混色",
+          "translation": "Mischfarbe",
+          "variants": [
+            "Mischfarbe"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 混色"
+    },
+    {
+      "id": "zh2-0199",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "en",
+      "text": "发票和装箱单会随深分缝一起寄出。",
+      "expected_terms": [
+        {
+          "source": "深分缝",
+          "translation": "Deep Part / Deep Parting",
+          "variants": [
+            "Deep Part / Deep Parting"
+          ]
+        }
+      ],
+      "must_keep": [],
+      "notes": "模板生成；术语 深分缝"
+    },
+    {
+      "id": "zh2-0200",
+      "origin": "synthetic",
+      "scene": "other",
+      "tone": "neutral-business",
+      "source_language": "zh-CN",
+      "target_language": "de",
+      "text": "这批松散波浪的缸号是C-23，同缸号颜色一致。",
+      "expected_terms": [
+        {
+          "source": "松散波浪",
+          "translation": "Lockere Welle",
+          "variants": [
+            "Lockere Welle"
+          ]
+        }
+      ],
+      "must_keep": [
+        "C-23"
+      ],
+      "notes": "模板生成；术语 松散波浪"
+    }
+  ]
+}
