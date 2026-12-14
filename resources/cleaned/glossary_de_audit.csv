@@ -190,7 +190,7 @@ C-22清除剂,C-22 remover,C-22,C-22-Entferner,machine,模型按中英西推导
 卷发,Curly Hair,Cabello rizado,Lockiges Haar,machine,模型按中英西推导
 定制混发效果,Custom Blend,Mezcla personalizada,Individuelle Mischung,machine,模型按中英西推导
 定制染色,Custom Coloring,Coloración personalizada,Individuelle Coloration,machine,模型按中英西推导
-定制假发,Custom hair system,Prótesis capilares personalizadas [N],Maßgefertigtes Haarsystem,machine,模型按中英西推导
+定制假发,Custom hair system,Prótesis capilares personalizadas,Maßgefertigtes Haarsystem,machine,模型按中英西推导
 定制层次修剪,Custom Layering,Capas personalizadas,Individuelle Stufung,machine,模型按中英西推导
 定制款 vs 标准款,Custom vs Standard,Personalizado vs estándar,Maßanfertigung vs. Standard,machine,模型按中英西推导
 定制假发,Custom Wig/Made-to-Order Wig/Customized Wig,Prótesis capilar a medida,Maßgefertigte Perücke / Perücke nach Maß / Individuell angefertigte Perücke,machine,模型按中英西推导
@@ -834,7 +834,7 @@ U-tip接发,U-Tip Extensions,Extensiones de punta U,U-Tip-Extensions,machine,模
 超薄仿皮 / 超薄皮肤底,Ultra Thin Skin,Ultra Thin Skin (UTS),Ultradünne Skin,machine,模型按中英西推导
 超轻,Ultra-light,Ultraligero,ultraleicht,machine,模型按中英西推导
 超薄底,Ultra-thin base,Base ultrafina,ultradünne Basis,machine,模型按中英西推导
-内层发区,Underlayer,Capa内层,Unterhaarschicht,machine,模型按中英西推导
+内层发区,Underlayer,Capa interna,Unterhaarschicht,machine,模型按中英西推导
 隐形性 / 不可检测性,Undetectability,Indetectabilidad,Unsichtbarkeit,machine,模型按中英西推导
 无痕补发系统 / 隐形假发,Undetectable hair system / Undetectable hair prosthesis,Prótesis capilar indetectable,Unsichtbares Haarsystem / unsichtbare Haarprothese,machine,模型按中英西推导
 难以察觉效果,Undetectable Result,Resultado imperceptible,Nicht erkennbares Ergebnis,machine,模型按中英西推导
@@ -863,7 +863,7 @@ V型假发,V-Part Wig,Peluca V-Part,V-Part-Perücke,machine,模型按中英西�
 卷曲度 / 波浪纹理,Wave / Curl / Wave pattern,Ondulación,Welle / Locke / Wellenmuster,machine,模型按中英西推导
 波浪发,Wavy Hair,Cabello ondulado,Welliges Haar,machine,模型按中英西推导
 发帘结构松散,Weak Weft Construction,Cortina mal construida,Mangelhafte Tressenverarbeitung,machine,模型按中英西推导
-穿戴式假发,Wear & Go Wig,Peluca lista para usar,Wear-&-Go-Perücke,machine,模型按中英西推导
+穿戴式假发,Wear & Go Wig,Peluca lista para usar,Wear-and-Go-Perücke,machine,模型按中英西推导
 磨损,Wear / Deterioration,Desgaste,Abnutzung / Verschleiß,machine,模型按中英西推导
 穿戴式假发,Wear and Go Wig,Peluca lista para usar,Wear-and-Go-Perücke,machine,模型按中英西推导
 编织,Weaving,Tejido,Weben,machine,模型按中英西推导
@@ -892,9 +892,9 @@ Yaki纹理发,Yaki Texture,Textura yaki,Yaki-Textur,machine,模型按中英西�
 蕾丝,Lace,Encaje,Lace-Basis,business_file,业务文件《DE产品信息统一术语》
 Mono网底,monofilament base,base de monofilamento,Mono-Basis,business_file,业务文件《DE产品信息统一术语》
 混合网底,hybrid base,base mixta,Hybrid-Basis,business_file,业务文件《DE产品信息统一术语》
-皮围边,PU perimeter,Perímetro de PU / Contorno de PU [N],Skin-Umrandung,business_file,业务文件《DE产品信息统一术语》
+皮围边,PU perimeter,Perímetro de PU / Contorno de PU,Skin-Umrandung,business_file,业务文件《DE产品信息统一术语》
 皮边,PU edge,borde de poliuretano,Skin-Rand,business_file,业务文件《DE产品信息统一术语》
-蕾丝前头,lace front,Lace front / Encaje frontal [N],Lace Front,business_file,业务文件《DE产品信息统一术语》
+蕾丝前头,lace front,Lace front / Encaje frontal,Lace Front,business_file,业务文件《DE产品信息统一术语》
 前头,front,parte frontal,Front Kontur,business_file,业务文件《DE产品信息统一术语》
 特稀,extra light density,densidad extraligera,extra leicht,business_file,业务文件《DE产品信息统一术语》
 稀,light density,densidad ligera,leicht (80%),business_file,业务文件《DE产品信息统一术语》
@@ -906,79 +906,79 @@ Mono网底,monofilament base,base de monofilamento,Mono-Basis,business_file,业�
 V针,V-loop,nudo en V,V-loop-Technik,business_file,业务文件《DE产品信息统一术语》
 胶水+胶带的统称,adhesives,adhesivos,Klebemittel,business_file,业务文件《DE产品信息统一术语》
 漂结：前区（颜色 #1、#1A、#7、#7ASH、#18、#22 不可提供）,"bleached knots: front area (not available in colors #1, #1A, #7, #7ASH, #18, #22)","nudos blanqueados: zona frontal (no disponible en los colores #1, #1A, #7, #7ASH, #18, #22)","Gebleichte Knoten: Frontbereich (nicht erhältlich in Farbe #1,#1A,#7, #7ASH, #18, #22)",business_file,业务文件《DE产品信息统一术语》
-发色,hair color,Color de cabello [N],Haarfarbe,business_file,业务文件《DE产品信息统一术语》
+发色,hair color,Color de cabello,Haarfarbe,business_file,业务文件《DE产品信息统一术语》
 带灰度,with gray,con canas,1B20 = #1B Schwarz mit 20% Grauanteil,business_file,业务文件《DE产品信息统一术语》
 起订量,MOQ,Pedido mínimo,Mindestbestellmenge,business_file,业务文件《DE产品信息统一术语》
 网底,Base / Netting,Base,Basis,business_file,业务文件《DE产品信息统一术语》
-头发方向,Hair Directions,Direcciones del cabello [N],Haarrichtungen,machine,模型按中英西推导
-自由式,Freestyle,Estilo libre / Freestyle [N],Freestyle,machine,模型按中英西推导
-前梳蓬松背头 / 后梳背头,Forward Pomp / Brush Back,Tupé hacia adelante / Peinado hacia atrás [N],Nach vorn frisierter Pompadour / Nach hinten gekämmt,machine,模型按中英西推导
-平直后脑,Flat Back,Peinado hacia atrás plano [N],Flach nach hinten gekämmt,machine_verified,模型推导后经双模型+在线核对修正
-左分,Left Part,Raya a la izquierda [N],Linksscheitel,machine,模型按中英西推导
-右分,Right Part,Raya a la derecha [N],Rechtsscheitel,machine,模型按中英西推导
-左微分,Left Break,Raya leve a la izquierda [N],Leichter Linksscheitel,machine_verified,模型推导后经双模型+在线核对修正
-右微分,Right Break,Raya leve a la derecha [N],Leichter Rechtsscheitel,machine_verified,模型推导后经双模型+在线核对修正
-左旋发旋,Leftward Whorl,Remolino hacia la izquierda [N],Linksdrehender Wirbel,machine,模型按中英西推导
-右旋发旋,Rightward Whorl,Remolino hacia la derecha [N],Rechtsdrehender Wirbel,machine,模型按中英西推导
-中心发旋,Center Whorl,Remolino central [N],Mittelwirbel,machine,模型按中英西推导
-聚氨酯前额发片,PU FRONTAL,Frontal de PU / Borde de PU [N],PU-Frontteil,machine,模型按中英西推导
-女士斑秃补发片,Women’s Patch Topper,Topper para mujer / Parche capilar [N],Damen-Topper für kahle Stellen,machine,模型按中英西推导
-混合基底假发,Hybrid hair systems,Sistemas capilares híbridos [N],Hybride Haarsysteme,machine,模型按中英西推导
-毛发替代,hair replacement,Reemplazo capilar [N],Haarersatz,machine,模型按中英西推导
-前头形状,Front Contour / Front shape,Contorno frontal / Forma frontal [N],Frontkontur / Frontform,machine,模型按中英西推导
-沃克胶带（品牌名）,Walker tape,Walker tape [N],Walker Tape,machine,模型按中英西推导
-双扣,Double flat knot,Nudo plano doble [N],Doppelter flacher Knoten,machine,模型按中英西推导
-反扣半,Double split knot,Nudo partido doble [N],Doppelt geteilter Knoten,machine,模型按中英西推导
-直立扎针,Lift injected,Inyectado con elevación [N],Aufrecht injiziert,machine,模型按中英西推导
-常规扎针,Normal injected,Inyectado normal / Inyectado plano [N],Normale Injektion,machine,模型按中英西推导
-扎针或者插针,Injected kno / injection knot,Nudo inyectado [N],Injektionsknoten,machine,模型按中英西推导
-单扣,Single flat knot,Nudo plano simple [N],Einfacher flacher Knoten,machine,模型按中英西推导
-反半扣,Single split knot,Nudo partido simple [N],Einfacher geteilter Knoten,machine,模型按中英西推导
-扣法,hair knot,Nudo de cabello [N],Knüpfart,machine_verified,模型推导后经双模型+在线核对修正
-单蕾丝,MONO LACE/ Monofilament lace,Encaje de monofilamento [N],Monofilament-Lace,machine_verified,模型推导后经双模型+在线核对修正
-基底类型,Base Type,Tipo de base [N],Basistyp,machine,模型按中英西推导
-精细焊接单丝,Fine welded Monofilament,Monofilamento soldado fino [N],Feines verschweißtes Monofilament,machine,模型按中英西推导
-超细焊接单丝,super fine welded mono,Monofilamento soldado superfino [N],Ultrafeines verschweißtes Monofilament,machine,模型按中英西推导
-透明皮子,clear skin,Skin transparente / Micropiel [N],Transparente PU-Haut,machine,模型按中英西推导
-薄纱皮子,poly with gauze / skin with gauze,Skin con gasa / Poliuretano con gasa [N],PU mit Gaze / Haut mit Gaze,machine,模型按中英西推导
-聚合物涂层,poly coated / poly coating,Recubrimiento de poliuretano [N],Polymerbeschichtung,machine,模型按中英西推导
-超细单丝网,super fine mono,Monofilamento superfino [N],Ultrafeines Monofilament,machine,模型按中英西推导
-精细单丝,fine mono,Monofilamento fino [N],Feines Monofilament,machine,模型按中英西推导
-混合基底设计,HYBRID BASE DESIGN,Diseño de base híbrida [N],Hybrid-Basiskonstruktion,machine,模型按中英西推导
-全皮子,full skin,Full skin / Piel completa [N],Voll-PU,machine,模型按中英西推导
-洗酸,Acid Bath,Baño de ácido [N],Säurebad,machine,模型按中英西推导
-未漂扣,Unbleached Knots,Nudos sin decolorar [N],Ungebleichte Knoten,machine,模型按中英西推导
-反面边,undervent hai,Cabello de retorno invertido [N],Unterknüpftes Randhaar,machine_verified,模型推导后经双模型+在线核对修正
-后焗,dye after,Teñido posterior [N],Nachträgliches Färben,machine,模型按中英西推导
-折边,folded net,Borde doblado / Red doblada [N],Gefaltetes Netz,machine,模型按中英西推导
+头发方向,Hair Directions,Direcciones del cabello,Haarrichtungen,machine,模型按中英西推导
+自由式,Freestyle,Estilo libre / Freestyle,Freestyle,machine,模型按中英西推导
+前梳蓬松背头 / 后梳背头,Forward Pomp / Brush Back,Tupé hacia adelante / Peinado hacia atrás,Nach vorn frisierter Pompadour / Nach hinten gekämmt,machine,模型按中英西推导
+平直后脑,Flat Back,Peinado hacia atrás plano,Flach nach hinten gekämmt,machine_verified,模型推导后经双模型+在线核对修正
+左分,Left Part,Raya a la izquierda,Linksscheitel,machine,模型按中英西推导
+右分,Right Part,Raya a la derecha,Rechtsscheitel,machine,模型按中英西推导
+左微分,Left Break,Raya leve a la izquierda,Leichter Linksscheitel,machine_verified,模型推导后经双模型+在线核对修正
+右微分,Right Break,Raya leve a la derecha,Leichter Rechtsscheitel,machine_verified,模型推导后经双模型+在线核对修正
+左旋发旋,Leftward Whorl,Remolino hacia la izquierda,Linksdrehender Wirbel,machine,模型按中英西推导
+右旋发旋,Rightward Whorl,Remolino hacia la derecha,Rechtsdrehender Wirbel,machine,模型按中英西推导
+中心发旋,Center Whorl,Remolino central,Mittelwirbel,machine,模型按中英西推导
+聚氨酯前额发片,PU FRONTAL,Frontal de PU / Borde de PU,PU-Frontteil,machine,模型按中英西推导
+女士斑秃补发片,Women’s Patch Topper,Topper para mujer / Parche capilar,Damen-Topper für kahle Stellen,machine,模型按中英西推导
+混合基底假发,Hybrid hair systems,Sistemas capilares híbridos,Hybride Haarsysteme,machine,模型按中英西推导
+毛发替代,hair replacement,Reemplazo capilar,Haarersatz,machine,模型按中英西推导
+前头形状,Front Contour / Front shape,Contorno frontal / Forma frontal,Frontkontur / Frontform,machine,模型按中英西推导
+沃克胶带（品牌名）,Walker tape,Walker tape,Walker Tape,machine,模型按中英西推导
+双扣,Double flat knot,Nudo plano doble,Doppelter flacher Knoten,machine,模型按中英西推导
+反扣半,Double split knot,Nudo partido doble,Doppelt geteilter Knoten,machine,模型按中英西推导
+直立扎针,Lift injected,Inyectado con elevación,Aufrecht injiziert,machine,模型按中英西推导
+常规扎针,Normal injected,Inyectado normal / Inyectado plano,Normale Injektion,machine,模型按中英西推导
+扎针或者插针,Injected kno / injection knot,Nudo inyectado,Injektionsknoten,machine,模型按中英西推导
+单扣,Single flat knot,Nudo plano simple,Einfacher flacher Knoten,machine,模型按中英西推导
+反半扣,Single split knot,Nudo partido simple,Einfacher geteilter Knoten,machine,模型按中英西推导
+扣法,hair knot,Nudo de cabello,Knüpfart,machine_verified,模型推导后经双模型+在线核对修正
+单蕾丝,MONO LACE/ Monofilament lace,Encaje de monofilamento,Monofilament-Lace,machine_verified,模型推导后经双模型+在线核对修正
+基底类型,Base Type,Tipo de base,Basistyp,machine,模型按中英西推导
+精细焊接单丝,Fine welded Monofilament,Monofilamento soldado fino,Feines verschweißtes Monofilament,machine,模型按中英西推导
+超细焊接单丝,super fine welded mono,Monofilamento soldado superfino,Ultrafeines verschweißtes Monofilament,machine,模型按中英西推导
+透明皮子,clear skin,Skin transparente / Micropiel,Transparente PU-Haut,machine,模型按中英西推导
+薄纱皮子,poly with gauze / skin with gauze,Skin con gasa / Poliuretano con gasa,PU mit Gaze / Haut mit Gaze,machine,模型按中英西推导
+聚合物涂层,poly coated / poly coating,Recubrimiento de poliuretano,Polymerbeschichtung,machine,模型按中英西推导
+超细单丝网,super fine mono,Monofilamento superfino,Ultrafeines Monofilament,machine,模型按中英西推导
+精细单丝,fine mono,Monofilamento fino,Feines Monofilament,machine,模型按中英西推导
+混合基底设计,HYBRID BASE DESIGN,Diseño de base híbrida,Hybrid-Basiskonstruktion,machine,模型按中英西推导
+全皮子,full skin,Full skin / Piel completa,Voll-PU,machine,模型按中英西推导
+洗酸,Acid Bath,Baño de ácido,Säurebad,machine,模型按中英西推导
+未漂扣,Unbleached Knots,Nudos sin decolorar,Ungebleichte Knoten,machine,模型按中英西推导
+反面边,undervent hai,Cabello de retorno invertido,Unterknüpftes Randhaar,machine_verified,模型推导后经双模型+在线核对修正
+后焗,dye after,Teñido posterior,Nachträgliches Färben,machine,模型按中英西推导
+折边,folded net,Borde doblado / Red doblada,Gefaltetes Netz,machine,模型按中英西推导
 手工制作的,Handcrafted/handmade,Hecho a mano,Handgefertigt,machine,模型按中英西推导
-未漂,Unbleached,Sin decolorar [N],Ungebleicht,machine,模型按中英西推导
-混合真人白发,Mixed With Gray Human Hair,Mezclado con canas humanas [N],Mit grauem Echthaar gemischt,machine,模型按中英西推导
-混合化纤白发,Mixed With Gray Synthetic Hair,Mezclado con canas sintéticas [N],Mit grauem Kunsthaar gemischt,machine,模型按中英西推导
-欧洲真人发颜色,European Human Hair Colors,Colores de cabello humano europeo [N],Europäische Echthaarfarben,machine,模型按中英西推导
-男士假发发色表,Men's Hair Systems Hair Color Chart,Tabla de colores para sistemas de hombre [N],Haarfarbkarte für Herren-Haarsysteme,machine,模型按中英西推导
-卷发与波浪发,Curls and waves,Rizos y ondas [N],Locken und Wellen,machine,模型按中英西推导
-男士假发曲度,Curls for men's hair systems,Rizos para sistemas capilares de hombre [N],Locken für Herren-Haarsysteme,machine,模型按中英西推导
-最低头发长度,Minimum Hair Length,Longitud mínima del cabello [N],Minimale Haarlänge,machine,模型按中英西推导
-曲度类型,Curl Type,Tipo de rizo [N],Lockentyp,machine,模型按中英西推导
-非永久性假发,Non-Permanent hair system,Sistema capilar no permanente [N],Nicht-permanentes Haarsystem,machine_verified,模型推导后经双模型+在线核对修正
-除胶剂,Adhesive remover,Limpiador de adhesivo / Disolvente de adhesivo [N],Kleberentferner,machine,模型按中英西推导
-超稀密度(60%),Extra Light density (60%),Densidad extraligera (60%) [N],Extra leichte Haardichte (60 %),machine,模型按中英西推导
-稀密度 (80%),Light density (80%),Densidad ligera (80%) [N],Leichte Haardichte (80 %),machine,模型按中英西推导
-中稀密度(100%),Medium Light density (100%),Densidad media-ligera (100%) [N],Mittelleichte Haardichte (100 %),machine,模型按中英西推导
-中密度 (120%),Medium density (120%),Densidad media (120%) [N],Mittlere Haardichte (120 %),machine,模型按中英西推导
-中高密度(140%),Medium Heavy density (140%),Densidad media-alta (140%) [N],Mittelhohe Haardichte (140 %),machine,模型按中英西推导
-高密度(160%),Heavy density (160%),Densidad alta (160%) [N],Hohe Haardichte (160 %),machine,模型按中英西推导
-中到中稀 (130%),Medium to Medium Heavy density (130%),Densidad media a media-alta (130%) [N],Mittlere bis mittelhohe Haardichte (130 %),machine,模型按中英西推导
-稀中到中密度(110%),Light/Medium to Medium density (110%),Densidad ligera/media a media (110%) [N],Leichte/mittlere bis mittlere Haardichte (110%),machine,模型按中英西推导
-中高到高密度(150%),Medium Heavy to Heavy density (150%),Densidad media-alta a alta (150%) [N],Mittelhohe bis hohe Haardichte (150%),machine,模型按中英西推导
-极高密度(180%),Extra Heavy density (180%),Densidad extra-alta (180%) [N],Extra hohe Haardichte (180%),machine,模型按中英西推导
-水净化系统,water purification systems,Sistemas de purificación de agua [N],Wasseraufbereitungssysteme,machine,模型按中英西推导
-可持续发展计划,SUSTAINABLE DEVELOPMENT PROGRAMS,Programas de desarrollo sostenible [N],Programme für nachhaltige Entwicklung,machine,模型按中英西推导
-超薄皮子底,Ultra-thin skin base,Base de skin ultrafina [N],Ultradünne Skin-Basis,machine,模型按中英西推导
-扇形发际线,Scalloped Hairline,Línea frontal festoneada [N],Wellenförmiger Haaransatz,machine_verified,模型推导后经双模型+在线核对修正
-网底修剪指导,Base Cutting Guide,Guía de corte de base [N],Anleitung zum Zuschneiden der Basis,machine,模型按中英西推导
-勾扣技术,ventilation method,Método de ventilación / Implantación [N],Knüpftechnik,machine_verified,模型推导后经双模型+在线核对修正
-渐变发际线,Graduated hairline,Hairline degradada [N],Abgestufter Haaransatz,machine,模型按中英西推导
+未漂,Unbleached,Sin decolorar,Ungebleicht,machine,模型按中英西推导
+混合真人白发,Mixed With Gray Human Hair,Mezclado con canas humanas,Mit grauem Echthaar gemischt,machine,模型按中英西推导
+混合化纤白发,Mixed With Gray Synthetic Hair,Mezclado con canas sintéticas,Mit grauem Kunsthaar gemischt,machine,模型按中英西推导
+欧洲真人发颜色,European Human Hair Colors,Colores de cabello humano europeo,Europäische Echthaarfarben,machine,模型按中英西推导
+男士假发发色表,Men's Hair Systems Hair Color Chart,Tabla de colores para sistemas de hombre,Haarfarbkarte für Herren-Haarsysteme,machine,模型按中英西推导
+卷发与波浪发,Curls and waves,Rizos y ondas,Locken und Wellen,machine,模型按中英西推导
+男士假发曲度,Curls for men's hair systems,Rizos para sistemas capilares de hombre,Locken für Herren-Haarsysteme,machine,模型按中英西推导
+最低头发长度,Minimum Hair Length,Longitud mínima del cabello,Minimale Haarlänge,machine,模型按中英西推导
+曲度类型,Curl Type,Tipo de rizo,Lockentyp,machine,模型按中英西推导
+非永久性假发,Non-Permanent hair system,Sistema capilar no permanente,Nicht-permanentes Haarsystem,machine_verified,模型推导后经双模型+在线核对修正
+除胶剂,Adhesive remover,Limpiador de adhesivo / Disolvente de adhesivo,Kleberentferner,machine,模型按中英西推导
+超稀密度(60%),Extra Light density (60%),Densidad extraligera (60%),Extra leichte Haardichte (60 %),machine,模型按中英西推导
+稀密度 (80%),Light density (80%),Densidad ligera (80%),Leichte Haardichte (80 %),machine,模型按中英西推导
+中稀密度(100%),Medium Light density (100%),Densidad media-ligera (100%),Mittelleichte Haardichte (100 %),machine,模型按中英西推导
+中密度 (120%),Medium density (120%),Densidad media (120%),Mittlere Haardichte (120 %),machine,模型按中英西推导
+中高密度(140%),Medium Heavy density (140%),Densidad media-alta (140%),Mittelhohe Haardichte (140 %),machine,模型按中英西推导
+高密度(160%),Heavy density (160%),Densidad alta (160%),Hohe Haardichte (160 %),machine,模型按中英西推导
+中到中稀 (130%),Medium to Medium Heavy density (130%),Densidad media a media-alta (130%),Mittlere bis mittelhohe Haardichte (130 %),machine,模型按中英西推导
+稀中到中密度(110%),Light/Medium to Medium density (110%),Densidad ligera/media a media (110%),Leichte/mittlere bis mittlere Haardichte (110%),machine,模型按中英西推导
+中高到高密度(150%),Medium Heavy to Heavy density (150%),Densidad media-alta a alta (150%),Mittelhohe bis hohe Haardichte (150%),machine,模型按中英西推导
+极高密度(180%),Extra Heavy density (180%),Densidad extra-alta (180%),Extra hohe Haardichte (180%),machine,模型按中英西推导
+水净化系统,water purification systems,Sistemas de purificación de agua,Wasseraufbereitungssysteme,machine,模型按中英西推导
+可持续发展计划,SUSTAINABLE DEVELOPMENT PROGRAMS,Programas de desarrollo sostenible,Programme für nachhaltige Entwicklung,machine,模型按中英西推导
+超薄皮子底,Ultra-thin skin base,Base de skin ultrafina,Ultradünne Skin-Basis,machine,模型按中英西推导
+扇形发际线,Scalloped Hairline,Línea frontal festoneada,Wellenförmiger Haaransatz,machine_verified,模型推导后经双模型+在线核对修正
+网底修剪指导,Base Cutting Guide,Guía de corte de base,Anleitung zum Zuschneiden der Basis,machine,模型按中英西推导
+勾扣技术,ventilation method,Método de ventilación / Implantación,Knüpftechnik,machine_verified,模型推导后经双模型+在线核对修正
+渐变发际线,Graduated hairline,Hairline degradada,Abgestufter Haaransatz,machine,模型按中英西推导
 30天轻松退货,30-Day Easy Return,Devolución fácil en 30 días,Einfache Rückgabe innerhalb von 30 Tagen,machine,模型按中英西推导
 90天保修保证,90-Day Warranty Guarantee,Garantía de 90 días,90-tägige Garantie,machine,模型按中英西推导

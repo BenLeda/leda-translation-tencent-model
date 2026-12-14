@@ -7,15 +7,49 @@ from pathlib import Path
 from app.glossary_builder import normalize_term
 
 
+_ALT_SPLIT = re.compile(r"\s*/\s*")
+_BRACKETED = re.compile(r"[（(][^（）()]*[）)]")
+
+
+def _match_forms(value: str) -> list[str]:
+    """Return the ways one glossary cell can show up in a message.
+
+    Cells often pack alternates: '掉发 / 脱发'. Matching the cell as a single
+    string only works when the whole slash form appears, which never happens in
+    a real message, so each alternate is a separate form. A slash inside
+    brackets belongs to the phrase itself: '覆盖范围（小/中/大）'.
+    """
+    text = (value or "").strip()
+    if not text:
+        return []
+    masked: list[str] = []
+
+    def stash(match: re.Match[str]) -> str:
+        masked.append(match.group(0))
+        return f"\x00{len(masked) - 1}\x00"
+
+    replaced = _BRACKETED.sub(stash, text)
+    forms: list[str] = []
+    for part in (piece.strip() for piece in _ALT_SPLIT.split(replaced)):
+        for index, original in enumerate(masked):
+            part = part.replace(f"\x00{index}\x00", original)
+        part = part.strip()
+        if part and part not in forms:
+            forms.append(part)
+    return forms
+
+
 class GlossaryService:
     def __init__(self, path: Path):
         self.path = path
         self.entries: list[dict] = []
         self._indexes: dict[str, dict[str, dict]] = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
+        self._forms: dict[str, dict[str, dict]] = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
         self.reload()
 
     def reload(self) -> None:
         self._indexes = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
+        self._forms = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
         if not self.path.exists():
             self.entries = []
             return
@@ -28,6 +62,8 @@ class GlossaryService:
                 value = entry.get(language, "")
                 if value:
                     self._indexes[language][normalize_term(value)] = entry
+                for form in _match_forms(value):
+                    self._forms[language].setdefault(normalize_term(form), entry)
 
     def _apply_overrides(self, entries: list[dict]) -> list[dict]:
         """Apply hand corrections kept next to the generated glossary.
@@ -56,19 +92,35 @@ class GlossaryService:
         return updated
 
     def exact_translation(self, text: str, source: str, target: str) -> str | None:
-        entry = self._indexes.get(source, {}).get(normalize_term(text))
+        key = normalize_term(text)
+        entry = self._indexes.get(source, {}).get(key) or self._forms.get(source, {}).get(key)
         if not entry:
             return None
         return entry.get(target) or None
 
     def find_terms(self, text: str, source: str, target: str) -> list[dict]:
         normalized_text = normalize_term(text)
+        # Keyed by the form itself: when two entries offer the same wording the
+        # cell that is exactly that wording wins over one that merely lists it
+        # among alternates ("脱发" beats "掉发 / 脱发" for 脱发).
+        best: dict[str, tuple[str, dict, bool]] = {}
+        for entry in self._indexes.get(source, {}).values():
+            value = entry.get(source, "")
+            whole = normalize_term(value)
+            for form in _match_forms(value):
+                key = normalize_term(form)
+                exact = key == whole
+                current = best.get(key)
+                if current is None or (exact and not current[2]):
+                    best[key] = (form, entry, exact)
+
         matches: list[dict] = []
-        for source_term, entry in sorted(
-            self._indexes.get(source, {}).items(), key=lambda item: len(item[0]), reverse=True
+        for form, entry, _ in sorted(
+            best.values(), key=lambda item: (len(item[0]), item[2]), reverse=True
         ):
-            if len(source_term) < 2:
+            if len(form) < 2:
                 continue
+            source_term = normalize_term(form)
             if source == "zh-CN":
                 found = source_term in normalized_text
             else:
@@ -82,6 +134,6 @@ class GlossaryService:
                 )
             target_term = entry.get(target, "")
             if found and target_term:
-                matches.append({"source": entry[source], "translation": target_term})
+                matches.append({"source": form, "translation": target_term})
         return matches[:20]
 

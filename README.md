@@ -50,6 +50,8 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 德语列是拼出来的：983 条里 28 条来自业务给的《DE产品信息统一术语》，其余 955 条由模型按中英西推导。这 955 条逐条拿德语网页核过一遍（`scripts/web_verify_sonar.py`，用带联网检索的模型），928 条通过，27 条有问题：16 条按原文证据直接改掉，11 条拿不准留在 [docs/glossary-de-review.md](docs/glossary-de-review.md) 等业务确认。逐条来源见 [docs/glossary-de-sources.md](docs/glossary-de-sources.md) 和 `resources/cleaned/glossary_de_audit.csv`。业务给的译法永远优先，不会被脚本覆盖。
 
+词库是脚本拼出来的，重建完跑 `scripts/clean_glossary.py` 洗一遍：去掉混进来的批注标记、串进译文的中文，顺带生成 [docs/glossary-review.md](docs/glossary-review.md)（西语漏翻、同一个中文多条待拍板）。一条中文写成「掉发 / 脱发」这种合并格子时，两个说法各自都能锁到；同一个中文有多条时，格子正好等于那个词的优先。体检用 `scripts/audit_glossary.py`，想看某句话锁了哪些词用 `scripts/check_locks.py`。
+
 接口三个：
 
 - `GET /v1/compare/languages`：页面下拉框的数据源
