@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from app.aliyun_mt import AliyunMTProvider
-from app.compare_service import LANGUAGES, CompareService
+from app.compare_service import CompareService
 from app.config import settings
 from app.glossary_service import GlossaryService
 from app.hunyuan_provider import HUNYUAN_BASE_URL, HunyuanTranslationProvider
@@ -265,7 +265,7 @@ async def demo_page() -> HTMLResponse:
 
 @app.get("/v1/compare/languages", include_in_schema=False)
 async def compare_languages() -> dict:
-    return {"languages": LANGUAGES}
+    return {"languages": compare_service.languages}
 
 
 @app.get("/v1/compare/auth", dependencies=[Depends(require_api_key)])
@@ -277,19 +277,20 @@ async def compare_auth() -> dict:
 @app.post("/v1/compare", dependencies=[Depends(require_api_key)])
 async def compare_translate(payload: CompareRequest, request: Request) -> JSONResponse:
     # 口令归 require_api_key 管，这里只管语种和频率。
-    if payload.source_language != "auto" and payload.source_language not in LANGUAGES:
+    languages = compare_service.languages
+    if payload.source_language != "auto" and payload.source_language not in languages:
         raise TranslationServiceError("unsupported_language", "不支持的源语言。", 422)
-    if payload.target_language not in LANGUAGES:
+    if payload.target_language not in languages:
         raise TranslationServiceError("unsupported_language", "不支持的目标语言。", 422)
     if payload.source_language == payload.target_language:
         raise TranslationServiceError("same_language", "源语言和目标语言不能相同。", 422)
     if payload.source_language == "auto":
         detected = LanguageDetector().detect(payload.text)
-        if detected.language not in LANGUAGES:
+        if detected.language not in languages:
             message = (
                 "无法可靠识别这段话的语种，请手动选择源语言。"
                 if detected.language == "unknown"
-                else "目前只维护中文、英语、西语三套术语库，其他语种先不开放。"
+                else "这个语种还没有术语库，先不开放；请手动选择源语言。"
             )
             raise TranslationServiceError("language_not_supported", message, 422)
     caller_ip = request.client.host if request.client else "unknown"

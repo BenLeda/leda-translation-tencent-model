@@ -14,18 +14,10 @@ from app.llm_client import read_usage, reset_usage
 from app.review_agent import ReviewAgent
 from app.translation_provider import TranslationProvider
 from app.translation_service import TranslationService, TranslationServiceError
+from app.language_catalog import available_languages
 
 # 对照页是给人看的，宁可早报错也别让人干等。
 ARM_TIMEOUT_SECONDS = 25.0
-
-# 语种清单跟着术语库走，不跟着模型走：Hy-MT 能翻 30 多种，但词库里有多少列
-# 就只开多少语种，否则就是在给客户看裸翻。
-LANGUAGES: dict[str, str] = {
-    "zh-CN": "中文（简体）",
-    "en": "English",
-    "es": "Español",
-    "de": "Deutsch",
-}
 
 # 成本口径：阿里通用版 ¥58/百万字符；腾讯 Hy-MT3 输入 ¥0.5、输出 ¥2 每百万 token。
 ALIYUN_CNY_PER_CHAR = 58 / 1_000_000
@@ -87,6 +79,9 @@ class CompareService:
         reviewer: ReviewAgent,
         protected_names: list[str] | None = None,
     ):
+        # 语种清单跟着术语库走，不跟着模型走：Hy-MT 能翻 30 多种，但词库里有多少列
+        # 就只开多少语种，否则就是在给客户看裸翻。加列即加语种，不用改这里。
+        self.languages: dict[str, str] = available_languages(glossary.entries)
         self._services = {
             "aliyun": TranslationService(
                 glossary,

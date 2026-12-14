@@ -14,3 +14,6 @@ resources/cleaned/*.before-*.json
 # 飞书导出的原始表格：内容已并进 glossary.json，原表只留本地
 resources/feishu/
 
+# 联网检索的原始抓取结果，结论已进 glossary_de_verify.csv
+resources/cleaned/glossary_de_online.md
+
