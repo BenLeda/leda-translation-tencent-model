@@ -1,18 +1,51 @@
 from fastapi.testclient import TestClient
 
 import app.main as main_module
+from app.compare_service import ArmResult
 from app.main import app
 
 
 client = TestClient(app)
 
 
-def test_demo_page_serves_the_comparison_ui():
+def test_demo_page_serves_the_single_engine_ui():
     response = client.get("/")
 
     assert response.status_code == 200
     assert "腾讯 Hy-MT3" in response.text
-    assert "/v1/compare" in response.text
+    assert "/v1/quick" in response.text
+    # 页面只留生产链路，不再并排展示阿里机翻。
+    assert "阿里" not in response.text
+
+
+def test_quick_runs_only_the_production_engine(monkeypatch):
+    async def fake_translate_one(text, source_language, target_language, tone=None):
+        return ArmResult(
+            "tencent",
+            True,
+            "This lace front wig is in stock.",
+            640,
+            review_passed=True,
+            review_issues=0,
+            detected_language="zh-CN",
+            tokens_in=120,
+            tokens_out=18,
+            cost_cny=0.000045,
+            terms=[],
+        )
+
+    monkeypatch.setattr(main_module.compare_service, "translate_one", fake_translate_one)
+
+    response = client.post(
+        "/v1/quick",
+        json={"text": "这款蕾丝前网有现货", "source_language": "zh-CN", "target_language": "en"},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["arm"] == "tencent"
+    assert body["latency_ms"] == 640
+    assert body["cost_cny"] == 0.000045
 
 
 def test_language_catalog_follows_the_glossary():

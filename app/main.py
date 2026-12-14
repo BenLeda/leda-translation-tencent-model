@@ -89,7 +89,7 @@ def _build_compare_service() -> CompareService:
 
 
 compare_service = _build_compare_service()
-DEMO_PAGE = Path(__file__).resolve().parent / "static" / "compare.html"
+DEMO_PAGE = Path(__file__).resolve().parent / "static" / "index.html"
 DEMO_MAX_CHARS = 1500
 DEMO_HOURLY_LIMIT = 60
 _demo_hits: dict[str, list[float]] = {}
@@ -259,7 +259,7 @@ async def translate(payload: TranslateRequest) -> TranslateResponse:
 
 @app.get("/", include_in_schema=False)
 async def demo_page() -> HTMLResponse:
-    """对外只有这一个页面：输入一句话，两条链路的译文并排给出。"""
+    """对外只有这一个页面：输入一句话，出译文、耗时、花费和 review。"""
     return HTMLResponse(DEMO_PAGE.read_text(encoding="utf-8"))
 
 
@@ -274,9 +274,8 @@ async def compare_auth() -> dict:
     return {"ok": True}
 
 
-@app.post("/v1/compare", dependencies=[Depends(require_api_key)])
-async def compare_translate(payload: CompareRequest, request: Request) -> JSONResponse:
-    # 口令归 require_api_key 管，这里只管语种和频率。
+def _check_demo_request(payload: CompareRequest, request: Request) -> None:
+    """口令归 require_api_key 管，这里只管语种和频率。"""
     languages = compare_service.languages
     if payload.source_language != "auto" and payload.source_language not in languages:
         raise TranslationServiceError("unsupported_language", "不支持的源语言。", 422)
@@ -298,6 +297,21 @@ async def compare_translate(payload: CompareRequest, request: Request) -> JSONRe
         raise TranslationServiceError(
             "demo_rate_limited", "试用次数已达上限，请一小时后再试。", 429
         )
+
+
+@app.post("/v1/quick", dependencies=[Depends(require_api_key)])
+async def quick_translate(payload: CompareRequest, request: Request) -> JSONResponse:
+    """页面用：只跑生产链路一条，返回译文、耗时、花费、命中的术语和 review。"""
+    _check_demo_request(payload, request)
+    result = await compare_service.translate_one(
+        payload.text, payload.source_language, payload.target_language, payload.tone
+    )
+    return JSONResponse(content=result.as_dict())
+
+
+@app.post("/v1/compare", dependencies=[Depends(require_api_key)])
+async def compare_translate(payload: CompareRequest, request: Request) -> JSONResponse:
+    _check_demo_request(payload, request)
     result = await compare_service.compare(
         payload.text, payload.source_language, payload.target_language, payload.tone
     )

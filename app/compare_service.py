@@ -99,9 +99,28 @@ class CompareService:
                 protected_names=protected_names,
             ),
         }
+        # 页面只跑这一条：配了混元就是混元，没配才退回阿里。
+        self.primary_arm = "tencent" if hunyuan_provider is not None else "aliyun"
 
     def readiness(self) -> dict[str, bool]:
         return {name: service.provider_ready for name, service in self._services.items()}
+
+    async def translate_one(
+        self,
+        text: str,
+        source_language: str,
+        target_language: str,
+        tone: str | None = None,
+    ) -> ArmResult:
+        """只跑生产链路一条，页面用这个，不陪着对照链路付钱和等待。"""
+        return await self._run(
+            self.primary_arm,
+            self._services[self.primary_arm],
+            text,
+            source_language,
+            target_language,
+            tone or infer_tone(text),
+        )
 
     async def compare(
         self,

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>假发客服翻译</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --line: #e4e7ec;
+    --ink: #101828;
+    --muted: #667085;
+    --accent: #1f6feb;
+    --accent-ink: #ffffff;
+    --warn: #b42318;
+    --ok: #067647;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 20px; background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-weight: 600; letter-spacing: .2px; }
+  .brand span { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
+  header a, header button {
+    color: var(--muted); font: inherit; font-size: 13px; text-decoration: none;
+    background: none; border: 0; padding: 0; cursor: pointer;
+  }
+  header a:hover, header button:hover { color: var(--ink); }
+  main { max-width: 860px; margin: 0 auto; padding: 18px 20px 40px; }
+  .panel, .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  .langs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field span { font-size: 12px; color: var(--muted); }
+  select, textarea, input {
+    font: inherit; color: inherit; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  select:focus, textarea:focus, input:focus { outline: 2px solid #cfe0ff; outline-offset: 1px; }
+  .swap {
+    border: 1px solid var(--line); background: #fff; border-radius: 10px;
+    width: 40px; height: 40px; cursor: pointer; font-size: 15px; color: var(--muted);
+  }
+  .swap:hover { color: var(--ink); }
+  textarea { width: 100%; min-height: 132px; margin-top: 14px; resize: vertical; line-height: 1.7; }
+  .actions { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 12px; }
+  .count { color: var(--muted); font-size: 12px; }
+  .go {
+    border: 0; border-radius: 10px; padding: 10px 26px; font: inherit; font-weight: 600;
+    color: var(--accent-ink); background: var(--accent); cursor: pointer;
+  }
+  .go:disabled { opacity: .55; cursor: progress; }
+  .card { margin-top: 14px; min-height: 150px; display: flex; flex-direction: column; }
+  .out { flex: 1; white-space: pre-wrap; word-break: break-word; }
+  .out.empty { color: var(--muted); }
+  .foot { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .pill {
+    font-size: 12px; color: var(--muted); background: #f2f4f7;
+    border-radius: 999px; padding: 3px 10px;
+  }
+  .pill.ok { color: var(--ok); background: #ecfdf3; }
+  .pill.bad { color: var(--warn); background: #fef3f2; }
+  .copy {
+    margin-left: auto; border: 1px solid var(--line); background: #fff;
+    border-radius: 8px; padding: 5px 14px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .copy:hover { border-color: #c9ced6; }
+  .session { color: var(--muted); font-size: 12px; margin-top: 12px; text-align: right; }
+  .gate {
+    position: fixed; inset: 0; background: rgba(16, 24, 40, .45);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .gate[hidden] { display: none; }
+  .gate-box {
+    background: var(--card); border-radius: 16px; padding: 26px;
+    width: min(420px, 100%); box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+  }
+  .gate-box h2 { margin: 0 0 14px; font-size: 18px; }
+  .gate-box input { width: 100%; }
+  .gate-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .gate-err { color: var(--warn); font-size: 12px; flex: 1; }
+  .gate-box button {
+    border: 0; border-radius: 10px; padding: 10px 22px; font: inherit; font-weight: 600;
+    color: var(--accent-ink); background: var(--accent); cursor: pointer;
+  }
+  @media (max-width: 640px) {
+    main { padding: 12px 12px 32px; }
+    .langs { grid-template-columns: 1fr auto 1fr; }
+    .go { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">假发客服翻译<span>腾讯 Hy-MT3</span></div>
+  <div>
+    <button id="change-key">换口令</button>
+    <a href="/docs" target="_blank" rel="noreferrer">接口文档</a>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="langs">
+      <label class="field"><span>源语言</span><select id="source"></select></label>
+      <button id="swap" class="swap" title="交换语种" aria-label="交换语种">⇄</button>
+      <label class="field"><span>目标语言</span><select id="target"></select></label>
+    </div>
+    <textarea id="text" maxlength="1500" placeholder="粘贴要翻译的内容"></textarea>
+    <div class="actions">
+      <span id="count" class="count">0 / 1500</span>
+      <button id="go" class="go">翻译</button>
+    </div>
+  </section>
+
+  <article class="card">
+    <div class="out empty" id="out">译文会显示在这里</div>
+    <div class="foot">
+      <span class="pill" id="say">—</span>
+      <span class="pill" id="cost">—</span>
+      <span class="pill" id="ms">—</span>
+      <button class="copy" id="copy">复制</button>
+    </div>
+  </article>
+  <p class="session" id="session" hidden></p>
+</main>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-box" id="gate-form">
+    <h2>输入口令</h2>
+    <input id="key-input" type="password" placeholder="X-API-Key" autocomplete="off">
+    <div class="gate-row"><span class="gate-err" id="gate-err"></span><button type="submit">进入</button></div>
+  </form>
+</div>
+
+<script>
+(function () {
+  var sourceEl = document.getElementById('source');
+  var targetEl = document.getElementById('target');
+  var textEl = document.getElementById('text');
+  var goEl = document.getElementById('go');
+  var countEl = document.getElementById('count');
+  var swapEl = document.getElementById('swap');
+  var outEl = document.getElementById('out');
+  var sayEl = document.getElementById('say');
+  var costEl = document.getElementById('cost');
+  var msEl = document.getElementById('ms');
+  var copyEl = document.getElementById('copy');
+  var sessionEl = document.getElementById('session');
+
+  var KEY_STORAGE = 'wig_demo_key';
+  var gate = document.getElementById('gate');
+  var gateForm = document.getElementById('gate-form');
+  var keyInput = document.getElementById('key-input');
+  var gateErr = document.getElementById('gate-err');
+  var stats = { runs: 0, cost: 0, ms: 0 };
+
+  function getKey() { try { return localStorage.getItem(KEY_STORAGE) || ''; } catch (e) { return ''; } }
+  function setKey(v) { try { localStorage.setItem(KEY_STORAGE, v); } catch (e) { /* ignore */ } }
+  function clearKey() { try { localStorage.removeItem(KEY_STORAGE); } catch (e) { /* ignore */ } }
+  function showGate(msg) { gateErr.textContent = msg || ''; gate.hidden = false; keyInput.focus(); }
+  function hideGate() { gate.hidden = true; }
+
+  function headers() {
+    var h = { 'Content-Type': 'application/json' };
+    var key = getKey();
+    if (key) h['X-API-Key'] = key;
+    return h;
+  }
+
+  function handleError(status, body) {
+    if (status === 401) { clearKey(); showGate('口令不对，重新输一次。'); return; }
+    var detail = (body && (body.detail || body.error)) || '翻译失败，请稍后再试。';
+    outEl.textContent = detail;
+    outEl.classList.add('empty');
+  }
+
+  function loadLanguages() {
+    return fetch('/v1/compare/languages')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var langs = data.languages || {};
+        var codes = Object.keys(langs);
+        codes.forEach(function (code) {
+          sourceEl.add(new Option(langs[code], code));
+          targetEl.add(new Option(langs[code], code));
+        });
+        var zh = codes.indexOf('zh-CN');
+        var fallback = codes.filter(function (c) { return c !== 'zh-CN'; });
+        sourceEl.value = zh >= 0 ? 'zh-CN' : codes[0];
+        targetEl.value = fallback.indexOf('en') >= 0 ? 'en' : (fallback[0] || codes[0]);
+      });
+  }
+
+  function translate() {
+    var text = textEl.value.trim();
+    if (!text) return;
+    goEl.disabled = true;
+    outEl.textContent = '翻译中…';
+    outEl.classList.add('empty');
+    fetch('/v1/quick', {
+      method: 'POST',
+      headers: headers(),
+      body: JSON.stringify({
+        text: text,
+        source_language: sourceEl.value,
+        target_language: targetEl.value
+      })
+    }).then(function (res) {
+      return res.json().then(function (body) { return { ok: res.ok, status: res.status, body: body }; });
+    }).then(function (r) {
+      if (!r.ok || !r.body.ok) { handleError(r.status, r.body || {}); return; }
+      var data = r.body;
+      outEl.textContent = data.text;
+      outEl.classList.remove('empty');
+      msEl.textContent = data.latency_ms + ' ms';
+      costEl.textContent = '¥' + (data.cost_cny || 0).toFixed(4);
+      var passed = data.review_passed !== false;
+      sayEl.textContent = passed ? 'review 通过' : 'review 有 ' + (data.review_issues || 0) + ' 条问题';
+      sayEl.className = 'pill ' + (passed ? 'ok' : 'bad');
+      stats.runs += 1;
+      stats.cost += data.cost_cny || 0;
+      stats.ms += data.latency_ms || 0;
+      sessionEl.hidden = false;
+      sessionEl.textContent = '已翻 ' + stats.runs + ' 次 · 合计 ¥' + stats.cost.toFixed(4) +
+        ' · 平均 ' + Math.round(stats.ms / stats.runs) + ' ms';
+    }).catch(function () {
+      outEl.textContent = '网络错误，重试一下。';
+      outEl.classList.add('empty');
+    }).then(function () { goEl.disabled = false; });
+  }
+
+  textEl.addEventListener('input', function () {
+    countEl.textContent = textEl.value.length + ' / 1500';
+  });
+  goEl.addEventListener('click', translate);
+  textEl.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') translate();
+  });
+  swapEl.addEventListener('click', function () {
+    var s = sourceEl.value; sourceEl.value = targetEl.value; targetEl.value = s;
+  });
+  copyEl.addEventListener('click', function () {
+    var txt = outEl.textContent || '';
+    if (!txt || outEl.classList.contains('empty')) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    copyEl.textContent = '已复制';
+    setTimeout(function () { copyEl.textContent = '复制'; }, 1200);
+  });
+  document.getElementById('change-key').addEventListener('click', function () { clearKey(); showGate(''); });
+
+  gateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var key = keyInput.value.trim();
+    if (!key) return;
+    setKey(key);
+    fetch('/v1/compare/auth', { headers: headers() }).then(function (res) {
+      if (res.ok) { hideGate(); keyInput.value = ''; } else { clearKey(); showGate('口令不对，重新输一次。'); }
+    }).catch(function () { showGate('连不上服务，稍后再试。'); });
+  });
+
+  loadLanguages().then(function () {
+    if (!getKey()) showGate('');
+  });
+})();
+</script>
+</body>
+</html>

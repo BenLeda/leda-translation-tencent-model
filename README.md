@@ -55,7 +55,7 @@ ssh -p 50999 ubuntu@104.223.73.3
 cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 ```
 
-页面就一件事：选好源语言和目标语言，粘一句话，点翻译。主卡是腾讯 Hy-MT3 的译文，右上是耗时，底部是花费（按 token 折算）和 review 结果。阿里那条默认收在下面「对照」里，要比的时候展开，两条链路同一次请求同时跑完。页面下方一行累计：翻了几次、合计多少钱、平均多久。
+页面就一件事：选好源语言和目标语言，粘一句话，点翻译，出译文、耗时、花费（按 token 折算）和 review 结果。页面只跑腾讯一条链路，不陪着对照链路付钱和等待。横评接口 `/v1/compare` 还在，给内部比引擎用，页面不调它。页面下方一行累计：翻了几次、合计多少钱、平均多久。
 
 语气不用选。页面按原文自动判断：出现「抱歉 / 延误 / 退款 / 补发 / 破损」这类词按致歉处理，出现「单价 / 报价 / 库存 / 起订量 / 交期」按直接处理，其余按常规商务。两条链路用同一个判断结果，对比才公平。
 
@@ -67,10 +67,11 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 词库是脚本拼出来的，重建完跑 `scripts/clean_glossary.py` 洗一遍：去掉混进来的批注标记、串进译文的中文，顺带生成 [docs/glossary-review.md](docs/glossary-review.md)（西语漏翻、同一个中文多条待拍板）。一条中文写成「掉发 / 脱发」这种合并格子时，两个说法各自都能锁到；同一个中文有多条时，格子正好等于那个词的优先。体检用 `scripts/audit_glossary.py`，想看某句话锁了哪些词用 `scripts/check_locks.py`。
 
-接口三个：
+接口四个：
 
 - `GET /v1/compare/languages`：页面下拉框的数据源
 - `GET /v1/compare/auth`：只校验口令，不调模型，页面用它做输错提示
+- `POST /v1/quick`：页面用，只跑生产链路，返回译文、耗时、花费、命中术语和 review
 - `POST /v1/compare`：`{text, source_language, target_language}`，返回两条链路各自的译文、耗时、花费、review 结果、失败原因
 
 三个接口里除语种清单外都要带 `X-API-Key`，没配 `API_KEY` 时服务端会放行（只适合本机调试）。频控还在：每 IP 每小时 60 次、单条 1500 字。现在跑在 HTTP 上，口令是明文传输的，只适合内部小范围用；要给外部客户用，先上域名和 HTTPS。
