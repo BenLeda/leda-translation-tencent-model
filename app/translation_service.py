@@ -14,7 +14,7 @@ from app.text_protector import (
     text_contains_term,
     tighten_cjk_spacing,
 )
-from app.unit_normalizer import normalize_units, quantity_terms
+from app.unit_normalizer import normalize_units, quantity_terms, strip_duplicate_quantifier
 from app.translation_provider import (
     ProviderError,
     ProviderTranslationRequest,
@@ -137,6 +137,14 @@ class TranslationService:
         terms = quantity_terms(text, target_language) + self.glossary.find_terms(
             text, detected, target_language
         )
+        # 词库里「中密 = mitteldicht (140%)」，原文又写了 140%，别译成两遍。
+        terms = [
+            {
+                **term,
+                "translation": strip_duplicate_quantifier(text, term.get("translation", "")),
+            }
+            for term in terms
+        ]
         exact = self.glossary.exact_translation(text, detected, target_language)
         if exact:
             # A dictionary hit is already the approved wording; polishing or
