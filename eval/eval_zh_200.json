@@ -178,9 +178,9 @@
       "expected_terms": [
         {
           "source": "手绑发帘",
-          "translation": "Cortina cosida a mano",
+          "translation": "Cortina anudada a mano",
           "variants": [
-            "Cortina cosida a mano"
+            "Cortina anudada a mano"
           ]
         }
       ],
@@ -1758,9 +1758,9 @@
       "expected_terms": [
         {
           "source": "单丝顶",
-          "translation": "Mono-Top / Monofilament-Oberkopf",
+          "translation": "Monofilament-Top",
           "variants": [
-            "Mono-Top / Monofilament-Oberkopf"
+            "Monofilament-Top"
           ]
         }
       ],

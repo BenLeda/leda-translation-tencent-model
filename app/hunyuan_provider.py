@@ -23,12 +23,42 @@ _LANGUAGE_NAMES = {
 
 # 德语词库里存的是词典形（Freier Scheitel）。照着抄进 "der ..." 后面就是
 # 语法错误，必须让模型按冠词和格变形容词词尾。
+# 术语库里存的是词典形，塞进句子必须按目标语言改形态。这些是审出来的
+# 高频错法，逐条写死比让模型自由发挥可靠。
 _LANGUAGE_NOTES = {
     "de": (
-        "German grammar: approved values are dictionary forms with strong "
-        "endings. Decline them to fit the article and case - der freie Scheitel, "
-        "ein freier Scheitel, des freien Scheitels - otherwise the sentence reads "
-        "as a grammar error."
+        "German grammar:\n"
+        "- An approved value that starts with an adjective is a dictionary form. "
+        "Lowercase that adjective and give it the ending the article and case "
+        "require: der freie Scheitel, für den tiefen Scheitel, "
+        "aus hitzebeständiger Faser, diese eingenähte Tresse. Keep the words of "
+        "that value as they are: change only the ending and the capitalisation, "
+        "never reword it.\n"
+        "- A compound noun takes the gender of its last element: "
+        "das After-Sales-Protokoll, die Haarpflege.\n"
+        "- After \"bei den anderen\" the noun is plural dative: "
+        "bei den anderen Farben.\n"
+        "- Subject and verb agree: die Mindestbestellmenge ist 200 Stück."
+    ),
+    "es": (
+        "Spanish grammar:\n"
+        "- Never put the object in front of the verb: write \"Ahora tenemos esta "
+        "cortina en stock\", never \"Esta cortina ahora tenemos stock\".\n"
+        "- Write a unit once: \"20 piezas\", never \"20 piezas unidades\".\n"
+        "- \"the X you reported\" is \"el X que nos comentó\", never \"el X de sus "
+        "comentarios\".\n"
+        "- Determiner, noun and adjective agree in number and gender: "
+        "los demás colores, el frontal de encaje."
+    ),
+    "en": (
+        "English:\n"
+        "- Minimum order: \"starting at 100 pieces of <product>\" or \"MOQ 100 "
+        "pieces\". Never put the product between \"starting at\" and the "
+        "quantity.\n"
+        "- \"Custom-made\" is an adjective: custom-made wigs, custom-made orders. "
+        "Never use it as a noun.\n"
+        "- Nationality adjectives are capitalised: Indian, Korean, Brazilian.\n"
+        "- Write \"the X you reported\", not \"your feedback for the X has an issue\"."
     ),
 }
 
@@ -52,6 +82,8 @@ _TONE_RULES = {
 SYSTEM_PROMPT = """You are a customer-service translator for a wig and hair-product export company.
 
 Translate the message into {target}. Write it the way a native {target} service agent would send it: natural, concise, business-appropriate.
+
+{notes}
 
 Hard rules:
 - Keep every number, price, size, SKU, link, email, placeholder like [T0] and product code exactly as written.
@@ -132,10 +164,10 @@ class HunyuanTranslationProvider:
         tone = _TONE_RULES.get(request.tone, _TONE_RULES["neutral-business"])
 
         example = _ORDER_EXAMPLES.get(request.target_language, _ORDER_EXAMPLES["en"])
-        system = SYSTEM_PROMPT.format(target=target, example=example, tone=tone)
-        note = _LANGUAGE_NOTES.get(request.target_language)
-        if note:
-            system += "\n\n" + note
+        note = _LANGUAGE_NOTES.get(request.target_language, "")
+        system = SYSTEM_PROMPT.format(
+            target=target, example=example, tone=tone, notes=note
+        )
         terms = [t for t in request.glossary_terms if t.get("translation")]
         if terms:
             lines = "\n".join(

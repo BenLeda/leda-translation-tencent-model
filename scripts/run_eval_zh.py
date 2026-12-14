@@ -83,6 +83,7 @@ async def run(cases: list[dict]) -> dict:
             term_total += len(case.get("expected_terms") or [])
             keep_total += len(case.get("must_keep") or [])
             needs_human += 1
+            latencies.append(elapsed)
             if index % 25 == 0:
                 print(f"  ...{index}/{len(cases)}", flush=True)
             continue
@@ -125,6 +126,7 @@ async def run(cases: list[dict]) -> dict:
 
     latencies.sort()
     count = len(rows)
+    timed = len(latencies)
     summary = {
         "cases": count,
         "term_hit_rate": _percent(term_hit, term_total),
@@ -133,8 +135,8 @@ async def run(cases: list[dict]) -> dict:
         "entities_total": keep_total,
         "review_pass_rate": _percent(passed, count),
         "needs_human": needs_human,
-        "p50_ms": int(latencies[count // 2] * 1000) if count else 0,
-        "p90_ms": int(latencies[min(count - 1, int(count * 0.9))] * 1000) if count else 0,
+        "p50_ms": int(latencies[timed // 2] * 1000) if timed else 0,
+        "p90_ms": int(latencies[min(timed - 1, int(timed * 0.9))] * 1000) if timed else 0,
     }
     return {"summary": summary, "rows": rows}
 

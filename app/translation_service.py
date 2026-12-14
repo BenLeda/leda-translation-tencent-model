@@ -5,8 +5,14 @@ from dataclasses import dataclass, field
 from app.glossary_service import GlossaryService
 from app.language_detector import LanguageDetector
 from app.polish_agent import DEFAULT_TONE, PolishAgent
+from app.post_edit import collapse_stacked_values, tidy_german, tidy_spanish
 from app.review_agent import ReviewAgent
-from app.term_forms import is_fixed, term_present
+from app.term_forms import (
+    is_fixed,
+    lowercase_german_adjectives,
+    needs_free_inflection,
+    term_present,
+)
 from app.text_protector import (
     ProtectedText,
     collapse_repeated_values,
@@ -175,7 +181,9 @@ class TranslationService:
         ]
         if locked_terms or len(applicable_terms) != len(remaining_terms):
             terms = locked_terms + applicable_terms
-        protected_terms = self._protect_terms(applicable_terms, protected)
+        protected_terms = self._protect_terms(
+            applicable_terms, protected, target_language
+        )
         # 硬锁的术语也要告诉模型：占位符里装的是名词还是型号、能不能变形。
         # 不给这份对照，模型只能把 [G2] 当哑变量塞进句子，语法一定是坏的
         # （「Encaje malla frontal densidad media-alta Línea de implantación」）。
@@ -338,6 +346,12 @@ class TranslationService:
             raise TranslationServiceError(exc.code, exc.message, exc.status_code) from exc
 
         restored, missing = protected.restore(translated)
+        # 模型偶尔把术语拆成两个占位符或自己写一遍，还原后成了
+        # "Flat-Tip-Extensions-Flat-Tip-Extensions"。
+        restored = collapse_stacked_values(
+            restored,
+            [str(term.get("translation")) for term in provider_terms],
+        )
         restored = collapse_repeated_values(
             restored,
             [
@@ -356,6 +370,18 @@ class TranslationService:
             ],
             target_language,
         )
+        if target_language == "de":
+            restored = lowercase_german_adjectives(
+                restored,
+                [
+                    str(term.get("translation"))
+                    for term in provider_terms
+                    if str(term.get("source", "")).startswith("[G")
+                ],
+            )
+            restored = tidy_german(restored)
+        if target_language == "es":
+            restored = tidy_spanish(restored)
         if missing:
             # 模型有时不写占位符，而是自己把术语译对了（「de encaje」而不是
             # 「de [G2]」）。那不该算丢锁，否则会白重译一遍。
@@ -417,18 +443,25 @@ class TranslationService:
         return restored
 
     @staticmethod
-    def _protect_terms(terms: list[dict], protected: ProtectedText) -> list[dict]:
-        return [
-            {
-                "source": protected.apply_to_glossary_value(term["source"]),
-                # 词库里「库存 / 现货」这种备选写法只能给模型第一段，
-                # 否则它会照抄整串，把斜杠带进客户看的句子里。
-                "translation": protected.apply_to_glossary_value(
-                    primary_variant(term["translation"])
-                ),
-            }
-            for term in terms
-        ]
+    def _protect_terms(
+        terms: list[dict], protected: ProtectedText, target_language: str = ""
+    ) -> list[dict]:
+        protected_terms: list[dict] = []
+        for term in terms:
+            # 词库里「库存 / 现货」这种备选写法只能给模型第一段，
+            # 否则它会照抄整串，把斜杠带进客户看的句子里。
+            value = primary_variant(term["translation"])
+            # 德语的形容词要小写，词库存的是词典形（Eingenähte Tresse）。
+            # 把大写塞给模型，它照抄出来就是 "Diese Eingenähte Tresse"。
+            if needs_free_inflection(value, target_language):
+                value = value[:1].lower() + value[1:]
+            protected_terms.append(
+                {
+                    "source": protected.apply_to_glossary_value(term["source"]),
+                    "translation": protected.apply_to_glossary_value(value),
+                }
+            )
+        return protected_terms
 
     @staticmethod
     def _locked_prompt_terms(locked_terms: list[dict]) -> list[dict]:

@@ -8403,12 +8403,12 @@
     "status": "ready",
     "zh-CN": "手绑发帘",
     "en": "Hand-tied Weft",
-    "es": "Cortina cosida a mano",
+    "es": "Cortina anudada a mano",
     "variants": [
       {
         "zh-CN": "手绑发帘",
         "en": "Hand-tied Weft",
-        "es": "Cortina cosida a mano",
+        "es": "Cortina anudada a mano",
         "category": "产品类型",
         "source": {
           "file": "Hair Industry Knowledge.md",
@@ -12251,28 +12251,6 @@
       }
     ],
     "de": "Mono-Part / Monofilament-Scheitel",
-    "de_source": "machine"
-  },
-  {
-    "key": "mono top / monofilament top",
-    "status": "ready",
-    "zh-CN": "单丝顶",
-    "en": "Mono Top / Monofilament Top",
-    "es": "Top de monofilamento",
-    "variants": [
-      {
-        "zh-CN": "单丝顶",
-        "en": "Mono Top / Monofilament Top",
-        "es": "Top de monofilamento",
-        "category": "基底类型及构造 (Base Types)",
-        "source": {
-          "file": "Hair Industry Knowledge.md",
-          "line": 341,
-          "section": "table-2"
-        }
-      }
-    ],
-    "de": "Mono-Top / Monofilament-Oberkopf",
     "de_source": "machine"
   },
   {

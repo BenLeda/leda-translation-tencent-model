@@ -83,7 +83,7 @@ def test_chinese_alternates_without_spaces_still_split(tmp_path):
 
 def test_shipped_glossary_has_no_leaked_markers_and_locks_cleanly():
     entries = json.loads(GLOSSARY.read_text(encoding="utf-8"))
-    assert len(entries) == 983
+    assert len(entries) == 982
     for entry in entries:
         for language in ("zh-CN", "en", "es", "de"):
             value = entry.get(language) or ""

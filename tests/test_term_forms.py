@@ -1,5 +1,41 @@
 from app.review_agent import ReviewAgent
-from app.term_forms import head_word, is_fixed, term_present
+from app.term_forms import (
+    head_word,
+    is_fixed,
+    lowercase_german_adjectives,
+    needs_free_inflection,
+    term_present,
+)
+
+
+def test_german_adjective_after_a_determiner_gets_lowercased():
+    assert (
+        lowercase_german_adjectives(
+            "Diese Eingenähte Tresse ist weich.", ["Eingenähte Tresse"]
+        )
+        == "Diese eingenähte Tresse ist weich."
+    )
+    # 句首不动，名词大写也不动
+    assert (
+        lowercase_german_adjectives(
+            "Eingenähte Tresse ist weich.", ["Eingenähte Tresse"]
+        )
+        == "Eingenähte Tresse ist weich."
+    )
+    assert (
+        lowercase_german_adjectives("Lagerbestand ist knapp.", ["Lagerbestand"])
+        == "Lagerbestand ist knapp."
+    )
+
+
+def test_german_adjective_terms_are_never_hard_locked():
+    # 词库给的是词典形，句子里的词尾得由模型按冠词变，锁死就会写出病句。
+    assert needs_free_inflection("Handgeknüpfter Topper", "de") is True
+    assert needs_free_inflection("Freier Scheitel", "de") is True
+    assert needs_free_inflection("Klassische Montur / traditionelle Montur", "de") is True
+    assert needs_free_inflection("Lagerbestand", "de") is False
+    assert needs_free_inflection("13x4", "de") is False
+    assert needs_free_inflection("Freier Scheitel", "es") is False
 
 
 def test_codes_and_money_never_inflect():

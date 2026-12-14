@@ -164,3 +164,103 @@ def term_present(value: str, translated: str, fixed: bool) -> bool:
         if content and all(_token_present(token, hay) for token in content):
             return True
     return False
+
+
+_ADJECTIVE_ENDING = re.compile(r"(?:er|es|em|en|e)$")
+
+
+def needs_free_inflection(value: str, language: str) -> bool:
+    """德语形容词开头的术语不能硬锁。
+
+    词库里存的是词典形（Freier Scheitel、Handgeknüpfter Topper），一旦换成
+    占位符、译完再原样贴回去，句子里就固定成了错的词尾：der Handgeknüpfter
+    Topper。这种词交给模型按冠词和格自己变，只当提示词给规范译法。
+    """
+    if language != "de":
+        return False
+    tokens = [token for token in (value or "").split() if token]
+    if len(tokens) < 2:
+        return False
+    head, second = tokens[0], tokens[1]
+    if _CODE_HINT.search(value or ""):
+        return False
+    return (
+        head[:1].isupper()
+        and second[:1].isupper()
+        and _ADJECTIVE_ENDING.search(head) is not None
+    )
+
+
+_GERMAN_DETERMINERS = {
+    "der", "die", "das", "den", "dem", "des", "ein", "eine",
+    "einer", "einem", "einen", "eines", "beim", "im", "vom",
+    "zum", "zur", "am", "mit", "aus", "für", "von", "bei",
+    "auf", "in", "an", "um",
+    # 指示冠词和物主冠词后面同样是弱变化，形容词一样小写。
+    "diese", "dieser", "dieses", "diesen", "diesem",
+    "jede", "jeder", "jedes", "jeden", "jedem",
+    "keine", "keiner", "keines", "keinen", "keinem",
+    "unsere", "unserer", "unseres", "unseren", "unserem",
+    "ihre", "ihrer", "ihres", "ihren", "ihrem",
+    "meine", "meiner", "meines", "meinen", "meinem",
+}
+
+
+# 名词的性看词尾：Tresse、Kappe、Perücke 这类以 -e 结尾的是阴性。
+_FEMININE_ENDINGS = ("e", "ung", "heit", "keit", "schaft", "ion", "tät", "ik", "ie")
+# 这些冠词后面一定是 -en。
+_FORCED_EN = {"den", "dem", "des", "einen", "einem", "einer"}
+# 介词后面要看名词的性，这里只保证小写，不动词尾。
+_DATIVE_PREPOSITIONS = {
+    "beim", "im", "vom", "zum", "zur", "am", "mit", "aus", "für",
+    "von", "bei", "auf", "in", "an", "um",
+}
+
+
+def lowercase_german_adjectives(text: str, values) -> str:
+    """der Freie Scheitel -> der freie Scheitel。
+
+    词库给的是词典形，首字母大写是按词条写的。落到德语句子里，冠词后面的
+    形容词要小写并按格变词尾：den Handgeknüpfte Topper -> den
+    handgeknüpften Topper。
+    """
+    result = text
+    for value in values:
+        value = (value or "").strip()
+        if not needs_free_inflection(value, "de"):
+            continue
+        tokens = value.split()
+        head, rest = tokens[0], " ".join(tokens[1:])
+        stem = _ADJECTIVE_ENDING.sub("", head) or head
+        noun = tokens[-1].lower()
+        feminine = any(noun.endswith(ending) for ending in _FEMININE_ENDINGS)
+        pattern = re.compile(
+            r"(?<![\wÄÖÜäöüß])"
+            + re.escape(stem)
+            + r"(er|en|em|es|e)?(\s+"
+            + re.escape(rest)
+            + r")(?![\wÄÖÜäöüß])"
+        )
+        pieces: list[str] = []
+        last = 0
+        for match in pattern.finditer(result):
+            before = result[: match.start()].rstrip()
+            words = before.split()
+            previous = words[-1].lower() if words else ""
+            if not before or before[-1] in ".:!?;" or previous not in _GERMAN_DETERMINERS:
+                continue
+            if previous in _FORCED_EN or (previous == "der" and feminine):
+                ending = "en"
+            elif previous in _DATIVE_PREPOSITIONS:
+                ending = match.group(1) or ""
+            else:
+                ending = "e"
+            word = stem + ending
+            replacement = word[:1].lower() + word[1:] + match.group(2)
+            pieces.append(result[last : match.start()])
+            pieces.append(replacement)
+            last = match.end()
+        if pieces:
+            pieces.append(result[last:])
+            result = "".join(pieces)
+    return result
