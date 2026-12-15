@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "假发客服翻译（WhatsApp Web）",
+  "version": "1.0.0",
+  "description": "在 WhatsApp Web 里把中文客服回复翻译成英/西/德，并回传实际发送文本与反馈。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://104.223.73.3.sslip.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

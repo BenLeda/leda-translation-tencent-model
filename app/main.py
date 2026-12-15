@@ -13,14 +13,27 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from app.aliyun_mt import AliyunMTProvider
 from app.compare_service import CompareService
 from app.config import settings
+from app.feedback_store import FeedbackStore
 from app.glossary_service import GlossaryService
 from app.hunyuan_provider import HUNYUAN_BASE_URL, HunyuanTranslationProvider
 from app.language_detector import LanguageDetector
-from app.llm_client import OpenAICompatibleChatClient, build_chat_client
+from app.llm_client import (
+    OpenAICompatibleChatClient,
+    build_chat_client,
+    read_usage,
+    reset_usage,
+)
 from app.polish_agent import PolishAgent
 from app.protected_entities import load_protected_names
 from app.review_agent import ReviewAgent
-from app.schemas import CompareRequest, HealthResponse, TranslateRequest, TranslateResponse
+from app.schemas import (
+    CompareRequest,
+    FeedbackRequest,
+    HealthResponse,
+    SentRequest,
+    TranslateRequest,
+    TranslateResponse,
+)
 from app.translation_service import TranslationService, TranslationServiceError
 from app.translation_provider import build_translation_provider
 
@@ -55,6 +68,7 @@ translation_service = TranslationService(
     reviewer=review_agent,
     protected_names=load_protected_names(settings.protected_entities_path),
 )
+feedback_store = FeedbackStore(settings.feedback_db_path)
 
 
 def _build_compare_service() -> CompareService:
@@ -175,6 +189,15 @@ async def require_api_key(
     raise TranslationServiceError("invalid_api_key", "API Key 无效。", 401)
 
 
+async def require_feedback_admin(request: Request) -> None:
+    """反馈明细含原文和客户信息，只给管理员账号看。"""
+    if not settings.api_keys:
+        return
+    caller = _caller(request)
+    if caller not in settings.feedback_admin_callers:
+        raise TranslationServiceError("forbidden", "当前 API Key 无权查看反馈明细。", 403)
+
+
 @app.exception_handler(TranslationServiceError)
 async def translation_error_handler(request: Request, exc: TranslationServiceError):
     return JSONResponse(
@@ -223,6 +246,21 @@ async def health() -> HealthResponse:
     )
 
 
+def _caller(request: Request) -> str:
+    return str(getattr(request.state, "caller", "") or "")
+
+
+def _request_id(request: Request) -> str:
+    return str(getattr(request.state, "request_id", "") or uuid.uuid4())
+
+
+def _estimate_cost_cny(tokens_in: int, tokens_out: int) -> float:
+    """腾讯混元按 token 计费：输入 ¥0.5/百万、输出 ¥2/百万。"""
+    if settings.translation_provider == "hunyuan":
+        return round(tokens_in * 0.5 / 1_000_000 + tokens_out * 2.0 / 1_000_000, 6)
+    return 0.0
+
+
 @app.post(
     "/v1/translate",
     response_model=TranslateResponse,
@@ -233,15 +271,38 @@ async def health() -> HealthResponse:
     response_model=TranslateResponse,
     dependencies=[Depends(require_api_key)],
 )
-async def translate(payload: TranslateRequest) -> TranslateResponse:
+async def translate(payload: TranslateRequest, request: Request) -> TranslateResponse:
     if len(payload.text) > settings.max_text_length:
         raise TranslationServiceError("text_too_long", "文本超过长度限制。", 413)
+    started = time.perf_counter()
+    reset_usage()
     result = await translation_service.translate(
         payload.text,
         payload.source_language,
         payload.target_language,
         tone=payload.tone,
         scene=payload.scene,
+    )
+    latency_ms = int((time.perf_counter() - started) * 1000)
+    usage = read_usage()
+    feedback_store.record_translation(
+        request_id=_request_id(request),
+        caller=_caller(request),
+        endpoint=request.url.path,
+        source_language=payload.source_language,
+        target_language=payload.target_language,
+        source_text=payload.text,
+        translated_text=result.translation,
+        detected_language=result.detected_language,
+        glossary_terms=result.glossary_terms,
+        warnings=result.warnings,
+        review=result.review,
+        needs_human=result.needs_human,
+        model=settings.translation_model,
+        latency_ms=latency_ms,
+        cost_cny=_estimate_cost_cny(usage["in"], usage["out"]),
+        tokens_in=usage["in"],
+        tokens_out=usage["out"],
     )
     return TranslateResponse(
         translation=result.translation,
@@ -306,7 +367,76 @@ async def quick_translate(payload: CompareRequest, request: Request) -> JSONResp
     result = await compare_service.translate_one(
         payload.text, payload.source_language, payload.target_language, payload.tone
     )
+    feedback_store.record_translation(
+        request_id=_request_id(request),
+        caller=_caller(request),
+        endpoint="/v1/quick",
+        source_language=payload.source_language,
+        target_language=payload.target_language,
+        source_text=payload.text,
+        translated_text=result.text,
+        detected_language=result.detected_language,
+        glossary_terms=result.terms,
+        review_passed=result.review_passed,
+        review_issues=result.review_issues,
+        needs_human=not result.review_passed,
+        model=settings.translation_model,
+        latency_ms=result.latency_ms,
+        cost_cny=result.cost_cny,
+        tokens_in=result.tokens_in,
+        tokens_out=result.tokens_out,
+    )
     return JSONResponse(content=result.as_dict())
+
+
+@app.post("/v1/feedback", dependencies=[Depends(require_api_key)])
+async def submit_feedback(payload: FeedbackRequest, request: Request) -> dict:
+    """运营在扩展里点的 👍/👎 与原因标签。"""
+    feedback_store.record_feedback(
+        request_id=payload.request_id,
+        verdict=payload.verdict,
+        reasons=payload.reasons,
+        comment=payload.comment,
+        corrected_text=payload.corrected_text,
+        caller=_caller(request),
+    )
+    return {"ok": True, "request_id": payload.request_id}
+
+
+@app.post("/v1/sent", dependencies=[Depends(require_api_key)])
+async def submit_sent(payload: SentRequest, request: Request) -> dict:
+    """扩展从聊天窗口抓到的实际发送文本，和模型输出比对是否被改过。"""
+    outcome = feedback_store.record_sent(
+        request_id=payload.request_id,
+        sent_text=payload.sent_text,
+        caller=_caller(request),
+    )
+    return {"ok": True, **outcome}
+
+
+@app.get(
+    "/v1/feedback/stats",
+    dependencies=[Depends(require_api_key), Depends(require_feedback_admin)],
+)
+async def feedback_stats(days: int = 7) -> dict:
+    return feedback_store.stats(days)
+
+
+@app.get(
+    "/v1/feedback/items",
+    dependencies=[Depends(require_api_key), Depends(require_feedback_admin)],
+)
+async def feedback_items(
+    limit: int = 50,
+    verdict: str | None = None,
+    only_edited: bool = False,
+) -> dict:
+    if verdict not in (None, "", "good", "bad"):
+        raise TranslationServiceError("invalid_request", "verdict 只能是 good 或 bad。", 422)
+    items = feedback_store.recent(
+        limit=limit, verdict=verdict or None, only_edited=only_edited
+    )
+    return {"items": items, "count": len(items)}
 
 
 @app.post("/v1/compare", dependencies=[Depends(require_api_key)])

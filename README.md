@@ -76,7 +76,20 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 - `POST /v1/quick`：页面用，只跑生产链路，返回译文、耗时、花费、命中术语和 review
 - `POST /v1/compare`：`{text, source_language, target_language}`，返回两条链路各自的译文、耗时、花费、review 结果、失败原因
 
-三个接口里除语种清单外都要带 `X-API-Key`，没配 `API_KEY` 时服务端会放行（只适合本机调试）。频控还在：每 IP 每小时 60 次、单条 1500 字。现在跑在 HTTP 上，口令是明文传输的，只适合内部小范围用；要给外部客户用，先上域名和 HTTPS。
+三个接口里除语种清单外都要带 `X-API-Key`，没配 `API_KEYS` / `API_KEY` 时服务端会放行（只适合本机调试）。频控还在：每 IP 每小时 60 次、单条 1500 字。线上入口请用前述 HTTPS 地址，HTTP 只留给旧链接。
+
+## 运营翻译日志与反馈（2026-12-14）
+
+运营用 Chrome / Edge 的 WhatsApp Web 扩展在聊天页面直接翻译、插入输入框，并把结果回传服务器。安装和使用见 [`extension/README.md`](extension/README.md)。
+
+服务端把 `POST /v1/translate`、`POST /v1/agent/translate`、`POST /v1/quick` 的原文、译文、命中术语、review 结果、耗时、费用和调用人写入 SQLite（默认 `data/feedback.db`，可用 `FEEDBACK_DB_PATH` 指定）。数据库不进仓库。
+
+- `POST /v1/feedback`：写入 `request_id`、`good/bad`、原因标签、备注和改正文本。
+- `POST /v1/sent`：写入扩展抓到的实际发送文本，与模型译文比对后标记是否改过。
+- `GET /v1/feedback/stats?days=7`：汇总翻译量、发送量、改动率、反馈和原因分布。
+- `GET /v1/feedback/items?limit=50&verdict=bad&only_edited=true`：查看最近明细，只有 `FEEDBACK_ADMIN_CALLERS` 里的调用人能访问，避免运营账号看到其他人的客户信息。
+
+服务器启动脚本会把 `data/` 挂到容器的 `/data`，重建容器不会丢反馈。运营账号用 `API_KEYS=name:key,...` 按人签发；反馈查看权限用 `FEEDBACK_ADMIN_CALLERS=ben` 配置。
 
 ## 润色已移除
 

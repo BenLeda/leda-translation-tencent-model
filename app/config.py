@@ -80,6 +80,11 @@ def _parse_api_keys() -> dict[str, str]:
     return pairs
 
 
+def _parse_feedback_admins() -> frozenset[str]:
+    raw = os.getenv("FEEDBACK_ADMIN_CALLERS", "ben,admin")
+    return frozenset(item.strip() for item in re.split(r"[,;\n]", raw) if item.strip())
+
+
 @dataclass(frozen=True)
 class Settings:
     app_env: str = os.getenv("APP_ENV", "development")
@@ -144,6 +149,11 @@ class Settings:
     review_enabled: bool = _as_bool("REVIEW_ENABLED", True)
     review_length_min: float = _as_float("REVIEW_LENGTH_MIN", 0.40)
     review_length_max: float = _as_float("REVIEW_LENGTH_MAX", 2.50)
+    # 运营翻译与反馈落库（SQLite）。服务器上指向挂载卷，本地默认 data/feedback.db。
+    feedback_db_path: Path = PROJECT_ROOT / os.getenv(
+        "FEEDBACK_DB_PATH", "data/feedback.db"
+    )
+    feedback_admin_callers: frozenset[str] = field(default_factory=_parse_feedback_admins)
 
 
 settings = Settings()

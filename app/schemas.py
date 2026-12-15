@@ -5,8 +5,8 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 
-LanguageCode = Literal["zh-CN", "en", "es"]
-SourceLanguageCode = Literal["auto", "zh-CN", "en", "es"]
+LanguageCode = Literal["zh-CN", "en", "es", "de"]
+SourceLanguageCode = Literal["auto", "zh-CN", "en", "es", "de"]
 SceneCode = Literal["sales", "maintenance", "expansion"]
 ToneCode = Literal["direct", "neutral-business", "apologetic"]
 ReportedToneCode = Literal["plain", "direct", "neutral-business", "apologetic"]
@@ -83,4 +83,33 @@ class ErrorBody(BaseModel):
     code: str
     message: str
     request_id: str | None = None
+
+
+class FeedbackRequest(BaseModel):
+    """运营对某一条翻译的反馈（扩展里的 👍/👎 + 原因标签）。"""
+
+    request_id: str = Field(min_length=8, max_length=80)
+    verdict: Literal["good", "bad"]
+    reasons: list[str] = Field(default_factory=list)
+    comment: str = Field(default="", max_length=2000)
+    corrected_text: str = Field(default="", max_length=10000)
+
+    @field_validator("reasons")
+    @classmethod
+    def _clean_reasons(cls, value: list[str]) -> list[str]:
+        allowed = {"term", "tone", "meaning", "omission", "grammar", "other"}
+        cleaned: list[str] = []
+        for item in value or []:
+            code = str(item).strip().lower()
+            if code in allowed and code not in cleaned:
+                cleaned.append(code)
+        return cleaned
+
+
+class SentRequest(BaseModel):
+    """扩展从聊天窗口抓到的实际发送文本。"""
+
+    request_id: str = Field(min_length=8, max_length=80)
+    sent_text: str = Field(default="", max_length=20000)
+    edited: bool | None = None
 
