@@ -102,6 +102,8 @@ API_KEY=<给同事的访问口令>
 
 模型档位：`hy-mt3-pro` 旗舰、`hy-mt3-plus` 轻量、`hy-mt3-lite` 最便宜；上一代是 `hy-mt2-*`。老的 `hunyuan-translation` / `hunyuan-translation-lite` 接口 **2026-12-21 下线**，不要用。
 
+某一档的免费体验额度用完后会报 `402 / 401008`（服务未开按量后付费）。这时把 `TRANSLATION_MODEL` 换成 `hy-mt3-plus` 就能继续跑，代码不用改；要回到旗舰档，去 TokenHub 控制台给该服务开按量后付费。
+
 腾讯还有一条专用翻译接口 `/v1/api/translations`，和通用 `chat/completions` 的区别是：
 
 - 支持 `glossary_ids` 引用**持久化术语库**（通过「术语库管理」接口创建，最多 10 个库），术语不用再塞 prompt

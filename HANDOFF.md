@@ -1,0 +1,131 @@
+# HANDOFF — 假发客服翻译（腾讯 Hy-MT3 单链路）
+
+更新时间：2026-12-14 · 维护人：Ben（GitHub `BenLeda`）
+
+## 0. 三十秒看懂
+
+- 这是一条**中文 → 英/西/德**的客服话术翻译链路：术语占位符硬锁 → 腾讯 Hy-MT3 一次出译文 → 出稿后处理 → 规则 review（不调模型）。
+- 线上页面：<http://104.223.73.3:8080/>，接口文档：<http://104.223.73.3:8080/docs>，访问要口令（在服务器 `.env` 的 `API_KEY`，**仓库是公开的，口令不进库**）。
+- 代码仓库：<https://github.com/BenLeda/leda-translation-tencent-model>，分支 `main`。
+- **当前唯一阻塞**：`hy-mt3-pro` 的 TokenHub 免费体验额度已耗尽且未开按量后付费，返回 `HTTP 402 / 401008`；线上模型仍是 pro，所以页面现在点翻译会报 402。两条恢复路径见第 4 节。
+
+## 1. 链路与模块
+
+```
+中文原文
+  → text_protector：命中术语库的词换成占位符（只取主译法）
+  → hunyuan_provider：腾讯 Hy-MT3 /v1/chat/completions，带语种规则 prompt
+  → post_edit + term_forms：占位符还原、大小写、德语形容词词尾、西语语序、去重
+  → review_agent：纯规则检查（术语缺失、实体丢失、否定丢失、加戏），不过则 needs_human
+  → 返回译文 + 置信度 + 单条耗时/花费
+```
+
+| 模块 | 作用 |
+|---|---|
+| `app/translation_service.py` | 主流程编排 |
+| `app/text_protector.py` | 术语占位符锁定与还原 |
+| `app/hunyuan_provider.py` | 腾讯接口 + 分语种 prompt |
+| `app/term_forms.py` | 词性/可变形判断、词头匹配、德语词尾 |
+| `app/post_edit.py` | 西语语序、德语复数、重复术语/单位清理 |
+| `app/review_agent.py` | 规则 review（零额外成本） |
+| `app/static/index.html` | C 端页面（口令一次存 localStorage，显示置信度/耗时/花费） |
+| `resources/cleaned/glossary.json` | 术语库（982 条，zh-CN / en / es / de 四列） |
+| `eval/eval_zh_200.json` | 评测集 200 条（英 70 / 西 65 / 德 65） |
+
+已废弃、不要再接：阿里云机翻 + gpt 润色那条对照链路（代码还在 `app/aliyun_mt.py`、`app/polish_agent.py`，默认关闭，页面不再并排展示）。润色 agent 已停用：业务反馈客服不需要额外措辞。
+
+## 2. 交付物清单
+
+| 东西 | 位置 |
+|---|---|
+| 代码 / 部署脚本 / 测试 | 本仓库，`scripts/restart-compare.sh` |
+| 术语库 | `resources/cleaned/glossary.json`（来源记录见 `docs/glossary-de-sources.md`、`docs/glossary-de-review.md`） |
+| 评测集 | `eval/eval_zh_200.json` |
+| 最新评测（plus 档） | `reports/eval_zh_20261214_0107.json` |
+| 上一版评测（pro 档） | `reports/eval_zh_20261213_final.json` / `.csv` |
+| 逐条语法审计 | `reports/grammar_audit_20261213_2120.json` |
+| 词库体检 | `reports/glossary_audit.md` |
+| PRD v3（飞书） | <https://xx9q58witvw.feishu.cn/wiki/JUMlwQLRgiKGwvks9RPcOFW0nfJ> |
+| 术语库原稿（飞书） | <https://xx9q58witvw.feishu.cn/wiki/ICP5wztgYiCVyok7LdpcuLGynAf> |
+
+## 3. 部署与运维
+
+- 服务器：`ubuntu@104.223.73.3`，端口 `50999`（本机 ssh 别名 `wig-compare`）。
+- 代码目录：`~/wig-compare/repo`；`.env` 在服务器上单独维护，**不进仓库**。
+- 更新线上：
+
+```bash
+ssh wig-compare "cd ~/wig-compare/repo && git pull --ff-only && bash scripts/restart-compare.sh"
+```
+
+- 端口：`8080` 是本翻译页/接口；`8000` 是旧版 `/v1/translate` 接口服务，互不影响。
+- 服务器只有 2 核 4 GiB，别在上面做本地推理。
+- 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令）、`POLISH_API_URL/KEY`（Requesty，润色关闭）、`ALIYUN_*`（已停用）。
+
+## 4. 引擎与账单（当前阻塞）
+
+2026-12-14 实测（同一账号、同一个 key）：
+
+| 模型 | 状态 |
+|---|---|
+| `hy-mt3-pro` | 402 / 401008，免费体验额度耗尽且未开按量后付费 |
+| `hy-mt2-pro` | 402，同上 |
+| `hy-mt3-plus` / `hy-mt3-lite` / `hy-mt2-plus` | 可正常调用 |
+
+- 该账号共消耗 70.15K tokens 就把 pro 的免费额度用完了（主要是评测跑掉的）。
+- 价格（元 / 百万 tokens）：Hy-MT3-Pro 输入 0.5、输出 2。折算：70.15K ≈ 6 分钱；一条客服话术 ≈ 0.04 分；1 万条 ≈ 4 元。**成本敏感点不在翻译，在语法审计那条 Requesty `gpt-5.6-luna`。**
+- 恢复 pro：腾讯云 → TokenHub → 在线推理 → `Hy-MT3-Pro` 行 → 操作 → 启用后付费（控制台里 Hy-MT3-Pro 的示例代码 model 写的是 `hy-mt2-pro`，这两行都开）。开后付费前确认有现金余额，代金券不一定能抵扣后付费账单。
+- 临时切 plus：把 `.env` 的 `TRANSLATION_MODEL` 改成 `hy-mt3-plus` 再重启即可，代码不用改。当前**本地** `.env` 已是 plus，**服务器仍是 pro**。
+
+## 5. 评测结果（200 条，中 → 英/西/德）
+
+| 指标 | hy-mt3-pro（12-13） | hy-mt3-plus（12-14） |
+|---|---|---|
+| 术语命中 | 100% | 98.5%（204 实例） |
+| 实体保留 | 100% | 100%（152 实例） |
+| review 通过 | 99.5% | 95.0% |
+| 需人工 | 1 条 | 10 条 |
+| p50 / p90 | 1323 / 1511 ms | 1296 / 2517 ms |
+
+- pro 唯一真漏译：`zh2-0173`，把“订单”翻丢（`Pedido` 没出现）。
+- plus 的 10 条失败集中在三类：整词被模型吞掉（“真丝顶我们出口200个国家”翻成“Wir exportieren in 200 Länder”，真丝顶消失；`zh2-0127`/`zh2-0149`），术语被改成别的写法（`全蕾丝` → `Voll-Lace`，`zh2-0107`），否定丢失（`zh2-0197`，别拧干）。
+- 语法审计 200 条里 73 条有反馈，其中一部分是需业务拍板的义项而非错误：白发算不算灰发、亚麻棕用不用 Aschbraun、顺发是不是 Remy、超薄发帘是不是 Genius、手绑发帘西语用 anudada。
+
+## 6. 常用命令（Windows PowerShell）
+
+```powershell
+$env:PYTHONUTF8=1
+$env:NO_PROXY='127.0.0.1,localhost'   # 不加这条 test_llm_client 会被本机代理搞挂
+
+# 测试
+..\wig-translation-api\.venv\Scripts\python.exe -m pytest -q        # 166 passed
+
+# 跑 200 条评测（成本约几毛钱，结果落到 reports/eval_zh_<timestamp>.json）
+..\wig-translation-api\.venv\Scripts\python.exe scripts\run_eval_zh.py
+..\wig-translation-api\.venv\Scripts\python.exe scripts\run_eval_zh.py --limit 20
+
+# 改词库后只重打分，不重跑模型
+..\wig-translation-api\.venv\Scripts\python.exe scripts\rescore_eval.py
+
+# 逐条语法审计（走 Requesty gpt-5.6-luna，真的花钱，省着用）
+..\wig-translation-api\.venv\Scripts\python.exe scripts\grammar_audit.py
+```
+
+加词：直接改 `resources/cleaned/glossary.json`，一条一个概念，字段 `key / status / zh-CN / en / es / de / variants`；`variants[].source` 记来源，别删。改完跑一次 `scripts/rescore_eval.py` 看有没有打坏。新增语种要先补术语列，再在页面语言下拉里放开——没术语库兜着的语种不开。
+
+## 7. 还没做 / 接手第一件事
+
+1. **开 pro 后付费，或者正式切 plus**（服务器 `.env` + README 同步改），二选一，别让线上停在 402。
+2. **术语库业务签字**：德语原有 37 条、其余是补的（查证记录在 `docs/`）；加上第 5 节那批待拍板义项。没人署名确认，这库只能算“我方单方口径”。
+3. **真实对话验收**：现在 200 条是人工构造的，交付验收要 30–50 条真实客服原话，由使用者判定“能不能直接发出去”。数据源：b2bcs 开放接口（PAT 在本地，不进库）。
+4. **口令按人签发**：`API_KEYS=ben:xxx,libra:yyy`，谁泄露吊销谁；并指定一个额度负责人（免费额度随时会像今天这样 402）。
+5. **plus 那 10 条失败修补**：吞词可考虑出稿后“术语缺失即用词库回填”，否定丢失需要在 post_edit/review 加一条规则。
+6. 巨长的遗留讨论：是否重新启用润色 agent——结论是先不做，代码保留，入口留着。
+
+## 8. 交接注意
+
+- 只 `git add` 明确文件，别 `git add -A`（曾把无关报告推上公司仓库）。
+- 仓库是公开的：任何 key、PAT、口令、服务器密码都不能进库，`.env` 在 `.gitignore` 里。
+- 术语值里的“库存 / 现货”这类备选写法只取主译法上 prompt，否则模型会把整串抄进译文。
+- 服务器 git pull 的是 `main`，本地没 push 的改动线上拿不到；反之线上 `.env` 不会被 git 覆盖。
+
