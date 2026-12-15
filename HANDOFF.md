@@ -41,7 +41,7 @@
 |---|---|
 | 代码 / 部署脚本 / 测试 | 本仓库，`scripts/restart-compare.sh` |
 | 术语库 | `resources/cleaned/glossary.json`（来源记录见 `docs/glossary-de-sources.md`、`docs/glossary-de-review.md`） |
-| 评测集 | `eval/eval_zh_200.json`（回归）、`eval/eval_inbound_real.json`（99 条真实入站）、`eval/eval_outbound_acceptance.json`（真实出站，采集中） |
+| 评测集 | `eval/eval_zh_200.json`（回归）、`eval/eval_inbound_real.json`（223 条真实入站）、`eval/eval_outbound_acceptance.json`（真实出站，采集中） |
 | 最新评测（pro） | `reports/eval_zh_20261214_1634.json` |
 | 应急档评测（plus） | `reports/eval_zh_20261214_0107.json` |
 | 逐条语法审计 | `reports/grammar_audit_20261213_2120.json` |
@@ -94,7 +94,7 @@ ssh wig-compare "cd ~/wig-compare/repo && git pull --ff-only && bash scripts/res
 - plus 应急档那轮 10 条失败集中在三类：整词被模型吞掉（“真丝顶我们出口200个国家”翻成“Wir exportieren in 200 Länder”，真丝顶消失；`zh2-0127`/`zh2-0149`），术语被改成别的写法（`全蕾丝` → `Voll-Lace`，`zh2-0107`），否定丢失（`zh2-0197`，别拧干）。**这是坚持用 pro 的依据。**
 - 语法审计 200 条里 73 条有反馈，其中一部分是需业务拍板的义项而非错误：白发算不算灰发、亚麻棕用不用 Aschbraun、顺发是不是 Remy、超薄发帘是不是 Genius、手绑发帘西语用 anudada。
 
-### 5.1 真实入站集（99 条，en/es/fr → zh-CN）
+### 5.1 真实入站集（223 条，en/es/de/fr → zh-CN）
 
 2026-12-14 用旧输出离线重打分：`reports/eval_inbound_20261214_1717.real99.rescored.json`（没有重调模型）。
 
@@ -103,6 +103,9 @@ ssh wig-compare "cd ~/wig-compare/repo && git pull --ff-only && bash scripts/res
 - **根因补充**：旧口径 83.2% 里很大一部分不是模型错，而是词库被飞书/德语短条目覆盖（`medium density→中`、`front→前头`、`lace→蕾丝`），以及规格串 `Light/Medium to Medium density (110%)` 被斜杠拆出 `Light` 单独当术语。已在 `glossary_overrides.json` 停用冲突短条、中文简称改 `aliases`、规格串加 `atomic`，并补 `PU base → PU底 / PU基底`；`中密` 等易撞词不再参与子串匹配。
 - ev-0087 原文是法语，旧导出误标为 `es`，已改为 `fr`；词库没有 fr 列，保留作真实样本。
 - 37 行人工工作单在 `reports/inbound_term_review_20261214.csv`：27 条接受同义说法、3 条删错误预期、7 条保留观察（其中 5 条为真实问题）。
+- 2026-12-14 用重拉的全量会话把入站集从 99 条扩到 223 条（`ev-0100`–`ev-0223`）：新增 en 95 / es 20 / de 4 / fr 5，62 条带预期术语（125 个实例、70 个不同术语）。脚本 `scripts/extend_inbound_real.py`：同会话 30 分钟内同语言消息合成一轮、`message_id` 对齐去重、邮箱/链接/社媒/电话/订单号/街道地址脱敏，命中姓名/品牌自述的消息直接丢弃（人工抽检另剔除 3 条语音乱码/小镇地址，清单在 `.local/extend_inbound_denylist.txt`）。
+- 新增 124 条的 `expected_terms` 是词库自动标注（`notes` 带“术语自动标注，待业务复核”），`human_review` 留空，不能当人工金标；法语词库没有 fr 列，`expected_terms` 为空。
+- 德语真实入站很少：全量重拉里检测为 de 的只有 22 条消息，清洗后剩 4 条；要测德语“看得懂”需另造合成 de→zh 样本，或等灰度上线后的真实德语来信。
 
 ### 5.2 真实对话驱动的术语库更新（2026-12-14）
 
@@ -139,7 +142,7 @@ $env:NO_PROXY='127.0.0.1,localhost'   # 不加这条 test_llm_client 会被本�
 
 1. **修 pro 剩下 2 条**：`zh2-0173`（西语丢“订单”/`Pedido`）、`zh2-0095`（德语术语缺失）。同一个思路能一起解决：review 判定术语缺失后，出稿阶段用词库把缺的术语回填或触发一次重译，而不是直接丢给人工。
 2. **术语库业务签字 + 合并同事修改版**：德语原有 37 条、其余是补的（查证记录在 `docs/`）；加上第 5 节那批待拍板义项。本轮新增 22 条（详见 `reports/glossary_changes_20261214.md`）的西/德译法建议业务过目。同事返回的审阅 Excel 尚未到工作区（当前两份“业务意见”列都是空的）；文件一到按“概念”列合并，他的意见优先，要删的写 overrides 停用，出一版合并稿。没人署名确认，这库只能算“我方单方口径”。
-3. **真实对话验收**：99 条真实客户来信已拆成正式入站集 eval/eval_inbound_real.json（剩余 5 条真实术语/质量问题见 5.1），仍待人工金标和验收标签；200 条合成中文出站只做回归，不能当交付验收。2026-12-14 重拉 313 个会话 / 2067 条消息后确认：旧“266 条出站”实际是 258 条人工 agent + 1 条方向写反的德语客户信 + 7 条已不可取，**AI 0 条是旧脚本过滤造成的**；新全量出站 883 条 = 人工 350 / AI 383 / system 150。结论：人工回复只能当术语与语气参考，接口没有中文原稿，**真实出站验收走灰度采集**（记录中文原稿 + 实发外语 + 审核人），另采 30–50 对；详见 `reports/b2bcs_author_audit_20261214.md`。入站还可扩 266 条（en 219 / es 47）。
+3. **真实对话验收**：入站集已用全量重拉扩到 223 条（99 旧 + 124 新，见 5.1），新样本的术语是自动标注，仍需人工过一遍；德语真实入站只有 4 条，德语“看得懂”要另造合成样本。200 条合成中文出站只做回归，不能当交付验收。2026-12-14 重拉 313 个会话 / 2067 条消息后确认：旧“266 条出站”实际是 258 条人工 agent + 1 条方向写反的德语客户信 + 7 条已不可取，**AI 0 条是旧脚本过滤造成的**；新全量出站 883 条 = 人工 350 / AI 383 / system 150。结论：人工回复只能当术语与语气参考，接口没有中文原稿，**真实出站验收走灰度采集**（记录中文原稿 + 实发外语 + 审核人），另采 30–50 对；详见 `reports/b2bcs_author_audit_20261214.md`。
 4. **口令按人签发 + 额度告警**：`API_KEYS=ben:xxx,libra:yyy`，谁泄露吊销谁；现在是按量后付费，去 TokenHub 设个消费告警/预算，别再等 402 才发现。
 5. 遗留讨论：是否重新启用润色 agent——结论是先不做，代码保留，入口留着。
 

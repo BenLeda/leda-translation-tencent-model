@@ -4,8 +4,8 @@
   "suites": {
     "inbound-real": {
       "file": "eval/eval_inbound_real.json",
-      "cases": 99,
-      "direction": "en/es/fr -> zh-CN",
+      "cases": 223,
+      "direction": "en/es/de/fr -> zh-CN",
       "purpose": "real_customer_comprehension",
       "origin": "real",
       "status": "official_pending_human_labels",

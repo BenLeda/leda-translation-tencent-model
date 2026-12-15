@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 
@@ -12,8 +13,8 @@ def load(name):
 def test_official_eval_suites_are_separated_by_purpose():
     suites = load("suites.json")["suites"]
 
-    assert suites["inbound-real"]["cases"] == 99
-    assert suites["inbound-real"]["direction"] == "en/es/fr -> zh-CN"
+    assert suites["inbound-real"]["cases"] == 223
+    assert suites["inbound-real"]["direction"] == "en/es/de/fr -> zh-CN"
     assert suites["outbound-regression"]["cases"] == 200
     assert suites["outbound-regression"]["purpose"] == "synthetic_regression_only"
     assert suites["outbound-acceptance"]["status"] == "collecting"
@@ -24,8 +25,8 @@ def test_inbound_real_suite_contains_only_real_customer_messages():
     document = load("eval_inbound_real.json")
     cases = document["cases"]
 
-    assert len(cases) == 99
-    assert {case["source_language"] for case in cases} == {"en", "es", "fr"}
+    assert len(cases) == 223
+    assert {case["source_language"] for case in cases} == {"en", "es", "de", "fr"}
     assert {case["origin"] for case in cases} == {"real"}
     assert {case["target_language"] for case in cases} == {"zh-CN"}
     assert all("human_review" in case for case in cases)
@@ -44,3 +45,19 @@ def test_real_outbound_suite_does_not_claim_fabricated_cases():
     assert document["target_cases"] == "30-50"
     assert document["minimum_cases"] == 30
     assert document["cases"] == []
+
+
+def test_inbound_real_suite_is_redacted():
+    document = load("eval_inbound_real.json")
+    # 旧 99 条里有一条客户贴回的官网链接（自家域名，非个人信息），
+    # 这里只对 2026-12-14 新扩充的样本做严格检查。
+    new_cases = [
+        case for case in document["cases"]
+        if case.get("provenance") == "b2bcs-pull-20261214"
+    ]
+    assert new_cases, "没有找到新扩充的入站样本"
+    joined = " ".join(case["text"] for case in new_cases)
+
+    assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", joined), "邮箱未脱敏"
+    assert "http://" not in joined and "https://" not in joined and "www." not in joined
+    assert not re.search(r"(?<!\d)\+?\d{10,}(?!\d)", joined), "长号码未脱敏"
