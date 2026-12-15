@@ -1,13 +1,13 @@
 # HANDOFF — 假发客服翻译（腾讯 Hy-MT3 单链路）
 
-更新时间：2026-12-14（TokenHub 开通按量后付费后更新） · 维护人：Ben（GitHub `BenLeda`）
+更新时间：2026-12-14（运营反馈落库与 WhatsApp Web 插件上线后更新） · 维护人：Ben（GitHub `BenLeda`）
 
 ## 0. 三十秒看懂
 
 - 这是一条**中文 → 英/西/德**的客服话术翻译链路：术语占位符硬锁 → 腾讯 Hy-MT3 一次出译文 → 出稿后处理 → 规则 review（不调模型）。
-- 线上页面：<http://104.223.73.3:8080/>，接口文档：<http://104.223.73.3:8080/docs>，访问要口令（在服务器 `.env` 的 `API_KEY`，**仓库是公开的，口令不进库**）。
+- 线上页面：<https://104.223.73.3.sslip.io/>，接口文档：<https://104.223.73.3.sslip.io/docs>，访问要口令（服务器 `.env` 的 `API_KEYS` / `API_KEY`，**仓库是公开的，口令不进库**）。
 - 代码仓库：<https://github.com/BenLeda/leda-translation-tencent-model>，分支 `main`。
-- **当前状态：可用**。TokenHub 已开按量后付费，`hy-mt3-pro` 恢复；线上 8080 实测一条中文 → 英 3.6s 返回、review 通过、单条 ¥0.00035。没有阻塞项，剩下的是验收与口径确认（第 7 节）。
+- **当前状态：可用，运营反馈链路已上线**。TokenHub 已开按量后付费，`hy-mt3-pro` 恢复；服务端已落 SQLite，WhatsApp Web 扩展可翻译、插入输入框、回传实发文本和反馈。线上冒烟与重启持久化已通过；还差运营实机灰度验收和术语业务签字（第 7 节）。
 
 ## 1. 链路与模块
 
@@ -31,6 +31,8 @@
 | `app/static/index.html` | C 端页面（口令一次存 localStorage，显示置信度/耗时/花费） |
 | `resources/cleaned/glossary.json` + `glossary_overrides.json` | 术语库（982 条 + 1 条人工补充；8 条冲突短条在 overrides 里停用） |
 | `app/eval_scoring.py` | 评测打分：区分严格命中、长术语覆盖、人工接受同义说法 |
+| `app/feedback_store.py` | SQLite 翻译日志、实发文本、反馈与统计 |
+| `extension/` | Chrome / Edge 的 WhatsApp Web 扩展（安装见 `extension/README.md`） |
 | `eval/eval_zh_200.json` | 评测集 200 条（英 70 / 西 65 / 德 65） |
 
 已废弃、不要再接：阿里云机翻 + gpt 润色那条对照链路（代码还在 `app/aliyun_mt.py`、`app/polish_agent.py`，默认关闭，页面不再并排展示）。润色 agent 已停用：业务反馈客服不需要额外措辞。
@@ -47,6 +49,8 @@
 | 逐条语法审计 | `reports/grammar_audit_20261213_2120.json` |
 | b2bcs author 审计 | `reports/b2bcs_author_audit_20261214.md` / `.json` |
 | 词库体检 | `reports/glossary_audit.md` |
+| 运营插件 | `extension/`（打包分发时压缩整个文件夹） |
+| 反馈数据库 | 服务器 `~/wig-compare/repo/data/feedback.db`（宿主机挂载到容器 `/data`，不入库） |
 | PRD v3（飞书） | <https://xx9q58witvw.feishu.cn/wiki/JUMlwQLRgiKGwvks9RPcOFW0nfJ> |
 | 术语库原稿（飞书） | <https://xx9q58witvw.feishu.cn/wiki/ICP5wztgYiCVyok7LdpcuLGynAf> |
 
@@ -62,9 +66,11 @@ ssh wig-compare "cd ~/wig-compare/repo && git pull --ff-only && bash scripts/res
 
 - 端口：`8080` 是本翻译页/接口；`8000` 是旧版 `/v1/translate` 接口服务，互不影响。
 - HTTPS（2026-12-14 加）：Caddy 2.6.2 装在宿主机，`/etc/caddy/Caddyfile` 把 `https://104.223.73.3.sslip.io` 反代到 `127.0.0.1:8080`，自动向 Let's Encrypt 申请并续期证书；80/443 已对外。临时域名走 sslip.io，公司自有域名拿到后把 A 记录指到 104.223.73.3，改 Caddyfile 一行即可切换。HTTP 8080/8000 仍然开着，给旧链接用。
-- 注意：服务端目前**无状态**，`/v1/quick`、`/v1/translate` 不落任何翻译记录；要收集运营反馈，还得加日志表、反馈/实发接口和扩展，HTTPS 只是传输层。
+- 落库与反馈（2026-12-14 上线）：`/v1/translate`、`/v1/agent/translate`、`/v1/quick` 写入 SQLite；`POST /v1/sent` 记录扩展实际发出去的文本并标记是否改过；`POST /v1/feedback` 记录 👍/👎、原因和改法；`GET /v1/feedback/stats|items` 查看汇总和明细，只有 `FEEDBACK_ADMIN_CALLERS` 中的账号可读。
+- 扩展（2026-12-14 上线）：`extension/` 是 Chrome/Edge Manifest V3 插件，只注入 `https://web.whatsapp.com/`；WhatsApp 电脑客户端不是浏览器页面，插件不能注入。扩展走 HTTPS 服务，API Key 存本机 `chrome.storage.local`。
+- `scripts/restart-compare.sh` 会把 `~/wig-compare/repo/data` 以 UID 10001 挂到容器 `/data`，并传 `FEEDBACK_DB_PATH=/data/feedback.db`，重建容器不丢反馈。
 - 服务器只有 2 核 4 GiB，别在上面做本地推理。
-- 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令）、`POLISH_API_URL/KEY`（Requesty，润色关闭）、`ALIYUN_*`（已停用）。
+- 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令，已配 `ben`、`libra` 两把独立 Key；旧共享 Key 保留作 `default` 过渡）、`FEEDBACK_ADMIN_CALLERS=ben`、`POLISH_API_URL/KEY`（Requesty，润色关闭）、`ALIYUN_*`（已停用）。
 
 ## 4. 引擎与账单
 
@@ -124,7 +130,10 @@ $env:PYTHONUTF8=1
 $env:NO_PROXY='127.0.0.1,localhost'   # 不加这条 test_llm_client 会被本机代理搞挂
 
 # 测试
-..\wig-translation-api\.venv\Scripts\python.exe -m pytest -q        # 177 passed
+..\wig-translation-api\.venv\Scripts\python.exe -m pytest -q        # 190 passed
+
+# 查看线上反馈汇总（用 ben 的独立 Key）
+curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?days=7"
 
 # 官方评测集分开跑（真实入站会调用付费模型）
 ..\wig-translation-api\.venv\Scripts\python.exe scripts\run_eval_zh.py --suite inbound-real
@@ -145,8 +154,9 @@ $env:NO_PROXY='127.0.0.1,localhost'   # 不加这条 test_llm_client 会被本�
 1. **修 pro 剩下 2 条**：`zh2-0173`（西语丢“订单”/`Pedido`）、`zh2-0095`（德语术语缺失）。同一个思路能一起解决：review 判定术语缺失后，出稿阶段用词库把缺的术语回填或触发一次重译，而不是直接丢给人工。
 2. **术语库业务签字 + 合并同事修改版**：德语原有 37 条、其余是补的（查证记录在 `docs/`）；加上第 5 节那批待拍板义项。本轮新增 22 条（详见 `reports/glossary_changes_20261214.md`）的西/德译法建议业务过目。同事返回的审阅 Excel 尚未到工作区（当前两份“业务意见”列都是空的）；文件一到按“概念”列合并，他的意见优先，要删的写 overrides 停用，出一版合并稿。没人署名确认，这库只能算“我方单方口径”。
 3. **真实对话验收**：入站集已用全量重拉扩到 223 条（99 旧 + 124 新，见 5.1），新样本的术语是自动标注，仍需人工过一遍；德语真实入站只有 4 条，德语“看得懂”要另造合成样本。200 条合成中文出站只做回归，不能当交付验收。2026-12-14 重拉 313 个会话 / 2067 条消息后确认：旧“266 条出站”实际是 258 条人工 agent + 1 条方向写反的德语客户信 + 7 条已不可取，**AI 0 条是旧脚本过滤造成的**；新全量出站 883 条 = 人工 350 / AI 383 / system 150。结论：人工回复只能当术语与语气参考，接口没有中文原稿，**真实出站验收走灰度采集**（记录中文原稿 + 实发外语 + 审核人），另采 30–50 对；详见 `reports/b2bcs_author_audit_20261214.md`。
-4. **口令按人签发 + 额度告警**：`API_KEYS=ben:xxx,libra:yyy`，谁泄露吊销谁；现在是按量后付费，去 TokenHub 设个消费告警/预算，别再等 402 才发现。
+4. **口令按人签发 + 额度告警**：按人 Key 已上线（`ben`、`libra`，Key 在服务器 `.env` 和本机忽略目录 `.local/`，不入库）；旧共享 `API_KEY` 仍作 `default`，全量迁移后可删掉。TokenHub 的消费告警/预算仍需去控制台设置。
 5. 遗留讨论：是否重新启用润色 agent——结论是先不做，代码保留，入口留着。
+6. **WhatsApp Web 插件实机验收**：先发 zip 给 1–2 个运营，在真实聊天验证「翻译、插入输入框、发送后回传、👍/👎」四步；出站文本抓取依赖 WhatsApp DOM，改版可能失效，一旦抓不到先保留手动反馈。
 
 ## 8. 交接注意
 

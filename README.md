@@ -453,6 +453,9 @@ Invoke-RestMethod `
 | --- | --- | --- |
 | `APP_ENV` | `development` | 运行环境标识 |
 | `API_KEY` | 空 | 内部调用 Key；部署到共享环境时必须设置 |
+| `API_KEYS` | 空 | 按调用人配置 Key，格式 `name:key,...`；与 `API_KEY` 可并存 |
+| `FEEDBACK_DB_PATH` | `data/feedback.db` | SQLite 反馈库路径；容器内由启动脚本挂到 `/data` |
+| `FEEDBACK_ADMIN_CALLERS` | `ben,admin` | 允许读取反馈统计和明细的调用人名，逗号分隔 |
 | `LANGUAGE_CONFIDENCE_THRESHOLD` | `0.80` | 是否可靠保存客户语种的阈值 |
 | `MAX_TEXT_LENGTH` | `10000` | 单次请求最大字符数 |
 | `TRANSLATION_PROVIDER` | `glossary_only` | `glossary_only`、`openai`、`openrouter` 或 `openai_compatible` |
