@@ -42,6 +42,28 @@ def _match_forms(value: str) -> list[str]:
     return forms
 
 
+def _entry_forms(entry: dict, language: str) -> list[str]:
+    """词条在某一语言下可以被原文命中的写法。
+
+    一个概念只该有一行。中文口语简称（蕾丝、中密）挂在 aliases 里，不能
+    再单独建一行——那样会以同一个英文键覆盖主条目。atomic 用于
+    "Light/Medium to Medium density (110%)" 这类规格串：里面的斜杠是区间，
+    不是二选一，拆开会把 Light 单独变成术语。
+    """
+    value = str(entry.get(language) or "")
+    if entry.get("atomic"):
+        forms = [value] if value else []
+    else:
+        forms = _match_forms(value)
+    aliases = entry.get("aliases")
+    if isinstance(aliases, dict):
+        for alias in aliases.get(language) or []:
+            alias = str(alias).strip()
+            if alias and alias not in forms:
+                forms.append(alias)
+    return forms
+
+
 _CJK = re.compile(r"[\u3400-\u9fff]")
 _TIME_PARTS = {
     "year", "years", "jahr", "jahre", "año", "años", "ano", "anos",
@@ -68,11 +90,18 @@ class GlossaryService:
         self.entries: list[dict] = []
         self._indexes: dict[str, dict[str, dict]] = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
         self._forms: dict[str, dict[str, dict]] = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
+        self._term_forms: dict[str, dict[str, tuple[str, dict, bool]]] = {
+            "zh-CN": {},
+            "en": {},
+            "es": {},
+            "de": {},
+        }
         self.reload()
 
     def reload(self) -> None:
         self._indexes = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
         self._forms = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
+        self._term_forms = {"zh-CN": {}, "en": {}, "es": {}, "de": {}}
         if not self.path.exists():
             self.entries = []
             return
@@ -85,8 +114,15 @@ class GlossaryService:
                 value = entry.get(language, "")
                 if value:
                     self._indexes[language][normalize_term(value)] = entry
-                for form in _match_forms(value):
+                for form in _entry_forms(entry, language):
                     self._forms[language].setdefault(normalize_term(form), entry)
+                    key = normalize_term(form)
+                    exact = key == normalize_term(value) if value else False
+                    current = self._term_forms[language].get(key)
+                    # 同写法仍按后加载覆盖（保持原索引行为）；但精确整格写法
+                    # 优先于从「A / B」拆出来的其中一项。
+                    if current is None or exact or not current[2]:
+                        self._term_forms[language][key] = (form, entry, exact)
 
     def _apply_overrides(self, entries: list[dict]) -> list[dict]:
         """Apply hand corrections kept next to the generated glossary.
@@ -112,6 +148,17 @@ class GlossaryService:
             if patch:
                 entry = {**entry, **{k: v for k, v in patch.items() if not k.startswith("_")}}
             updated.append(entry)
+        additions = overrides.get("_additions") or []
+        if isinstance(additions, list):
+            existing = {str(entry.get("key", "")).strip().lower() for entry in updated}
+            for addition in additions:
+                if not isinstance(addition, dict) or not str(addition.get("key") or "").strip():
+                    continue
+                key = str(addition["key"]).strip().lower()
+                if key in existing:
+                    continue
+                updated.append({k: v for k, v in addition.items() if not k.startswith("_")})
+                existing.add(key)
         return updated
 
     def exact_translation(self, text: str, source: str, target: str) -> str | None:
@@ -123,23 +170,13 @@ class GlossaryService:
 
     def find_terms(self, text: str, source: str, target: str) -> list[dict]:
         normalized_text = normalize_term(text)
-        # Keyed by the form itself: when two entries offer the same wording the
-        # cell that is exactly that wording wins over one that merely lists it
-        # among alternates ("脱发" beats "掉发 / 脱发" for 脱发).
-        best: dict[str, tuple[str, dict, bool]] = {}
-        for entry in self._indexes.get(source, {}).values():
-            value = entry.get(source, "")
-            whole = normalize_term(value)
-            for form in _match_forms(value):
-                key = normalize_term(form)
-                exact = key == whole
-                current = best.get(key)
-                if current is None or (exact and not current[2]):
-                    best[key] = (form, entry, exact)
-
         matches: list[dict] = []
+        # _term_forms 在加载时已合并所有词条与别名（含那些与别的词条共用同一
+        # 译文键的概念），这里只做原文命中判断。
         for form, entry, _ in sorted(
-            best.values(), key=lambda item: (len(item[0]), item[2]), reverse=True
+            self._term_forms.get(source, {}).values(),
+            key=lambda item: (len(item[0]), item[2]),
+            reverse=True,
         ):
             if len(form) < 2:
                 continue

@@ -1,0 +1,81 @@
+{
+  "generated_for": "2026-12-14",
+  "pull_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\ai翻译\\.local\\pull_20261214",
+  "conversations": 313,
+  "messages": 2067,
+  "messages_with_body": 1889,
+  "missing_fields": {
+    "message_id": 0,
+    "author": 0,
+    "direction": 0,
+    "mode": 0,
+    "body": 178
+  },
+  "direction_author": {
+    "in | customer": 1184,
+    "out | agent": 350,
+    "out | ai": 383,
+    "out | system": 150
+  },
+  "author_mode": {
+    "agent | ai": 11,
+    "agent | closed": 311,
+    "agent | human": 28,
+    "ai | ai": 130,
+    "ai | closed": 231,
+    "ai | human": 22,
+    "customer | ai": 165,
+    "customer | closed": 928,
+    "customer | human": 90,
+    "customer | pending_human": 1,
+    "system | ai": 3,
+    "system | closed": 133,
+    "system | human": 13,
+    "system | pending_human": 1
+  },
+  "conversation_modes": {
+    "ai": 42,
+    "closed": 255,
+    "human": 15,
+    "pending_human": 1
+  },
+  "channels": {
+    "whatsapp": 313
+  },
+  "outbound_total": 883,
+  "outbound_blank_body": 53,
+  "outbound_author_share": {
+    "agent": 39.6,
+    "system": 17.0,
+    "ai": 43.4
+  },
+  "old_export": {
+    "messages": 1199,
+    "direction_total": {
+      "in": 933,
+      "out": 266
+    },
+    "matched": {
+      "in | False": 16,
+      "in | True": 917,
+      "out | False": 7,
+      "out | True": 259
+    },
+    "outbound_author": {
+      "agent": 258,
+      "unmatched": 7,
+      "customer": 1
+    }
+  },
+  "eval_coverage": {
+    "real_cases": 99,
+    "matched_to_new_inbound": 95,
+    "inbound_total": 1059,
+    "inbound_unused": 964,
+    "expansion_pool": 266,
+    "expansion_by_language": {
+      "en": 219,
+      "es": 47
+    }
+  }
+}

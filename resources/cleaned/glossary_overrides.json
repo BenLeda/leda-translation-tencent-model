@@ -1,10 +1,381 @@
 {
   "_comment": "人工修正层。glossary.json 由 build_glossary.py 重新生成，直接改会被覆盖，所以修正放这里。依据见 docs/glossary/15-待业务确认.md。",
   "_review": "cap 的 发帽/网帽 二选一、unit 的量词仍待业务最终拍板；改这里即可一键回滚。",
+  "_conflicts": "飞书/德语表导入的单字中文密度词（特稀/稀/中/中密/密）以及 蕾丝/前头/蕾丝前头 与主条目共用同一个英文键，后加载的会覆盖先加载的。全部停用，中文简称改为主条目的 aliases，翻译仍走主条目。",
   "cap": {
     "zh-CN": "发帽"
   },
   "unit": {
     "zh-CN": "顶"
-  }
+  },
+  "蕾丝": {
+    "status": "disabled",
+    "_reason": "与 lace 冲突；中文别名并入 lace"
+  },
+  "蕾丝前头": {
+    "status": "disabled",
+    "_reason": "与 lace front 冲突；别名并入 lace front"
+  },
+  "前头": {
+    "status": "disabled",
+    "_reason": "与 front 冲突；前头不是规范译法，只保留为中文输入别名"
+  },
+  "特稀": {
+    "status": "disabled",
+    "_reason": "与 extra light density 冲突；别名并入主条目"
+  },
+  "稀": {
+    "status": "disabled",
+    "_reason": "与 light density 冲突；别名并入主条目"
+  },
+  "中": {
+    "status": "disabled",
+    "_reason": "与 medium density 冲突；单字过于宽泛，只保留为中文输入别名"
+  },
+  "中密": {
+    "status": "disabled",
+    "_reason": "与 medium-heavy density 冲突；别名并入主条目"
+  },
+  "密": {
+    "status": "disabled",
+    "_reason": "与 heavy density 冲突；单字过于宽泛，只保留为中文输入别名"
+  },
+  "lace": {
+    "zh-CN": "蕾丝 / 蕾丝网底",
+    "aliases": {
+      "zh-CN": ["蕾丝"]
+    }
+  },
+  "lace front": {
+    "aliases": {
+      "zh-CN": ["蕾丝前头"]
+    }
+  },
+  "front": {
+    "zh-CN": "前额 / 前部",
+    "aliases": {
+      "zh-CN": ["前头"]
+    }
+  },
+  "hair topper": {
+    "aliases": {
+      "en": ["topper", "toppers"]
+    }
+  },
+  "mono网底": {
+    "aliases": {
+      "en": ["mono base", "mono bases"]
+    }
+  },
+  "pre-plucked hairline": {
+    "aliases": {
+      "en": ["pre-plucked", "pre-plucked hairlines"]
+    }
+  },
+  "injected skin base": {
+    "aliases": {
+      "en": ["injected skin"]
+    }
+  },
+  "i-tip extensions": {
+    "aliases": {
+      "en": ["i-tip", "i tip", "i-tips"]
+    }
+  },
+  "silk/mono top + realistic scalp": {
+    "atomic": true
+  },
+  "wear / deterioration": {
+    "status": "disabled",
+    "_reason": "真实对话里的 wear 多是动词或 ready-to-wear，锁成磨损会翻错；长词条目保留"
+  },
+  "base": {
+    "aliases": {
+      "zh-CN": ["网底"]
+    }
+  },
+  "monofilament": {
+    "aliases": {
+      "zh-CN": ["Mono网底", "Mono 网底"]
+    }
+  },
+  "extra light density": {
+    "aliases": {
+      "zh-CN": ["特稀"]
+    }
+  },
+  "light density": {
+    "aliases": {
+      "zh-CN": ["稀"]
+    }
+  },
+  "medium density": {
+    "aliases": {
+      "zh-CN": ["中"]
+    }
+  },
+  "medium-heavy density": {},
+  "heavy density": {
+    "aliases": {
+      "zh-CN": ["密"]
+    }
+  },
+  "稀中": {
+    "aliases": {
+      "en": ["light to medium density", "light-to-medium density"]
+    }
+  },
+  "稀中到中密度 110": {
+    "atomic": true
+  },
+  "_additions": [
+    {
+      "key": "pu base",
+      "status": "ready",
+      "zh-CN": "PU底 / PU基底",
+      "en": "PU base",
+      "es": "Base de PU",
+      "de": "PU-Basis",
+      "variants": [],
+      "source": "manual",
+      "_reason": "真实客户来信 ev-0013 使用 PU base；原词库只有 skin base（仿皮肤底）"
+    },
+    {
+      "key": "base size",
+      "status": "ready",
+      "zh-CN": "底网尺寸",
+      "en": "Base size",
+      "es": "Tamaño de la base",
+      "de": "Basisgröße",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 7 条 / 客服也在用，原词库只有 coverage size"
+    },
+    {
+      "key": "cap size",
+      "status": "ready",
+      "zh-CN": "发帽尺寸",
+      "en": "Cap size",
+      "es": "Tamaño de la gorra",
+      "de": "Kappengröße",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信询问 cap sizes；原词库无"
+    },
+    {
+      "key": "hand-tied",
+      "status": "ready",
+      "zh-CN": "手织",
+      "en": "Hand-tied",
+      "es": "Anudado a mano",
+      "de": "Handgeknüpft",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "单独出现 hand-tied / fully hand-tied；原词库只有 hand-tied wig 等长词"
+    },
+    {
+      "key": "glueless",
+      "status": "ready",
+      "zh-CN": "无胶",
+      "en": "Glueless",
+      "es": "Sin pegamento",
+      "de": "Kleberlos",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "客户单独写 glueless；原词库只有 glueless wig / construction"
+    },
+    {
+      "key": "wholesale account",
+      "status": "ready",
+      "zh-CN": "批发账户",
+      "en": "Wholesale account",
+      "es": "Cuenta de mayorista",
+      "de": "Großhandelskonto",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "客服模板高频（81 条 agent 消息 / 5 条客户）+ 真实客户申请批发账户"
+    },
+    {
+      "key": "business license",
+      "status": "ready",
+      "zh-CN": "营业执照",
+      "en": "Business license",
+      "es": "Licencia comercial",
+      "de": "Gewerbelizenz",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "资质审核高频（72 条消息）；原词库无"
+    },
+    {
+      "key": "wholesale price",
+      "status": "ready",
+      "zh-CN": "批发价",
+      "en": "Wholesale price",
+      "es": "Precio al por mayor",
+      "de": "Großhandelspreis",
+      "variants": [],
+      "aliases": {
+        "en": ["wholesale pricing"]
+      },
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 26 条（wholesale price / pricing）；原词库只有 price"
+    },
+    {
+      "key": "price list",
+      "status": "ready",
+      "zh-CN": "价格表",
+      "en": "Price list",
+      "es": "Lista de precios",
+      "de": "Preisliste",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 18 条；原词库无"
+    },
+    {
+      "key": "catalog",
+      "status": "ready",
+      "zh-CN": "产品目录",
+      "en": "Catalog",
+      "es": "Catálogo",
+      "de": "Katalog",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 20 条；客服也发 catalog；原词库无"
+    },
+    {
+      "key": "minimum order",
+      "status": "ready",
+      "zh-CN": "最小起订量",
+      "en": "Minimum order",
+      "es": "Pedido mínimo",
+      "de": "Mindestbestellmenge",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 19 条；原词库只有 MOQ=起订量"
+    },
+    {
+      "key": "production time",
+      "status": "ready",
+      "zh-CN": "生产周期",
+      "en": "Production time",
+      "es": "Tiempo de producción",
+      "de": "Produktionszeit",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 6 条，问交期/生产时间"
+    },
+    {
+      "key": "lead time",
+      "status": "ready",
+      "zh-CN": "交期",
+      "en": "Lead time",
+      "es": "Plazo de entrega",
+      "de": "Lieferzeit",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 3 条"
+    },
+    {
+      "key": "shipping cost",
+      "status": "ready",
+      "zh-CN": "运费",
+      "en": "Shipping cost",
+      "es": "Costo de envío",
+      "de": "Versandkosten",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 7 条；原词库 shipping 相关为空"
+    },
+    {
+      "key": "custom order",
+      "status": "ready",
+      "zh-CN": "定制订单",
+      "en": "Custom order",
+      "es": "Pedido personalizado",
+      "de": "Sonderanfertigung",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 4 条"
+    },
+    {
+      "key": "sample order",
+      "status": "ready",
+      "zh-CN": "样品订单",
+      "en": "Sample order",
+      "es": "Pedido de muestra",
+      "de": "Musterbestellung",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信与客服都在用"
+    },
+    {
+      "key": "return policy",
+      "status": "ready",
+      "zh-CN": "退换货政策",
+      "en": "Return policy",
+      "es": "Política de devolución",
+      "de": "Rückgaberecht",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信问退货政策"
+    },
+    {
+      "key": "private label",
+      "status": "ready",
+      "zh-CN": "贴牌",
+      "en": "Private label",
+      "es": "Marca privada",
+      "de": "Eigenmarke",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 3 条，问 private label / OEM"
+    },
+    {
+      "key": "oem",
+      "status": "ready",
+      "zh-CN": "OEM",
+      "en": "OEM",
+      "es": "OEM",
+      "de": "OEM",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 3 条；缩写按固定词处理"
+    },
+    {
+      "key": "custom packaging",
+      "status": "ready",
+      "zh-CN": "定制包装",
+      "en": "Custom packaging",
+      "es": "Embalaje personalizado",
+      "de": "Individuelle Verpackung",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信 4 条"
+    },
+    {
+      "key": "ready to wear",
+      "status": "ready",
+      "zh-CN": "即戴",
+      "en": "Ready-to-wear",
+      "es": "Listo para llevar",
+      "de": "Sofort tragefertig",
+      "variants": [],
+      "aliases": {
+        "en": ["ready to wear", "ready-to-wear"]
+      },
+      "source": "manual_real_conversation_20261214",
+      "_reason": "真实来信写 ready-to-wear wigs；原 wear 条目会误锁成磨损"
+    },
+    {
+      "key": "wear and tear",
+      "status": "ready",
+      "zh-CN": "磨损",
+      "en": "Wear and tear",
+      "es": "Desgaste",
+      "de": "Abnutzung",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "停用单字 wear 后保留磨损义项"
+    }
+  ]
 }

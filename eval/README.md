@@ -1,59 +1,74 @@
 # 翻译评测集
 
-用来回答一个问题：换了引擎、换了润色模型、改了词库之后，翻译到底是变好还是变差。没有这个集合，所有「感觉比之前准」都只是感觉。
+评测集回答的是“这条链路能不能交给业务用”，不是“跑完看起来像不像对的”。不同方向和用途必须分开统计，不能把真实入站、合成出站回归和真实出站验收混成一个百分比。
 
-## 怎么生成
+## 当前官方评测集
 
-```bash
-cd wig-translation-api
-./.venv/Scripts/python.exe scripts/build_eval_set.py
-```
+| Suite ID | 文件 | 方向 | 用途 | 规模与状态 |
+| --- | --- | --- | --- | --- |
+| `inbound-real` | `eval_inbound_real.json` | en/es/fr → zh-CN | 客户原话能否被中文客服正确理解 | 99 条真实消息（含 1 条法语）；待人工金标与验收标签 |
+| `outbound-regression` | `eval_zh_200.json` | zh-CN → en/es/de | 改模型、词库、后处理后防止退化 | 200 条合成用例；只算回归 |
+| `outbound-acceptance` | `eval_outbound_acceptance.json` | zh-CN → en/es/de | 中文客服原稿翻完后能否直接发给客户 | 目标 30–50 条真实成对样本；采集中 |
 
-原始会话在 `../.local/messages.jsonl`（b2bcs 导出，含客户原文和手机号，不入库）。这个文件不在仓库里，换台机器要重新导出才能重建评测集。`eval/eval_set.json` 是生成物，可以入库，因为生成时会把客户邮箱、电话、12 位以上订单号替换成 `<email>`、`<phone>`、`<order-id>`，只保留正文和派生标签。
+清单在 `suites.json`。旧 `eval_set.json` 保留作历史归档：原文件共 114 条，其中真实 99 条、合成 15 条；它的真实部分已冻结成新的入站集，15 条合成用例不再混进“真实对话”统计。
 
-生成过程是确定的：固定随机种子 `20261211`，同样输入两次跑出来的文件哈希一致。
+## 运行
 
-## 字段
+    python scripts/run_eval_zh.py --suite inbound-real
+    python scripts/run_eval_zh.py --suite outbound-regression
+    python scripts/run_eval_zh.py --suite outbound-acceptance
+
+第三种在采样达到 30 条之前会直接拒绝运行，不会把空集显示成 100%。报告写入 `reports/`，并记录 suite、模型、方向、原始标签和每条明细。
+
+## 指标口径
+
+每条结果分别记录以下内容，汇总时不得只挑一个好看的数：
+
+| 指标 | 含义 |
+| --- | --- |
+| `term_strict_hit_rate` | 严格字符串命中率；只接受词库 `variants` 和人工确认的 `accepted_variants` |
+| `term_hit_rate` | 严格命中加“较短术语被已命中的较长术语覆盖”；用于避免同一个概念重复扣分 |
+| `terms_covered_by_longer` | 被较长术语覆盖的短术语数量，必须和目标术语总数一起看 |
+| `entity_keep_rate` | 数字、SKU、链接、邮箱等实体保留率 |
+| `runtime_review_pass_rate` | 线上规则 review 自身返回的通过率 |
+| `review_pass_rate` | 评测审计通过率：规则 review 通过、预期术语无缺失、预期实体无缺失，三者同时满足 |
+| `needs_human` | 流水线主动要求人工处理的数量，单独统计 |
+
+`runtime_review_pass_rate` 不能替代 `review_pass_rate`。规则 review 只看流水线当前锁住的术语；评测里的 `expected_terms` 来自冻结词库和人工确认，两者不是同一份清单。
+
+## 词库与术语标注
+
+- `expected_terms[].variants` 是词库自带的标准说法。
+- `expected_terms[].accepted_variants` 默认空，只允许负责术语的业务同学填写语义等价、可以用于本次验收的说法。
+- 不允许为了把分数做高，拿模型实际输出反填 `accepted_variants`。新增说法必须先确认业务语义。
+- 短术语出现在长术语里时，如果长术语的标准译法已命中，短术语记 `covered_by_longer`，不重复算严格命中，也不算缺失。
+
+例如 `Lace` 与 `Lace Front` 同时被词库命中，译文使用“前额蕾丝”时，`Lace` 可以算被覆盖；译文只写“蕾丝工艺”、且没有命中 `Lace Front` 时，不能自动放过。
+
+## 人工验收
+
+入站标的每条 `human_review` 预留：
 
 | 字段 | 含义 |
 | --- | --- |
-| `id` | `ev-0001` 递增，重新生成时会变，不要拿它当长期主键 |
-| `origin` | `real` 来自真实会话，`synthetic` 是手写的中文用例 |
-| `scene` | `sales` / `expansion` / `maintenance` / `other`，按 `docs/glossary/14-路由信号词.md` 的规则判定 |
-| `tone` | 期望语气。合成用例是设计的；真实用例按场景推的（维护侧→apologetic，拓展侧→neutral-business，其余→direct），属于启发式，不是人工标注 |
-| `source_language` / `target_language` | 方向。真实用例都是 en/es → zh-CN，中文用例是 zh-CN → en/es |
-| `text` | 客户原话或中文用例，原样保留，不做清洗 |
-| `expected_terms` | 词库认为应该出现的术语。`variants` 是同一术语的可选译法，命中任意一个都算对 |
-| `must_keep` | 数字、尺寸、SKU、链接、邮箱，翻译后必须原样出现 |
-| `notes` | 这条为什么值得测；带 ⚠️ 的是已知缺陷标记 |
+| `gold_translation` | 人工确认过的中文参考译文 |
+| `verdict` | `send_ready` / `minor_edit` / `not_usable` |
+| `reviewer` | 业务审阅人 |
+| `reviewed_at` | 审阅日期 |
+| `notes` | 错误类型与判定依据 |
 
-`expected_terms` 只有 `source` 长度 ≥3 且不在通用词黑名单里才会记（`hair`、`price`、`product` 这类满屏都是的词不算术语证据）。
+真实出站验收集额外要求 `source_text` 与 `sent_text` 成对出现：前者是客服实际写的中文原稿，后者是最终发给客户的外语消息。不能把外语消息反向翻成中文再冒充原稿。
 
-## 当前规模
+## 数据来源与隐私
 
-共 114 条：真实 99、合成 15。场景分布 sales 51 / other 34 / expansion 19 / maintenance 10。语种 en 78、es 21、zh-CN 15。带术语的 84 条，带数字或链接的 46 条，术语总数 220 个。
-
-源数据是 b2bcs 的全量导出：288 个会话、1271 条消息，客户来信 977 条。生成时读 `.local/messages.jsonl` 和 `.local/messages_extra.jsonl`（增量拉取），两个文件都不入库。
-
-## 评分口径
-
-跑完一条译文，至少看四件事：
-
-1. 术语命中率：`expected_terms` 里每个术语，检查译文是否包含它的任意一个 `variants`。流水线只会锁定首选变体，所以评分必须接受任一变体，否则会把正确结果判错。
-2. 实体保留率：`must_keep` 里每一项必须原样出现在译文里。数字被改写是最严重的问题，直接算失败。
-3. 语气：`tone` 和实际译文对比。这一步现在只能人工看，规则判不了「够不够客气」。
-4. 是否需要人工：接口返回的 `needs_human` 为真时，即使字面没错也算体验失败，要单独计数。
+- 入站真实消息来自 b2bcs 开放接口。旧导出包含真实客户消息与客服回复，但会话模式混合（`ai`、`human`、`pending_human`、`closed`），不能把所有回复都称为人工客服回复。
+- 客户来信本身仍是真实业务语料；用于出站验收的回复必须另行确认由人工发出或经人工审批。
+- 原始 `.local/messages.jsonl` 含客户联系方式，不入库。入库评测只保留脱敏后的正文和派生标签。
+- `eval_inbound_real.json` 记录源用例哈希，修正人工标签时保留 `legacy_suite`，不要重编历史 ID。
 
 ## 已知缺口
 
-**中文来源没有真实语料。** 客服是直接用英文、西语写的，b2bcs 里没有中文原文，所以 zh-CN → en/es 的 15 条全是手写的。这批用例能测方向对不对，测不出真实客服的语言习惯。
-
-**术语期望来自词库本身。** `expected_terms` 是拿 `glossary.json` 匹配出来的，等于用词库考词库。它能测出「引擎有没有遵守词库」，测不出「词库本身对不对」。词库错的地方（`closure`→关闭、`topper`→蛋糕顶饰）在评测里会显示为满分。词库校对是另一件事。
-
-**维护侧样本很少。** 933 条客户消息里，命中售后信号的只有 6 条可用，靠 3 条合成用例补到 9 条。售后是最容易翻出事的一侧，样本量不够。
-
-**西语偏少。** 真实占比约两成，这里是 13 条。西语是词库最薄的方向，建议下一轮优先补。
-
-**评分对词形变化偏严。** 术语命中按字符串包含判断，`Mayoristas` 和 `mayorista` 会被判成没命中。西语、俄语这类有性数变化的语言需要按词干匹配，否则会把正确的译文算成错误。
-
-**没有反向用例。** 集合里全是「应该翻对」的样本，没有「这条必须判错」的已知坏译，所以测不出评分本身是否失灵。
+- 入站 99 条仍是小样本，维护侧只有少量真实消息，西语也偏少。
+- 真实出站集目前没有数据，因为 b2bcs 历史记录里没有客服当时的中文原稿；只能从下一批实际使用中采集。
+- 词库本身可能有错译。`expected_terms` 依赖词库，所以必须结合人工金标和业务验收，不能把词库命中率当成语义正确率。
+- 规则 review 是线上守门规则，不是评测金标；缺少预期术语时，以评测审计结果为准。

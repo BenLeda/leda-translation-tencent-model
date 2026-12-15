@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-14",
+  "suites": {
+    "inbound-real": {
+      "file": "eval/eval_inbound_real.json",
+      "cases": 99,
+      "direction": "en/es/fr -> zh-CN",
+      "purpose": "real_customer_comprehension",
+      "origin": "real",
+      "status": "official_pending_human_labels",
+      "report_prefix": "eval_inbound_real"
+    },
+    "outbound-regression": {
+      "file": "eval/eval_zh_200.json",
+      "cases": 200,
+      "direction": "zh-CN -> en/es/de",
+      "purpose": "synthetic_regression_only",
+      "origin": "synthetic",
+      "status": "ready_for_regression",
+      "report_prefix": "eval_outbound_regression"
+    },
+    "outbound-acceptance": {
+      "file": "eval/eval_outbound_acceptance.json",
+      "cases": 0,
+      "target_cases": "30-50",
+      "minimum_cases": 30,
+      "maximum_cases": 50,
+      "direction": "zh-CN -> en/es/de",
+      "purpose": "real_business_acceptance",
+      "origin": "real",
+      "status": "collecting",
+      "report_prefix": "eval_outbound_acceptance"
+    }
+  }
+}
