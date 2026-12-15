@@ -7,9 +7,6 @@ from pydantic import BaseModel, Field, field_validator
 
 LanguageCode = Literal["zh-CN", "en", "es", "de"]
 SourceLanguageCode = Literal["auto", "zh-CN", "en", "es", "de"]
-SceneCode = Literal["sales", "maintenance", "expansion"]
-ToneCode = Literal["direct", "neutral-business", "apologetic"]
-ReportedToneCode = Literal["plain", "direct", "neutral-business", "apologetic"]
 
 
 class TranslateRequest(BaseModel):
@@ -18,10 +15,6 @@ class TranslateRequest(BaseModel):
     text: str = Field(min_length=1)
     source_language: SourceLanguageCode = "auto"
     target_language: LanguageCode
-    # Both are optional hints from the caller. scene only picks a default tone;
-    # an explicit tone always wins.
-    scene: SceneCode | None = None
-    tone: ToneCode | None = None
 
     @field_validator("text")
     @classmethod
@@ -43,7 +36,6 @@ class CompareRequest(BaseModel):
     text: str = Field(min_length=1, max_length=1500)
     source_language: str = "auto"
     target_language: str
-    tone: ToneCode | None = None
 
     @field_validator("text")
     @classmethod
@@ -61,8 +53,6 @@ class TranslateResponse(BaseModel):
     target_language: LanguageCode
     glossary_terms: list[GlossaryTerm] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
-    tone: ReportedToneCode = "plain"
-    polish_applied: bool = False
     needs_human: bool = False
     review: dict | None = None
 
@@ -74,8 +64,6 @@ class HealthResponse(BaseModel):
     translation_provider: str
     general_translation_ready: bool
     translation_ready: bool
-    polish_enabled: bool = False
-    polish_ready: bool = False
     review_enabled: bool = True
 
 

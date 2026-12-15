@@ -15,7 +15,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("path")
     parser.add_argument("--ids", default="")
-    parser.add_argument("--arms", default="tencent_single,aliyun_locked,aliyun_polish")
+    parser.add_argument("--arms", default="tencent_single,aliyun_locked")
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
 

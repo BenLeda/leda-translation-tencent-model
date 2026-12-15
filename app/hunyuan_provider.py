@@ -1,7 +1,6 @@
-"""腾讯混元（Hy-MT）一次出译文：翻译和语气合并在一个 prompt 里。
+"""腾讯混元（Hy-MT）一次出译文：术语锁 + 翻译规则都写在同一个 prompt 里。
 
-和阿里那条链路的区别：阿里是「机翻 -> 术语占位符还原 -> 润色模型」三段，
-这里没有中间步骤，模型直接读中文、写出目标语言，语气要求写在 prompt 里。
+这里没有中间步骤，模型直接读原文、写出目标语言；术语用占位符硬锁。
 """
 from __future__ import annotations
 
@@ -62,26 +61,9 @@ _LANGUAGE_NOTES = {
     ),
 }
 
-_TONE_RULES = {
-    "direct": (
-        "Quote, spec, stock or lead-time reply. Lead with the answer and the "
-        "number. No small talk. Say only what the source says."
-    ),
-    "neutral-business": (
-        "Default business reply. State it plainly and stop. Courteous but not "
-        "chatty. Do not append a follow-up question or a suggested next step "
-        "unless the source already contains one."
-    ),
-    "apologetic": (
-        "Complaint, delay, wrong item or refund. If the source apologizes, keep "
-        "the apology first, then the facts, then whatever next step the source "
-        "states. Never invent a compensation, refund, delivery date or offer."
-    ),
-}
-
 SYSTEM_PROMPT = """You are a customer-service translator for a wig and hair-product export company.
 
-Translate the message into {target}. Write it the way a native {target} service agent would send it: natural, concise, business-appropriate.
+Translate the message into {target}. Write it the way a native {target} service agent would send it: natural and concise.
 
 {notes}
 
@@ -100,9 +82,7 @@ Hard rules:
 
 Example
 Source: 这款是[G9]前网[G8][G7]，[T0]，[G6]，下周一到货。
-{target}: {example}
-
-Tone baseline: {tone}"""
+{target}: {example}"""
 
 # 语序例子必须用目标语言写，否则模型会把例子里的词混进译文。
 _ORDER_EXAMPLES = {
@@ -122,7 +102,7 @@ _ORDER_EXAMPLES = {
 
 
 class HunyuanTranslationProvider:
-    """One-shot provider: translation plus tone, no separate polish step."""
+    """One-shot provider: one call returns the final translation."""
 
     def __init__(
         self,
@@ -161,13 +141,10 @@ class HunyuanTranslationProvider:
 
     async def translate(self, request: ProviderTranslationRequest) -> str:
         target = _LANGUAGE_NAMES.get(request.target_language, request.target_language)
-        tone = _TONE_RULES.get(request.tone, _TONE_RULES["neutral-business"])
 
         example = _ORDER_EXAMPLES.get(request.target_language, _ORDER_EXAMPLES["en"])
         note = _LANGUAGE_NOTES.get(request.target_language, "")
-        system = SYSTEM_PROMPT.format(
-            target=target, example=example, tone=tone, notes=note
-        )
+        system = SYSTEM_PROMPT.format(target=target, example=example, notes=note)
         terms = [t for t in request.glossary_terms if t.get("translation")]
         if terms:
             lines = "\n".join(

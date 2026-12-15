@@ -80,8 +80,6 @@ def test_agent_alias_exposes_pipeline_fields():
     assert response.status_code == 200
     body = response.json()
     assert body["translation"] == "假发"
-    assert body["tone"] == "plain"
-    assert body["polish_applied"] is False
     assert body["needs_human"] is False
     assert body["review"] is None
 
@@ -89,5 +87,4 @@ def test_agent_alias_exposes_pipeline_fields():
 def test_health_reports_pipeline_switches():
     body = client.get("/health").json()
 
-    assert body["polish_enabled"] is False
     assert body["review_enabled"] is True
