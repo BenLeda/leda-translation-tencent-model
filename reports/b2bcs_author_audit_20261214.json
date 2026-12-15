@@ -1,53 +1,54 @@
 {
   "generated_for": "2026-12-14",
-  "pull_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\ai翻译\\.local\\pull_20261214",
-  "conversations": 313,
-  "messages": 2067,
-  "messages_with_body": 1889,
+  "pull_dir": "C:\\Users\\Administrator\\Documents\\ChatGPT\\ai翻译\\.local\\pull_20261214_full",
+  "conversations": 407,
+  "messages": 2698,
+  "messages_with_body": 2432,
   "missing_fields": {
     "message_id": 0,
     "author": 0,
     "direction": 0,
     "mode": 0,
-    "body": 178
+    "body": 266
   },
   "direction_author": {
-    "in | customer": 1184,
-    "out | agent": 350,
-    "out | ai": 383,
-    "out | system": 150
+    "in | customer": 1560,
+    "out | agent": 436,
+    "out | ai": 496,
+    "out | system": 206
   },
   "author_mode": {
     "agent | ai": 11,
-    "agent | closed": 311,
-    "agent | human": 28,
+    "agent | closed": 407,
+    "agent | human": 18,
     "ai | ai": 130,
-    "ai | closed": 231,
-    "ai | human": 22,
+    "ai | closed": 352,
+    "ai | human": 13,
+    "ai | pending_human": 1,
     "customer | ai": 165,
-    "customer | closed": 928,
-    "customer | human": 90,
-    "customer | pending_human": 1,
+    "customer | closed": 1351,
+    "customer | human": 40,
+    "customer | pending_human": 4,
     "system | ai": 3,
-    "system | closed": 133,
-    "system | human": 13,
-    "system | pending_human": 1
+    "system | closed": 193,
+    "system | human": 8,
+    "system | pending_human": 2
   },
   "conversation_modes": {
     "ai": 42,
-    "closed": 255,
-    "human": 15,
-    "pending_human": 1
+    "closed": 353,
+    "human": 10,
+    "pending_human": 2
   },
   "channels": {
-    "whatsapp": 313
+    "whatsapp": 407
   },
-  "outbound_total": 883,
-  "outbound_blank_body": 53,
+  "outbound_total": 1138,
+  "outbound_blank_body": 62,
   "outbound_author_share": {
-    "agent": 39.6,
-    "system": 17.0,
-    "ai": 43.4
+    "agent": 38.3,
+    "system": 18.1,
+    "ai": 43.6
   },
   "old_export": {
     "messages": 1199,
@@ -56,26 +57,27 @@
       "out": 266
     },
     "matched": {
-      "in | False": 16,
-      "in | True": 917,
-      "out | False": 7,
-      "out | True": 259
+      "in | False": 0,
+      "in | True": 933,
+      "out | False": 0,
+      "out | True": 266
     },
     "outbound_author": {
-      "agent": 258,
-      "unmatched": 7,
+      "agent": 265,
       "customer": 1
     }
   },
   "eval_coverage": {
-    "real_cases": 99,
-    "matched_to_new_inbound": 95,
-    "inbound_total": 1059,
-    "inbound_unused": 964,
-    "expansion_pool": 266,
-    "expansion_by_language": {
-      "en": 219,
-      "es": 47
+    "real_cases": 256,
+    "inbound_total": 1560,
+    "inbound_with_body": 1356,
+    "turns": 797,
+    "candidates": 41,
+    "added_this_round": 33,
+    "added_by_language": {
+      "en": 26,
+      "es": 6,
+      "fr": 1
     }
   }
 }

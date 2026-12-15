@@ -99,6 +99,46 @@
       "zh-CN": ["Mono网底", "Mono 网底"]
     }
   },
+  "human hair": {
+    "aliases": {
+      "en": ["real hair"]
+    }
+  },
+  "color chart": {
+    "aliases": {
+      "en": ["colour chart"]
+    }
+  },
+  "hair extensions": {
+    "aliases": {
+      "en": ["hair extension"]
+    }
+  },
+  "hairpiece": {
+    "aliases": {
+      "en": ["hair unit", "hair units", "hair-units"]
+    }
+  },
+  "u-tip extensions": {
+    "aliases": {
+      "en": ["u-tip", "u tip", "u-tips"]
+    }
+  },
+  "flat-tip extensions": {
+    "aliases": {
+      "en": ["flat tip", "flat tips"]
+    }
+  },
+  "tape-in extensions": {
+    "aliases": {
+      "en": ["tape-in", "tape ins"]
+    }
+  },
+  "clip-in topper": {
+    "aliases": {
+      "en": ["clip-in toppers"]
+    }
+  },
   "extra light density": {
     "aliases": {
       "zh-CN": ["特稀"]
@@ -376,6 +416,39 @@
       "variants": [],
       "source": "manual_real_conversation_20261214",
       "_reason": "停用单字 wear 后保留磨损义项"
+    },
+    {
+      "key": "hair quality",
+      "status": "ready",
+      "zh-CN": "发质",
+      "en": "Hair quality",
+      "es": "Calidad del cabello",
+      "de": "Haarqualität",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "补拉历史对话客户来信 13 条，常出现在规格表 Hair quality 一栏；原词库无"
+    },
+    {
+      "key": "italian keratin",
+      "status": "ready",
+      "zh-CN": "意大利角蛋白",
+      "en": "Italian keratin",
+      "es": "Queratina italiana",
+      "de": "Italienisches Keratin",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "补拉历史对话客户询价 U-tip 时明确写 Italian keratin（3 条）；原词库只有 keratin"
+    },
+    {
+      "key": "weft",
+      "status": "ready",
+      "zh-CN": "发帘",
+      "en": "Weft",
+      "es": "Cortina de cabello",
+      "de": "Weft",
+      "variants": [],
+      "source": "manual_real_conversation_20261214",
+      "_reason": "补拉历史对话客户写 Weft hair extensions / weft（8 条）；原词库只有 genius weft、hand-tied weft 等长词，没有泛称 weft"
     }
   ]
 }

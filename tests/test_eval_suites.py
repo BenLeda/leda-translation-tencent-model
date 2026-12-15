@@ -13,7 +13,7 @@ def load(name):
 def test_official_eval_suites_are_separated_by_purpose():
     suites = load("suites.json")["suites"]
 
-    assert suites["inbound-real"]["cases"] == 223
+    assert suites["inbound-real"]["cases"] == 256
     assert suites["inbound-real"]["direction"] == "en/es/de/fr -> zh-CN"
     assert suites["outbound-regression"]["cases"] == 200
     assert suites["outbound-regression"]["purpose"] == "synthetic_regression_only"
@@ -25,7 +25,7 @@ def test_inbound_real_suite_contains_only_real_customer_messages():
     document = load("eval_inbound_real.json")
     cases = document["cases"]
 
-    assert len(cases) == 223
+    assert len(cases) == 256
     assert {case["source_language"] for case in cases} == {"en", "es", "de", "fr"}
     assert {case["origin"] for case in cases} == {"real"}
     assert {case["target_language"] for case in cases} == {"zh-CN"}

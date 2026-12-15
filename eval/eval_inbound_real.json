@@ -9,7 +9,7 @@
   "source": {
     "system": "b2bcs",
     "legacy_suite": "eval-set-114-20261211",
-    "description": "223 条脱敏后的真实客户来信；含 2026-12-14 全量重拉扩充的入站样本",
+    "description": "256 条脱敏后的真实客户来信；含 2026-12-14 全量重拉扩充的入站样本",
     "source_cases_sha256": "ad88e30804f14d4fcb3a72bb8e9b677c1460291c87d2cb0a25f6e3e80d44f996"
   },
   "privacy": "入库版本已脱敏邮箱、电话、长订单号、个人姓名、客户品牌、个人账号和街道地址；原始消息仍只在 .local",
@@ -7758,6 +7758,1178 @@
       "source_language": "fr",
       "target_language": "zh-CN",
       "text": "Je comprends parfaitement votre politique commerciale. Cependant, je suis particulièrement intéressé par la qualité de vos prothèses capillaires et j’aimerais vraiment pouvoir me fournir auprès de votre entreprise sur le long terme. Serait-il exceptionnellement possible de passer une commande en tant que particulier, quitte à respecter un minimum de commande ? Dans le cas contraire, pourriez-vous m’indiquer un revendeur auprès duquel je pourrais commander vos produits ? Je vous remercie par avance pour votre compréhension.",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "纯自然语句，无术语与实体；词库暂无 fr 列，expected_terms 留空；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0224",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "For personal use — I want to order 1 piece first to check the quality. Looking forward to your sales rep's quote and details.",
+      "expected_terms": [],
+      "must_keep": [
+        "1"
+      ],
+      "notes": "场景信号：quote；含实体：1；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0225",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hii are you there Ill try to start a business on hair wigs in pakistan Can i call you now?",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "纯自然语句，无术语与实体；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0226",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! I made an order a couple of months ago and it is falling apart. This is our second one that’s fallen apart. The first one lasted a lot longer than this. She has not washed her hair at home. It has all been done in the salon, so it has been done properly. And like once every 2 weeks. What can we do to get this fixed?",
+      "expected_terms": [],
+      "must_keep": [
+        "2"
+      ],
+      "notes": "含实体：2；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0227",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Yes, we do hair replacement in my studio, can you send me your price list and catalogue for men's hair system",
+      "expected_terms": [
+        {
+          "source": "hair replacement",
+          "translation": "毛发替代",
+          "variants": [
+            "毛发替代"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Hair system",
+          "translation": "头发系统",
+          "variants": [
+            "头发系统"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Price list",
+          "translation": "价格表",
+          "variants": [
+            "价格表"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：price、catalog、catalog；命中术语：hair replacement、Hair system、Price list、Studio；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0228",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "i'm interested in women's wig, can you send me more information Hello good morning I want it for now to make one order and I will see how it's going to be and then I make a few units to order so I sent you a video and I send you the order that I need and you tell me if you can make it and how much is the price",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：price、how much；命中术语：Wig；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0229",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi! It’s for reselling / B2B distribution in Germany. Once the first sample is approved, we plan to place regular bulk orders (starting with 50–100 pieces). Thanks!",
+      "expected_terms": [],
+      "must_keep": [
+        "50",
+        "100"
+      ],
+      "notes": "场景信号：bulk、sample；含实体：50、100；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0230",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello! Around three months ago, I made my first purchase from you, ordering just one item for my salon to check whether everything would arrive correctly and to see if the product was of good quality. After that purchase, my account was blocked. However, I was very happy with the quality of the item I received, and I am interested in purchasing more products from you. I would kindly like to ask you to unblock my account, as I would love to continue buying from you and remain a customer. Thank you very much for your attention. I look forward to hearing from you.",
+      "expected_terms": [
+        {
+          "source": "Customer",
+          "translation": "客户",
+          "variants": [
+            "客户"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Customer；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0231",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Individual user. I order about 5 systems a year for the past 20 years. I’m looking for a new supplier please.",
+      "expected_terms": [],
+      "must_keep": [
+        "5",
+        "20"
+      ],
+      "notes": "含实体：5、20；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0232",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi, thank you! We are a hair salon and hair-units business in Israel, and we sell the pieces to our clients, so we start with a small trial (1–2 pieces per color) and then order regularly. Please send photos (including the inside) and the price per piece of your ready-made clip-in toppers (9×13 cm silk top, 12–14\") and short 12\" wigs (lace front with mono top), in dark brown, light brown and honey blonde.",
+      "expected_terms": [
+        {
+          "source": "clip-in toppers",
+          "translation": "夹式头顶补发",
+          "variants": [
+            "夹式头顶补发"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Light Brown",
+          "translation": "浅棕色",
+          "variants": [
+            "浅棕色"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Dark Brown",
+          "translation": "深棕色",
+          "variants": [
+            "深棕色"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Lace Front",
+          "translation": "前额蕾丝",
+          "variants": [
+            "前额蕾丝"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "hair-units",
+          "translation": "发片 / 发块",
+          "variants": [
+            "发片",
+            "发块"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Ready-made",
+          "translation": "现货 / 成品",
+          "variants": [
+            "现货",
+            "成品"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Silk Top",
+          "translation": "真丝顶",
+          "variants": [
+            "真丝顶"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "toppers",
+          "translation": "头顶补发片",
+          "variants": [
+            "头顶补发片"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Blonde",
+          "translation": "金色",
+          "variants": [
+            "金色"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Front",
+          "translation": "前额 / 前部",
+          "variants": [
+            "前额",
+            "前部"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝 / 蕾丝网底",
+          "variants": [
+            "蕾丝",
+            "蕾丝网底"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [
+        "9×13",
+        "1",
+        "2",
+        "12",
+        "14"
+      ],
+      "notes": "场景信号：price、color；命中术语：clip-in toppers、Light Brown、Dark Brown、Lace Front；含实体：9×13、1、2、12；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0233",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "How long does it usually take for ordering and shipping so I have an estimate for future orders. And how long for custom orders",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "纯自然语句，无术语与实体；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0234",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, do you offer wholesale pricing for salons? [[单号]] (21/11/2026) Hello when can I expect my delivery? Thanks!",
+      "expected_terms": [
+        {
+          "source": "wholesale pricing",
+          "translation": "批发价",
+          "variants": [
+            "批发价"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [
+        "21",
+        "11",
+        "2026"
+      ],
+      "notes": "场景信号：wholesale；命中术语：wholesale pricing；含实体：21、11、2026；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0235",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I don’t understand this I want to place an order Can you send color sample I have a client I want to order for He has a hybrid system -",
+      "expected_terms": [
+        {
+          "source": "Color sample",
+          "translation": "颜色样本",
+          "variants": [
+            "颜色样本"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Client",
+          "translation": "客户",
+          "variants": [
+            "客户"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：color、sample；命中术语：Color sample、Client；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0236",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Should I send you an old piece ? Can you also share a color chart",
+      "expected_terms": [
+        {
+          "source": "Color Chart",
+          "translation": "色卡",
+          "variants": [
+            "色卡"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：color；命中术语：Color Chart；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0237",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi , can I see your pictures for Burmese curls",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "纯自然语句，无术语与实体；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0238",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "How long will it take to receive my order after I place it? I want to get full-head Weft hair extensions, how many packs do I need?",
+      "expected_terms": [
+        {
+          "source": "Hair extensions",
+          "translation": "接发",
+          "variants": [
+            "接发"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Weft",
+          "translation": "发帘",
+          "variants": [
+            "发帘"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Hair extensions、Weft；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0239",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I’m looking for a women’s PU single knot 7x9 16inch in dark colours",
+      "expected_terms": [
+        {
+          "source": "Single Knot",
+          "translation": "单结",
+          "variants": [
+            "单结"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Knot",
+          "translation": "结",
+          "variants": [
+            "结"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [
+        "7x9"
+      ],
+      "notes": "场景信号：inch；命中术语：Single Knot、Knot；含实体：7x9；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0240",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "We need a new hair unit please 🙏 Can you do it We have a copy of the original hair unit A REAL hair unit not synthetic We can send you the copy and measurements and hair color real hair not synthetic In the daytime ok still sleeping darling How much do you charge Because the last unit we only paid 356 $",
+      "expected_terms": [
+        {
+          "source": "hair color",
+          "translation": "发色",
+          "variants": [
+            "发色"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "hair unit",
+          "translation": "发片 / 发块",
+          "variants": [
+            "发片",
+            "发块"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "real hair",
+          "translation": "真人发",
+          "variants": [
+            "真人发"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Unit",
+          "translation": "顶",
+          "variants": [
+            "顶"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [
+        "356"
+      ],
+      "notes": "场景信号：how much、color；命中术语：hair color、hair unit、real hair、Unit；含实体：356；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0241",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, thank you for your reply. I am waiting for your quotation: U-tip, 22 inch / 55 cm, 1 g per strand, blonde and dark brown. Please send the price per 100 g for double drawn and for single drawn separately, the shipping cost to Naples with delivery time, and the cost of a sample. Please also send your company name and your website or Alibaba store link, and tell me which payment methods you accept. Thank you.",
+      "expected_terms": [
+        {
+          "source": "Shipping cost",
+          "translation": "运费",
+          "variants": [
+            "运费"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Dark Brown",
+          "translation": "深棕色",
+          "variants": [
+            "深棕色"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Blonde",
+          "translation": "金色",
+          "variants": [
+            "金色"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Store",
+          "translation": "商店",
+          "variants": [
+            "商店"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "u-tip",
+          "translation": "U-tip接发",
+          "variants": [
+            "U-tip接发"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Tip",
+          "translation": "发尖",
+          "variants": [
+            "发尖"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [
+        "22",
+        "55",
+        "1",
+        "100"
+      ],
+      "notes": "场景信号：price、inch、sample；命中术语：Shipping cost、Dark Brown、Blonde、Store；含实体：22、55、1、100；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0242",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello, Thank you for your message. We are currently in the process of launching our boutique luxury hair replacement brand in Poland, specializing in high-end silk top toppers for private clients. Because we are setting up our new brand portfolio and private-label packaging, our official e-commerce store and local studio are currently in pre-launch mode. However, we are ready to place our initial sample orders immediately to test your quality for our upcoming collection, followed by regular B2B restocks. Please let us know how we can proceed with ordering the samples we discussed. Best regards",
+      "expected_terms": [
+        {
+          "source": "hair replacement",
+          "translation": "毛发替代",
+          "variants": [
+            "毛发替代"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Silk Top",
+          "translation": "真丝顶",
+          "variants": [
+            "真丝顶"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "toppers",
+          "translation": "头顶补发片",
+          "variants": [
+            "头顶补发片"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Studio",
+          "translation": "工作室",
+          "variants": [
+            "工作室"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Store",
+          "translation": "商店",
+          "variants": [
+            "商店"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "End",
+          "translation": "发尖",
+          "variants": [
+            "发尖"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：stock、sample；命中术语：hair replacement、Silk Top、toppers、Studio；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0243",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Thank you for your reply. I am interested in testing premium human hair toppers, particularly silk top, closed lace and lightweight mono bases, in sizes around 6×7”, 7×7” and 8×8”. I am looking for natural-looking, soft, high-quality hair with a density of approximately 110–130%, in lengths of 16–20 inches. Could you please connect me with a B2B sales representative who can help me choose suitable samples and provide wholesale prices, customization options and production lead times? Best regards,",
+      "expected_terms": [
+        {
+          "source": "Customization",
+          "translation": "个性化定制",
+          "variants": [
+            "个性化定制"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Human Hair",
+          "translation": "真人发",
+          "variants": [
+            "真人发"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "mono bases",
+          "translation": "Mono网底",
+          "variants": [
+            "Mono网底"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "20 Inches",
+          "translation": "20英寸",
+          "variants": [
+            "20英寸"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Silk Top",
+          "translation": "真丝顶",
+          "variants": [
+            "真丝顶"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "toppers",
+          "translation": "头顶补发片",
+          "variants": [
+            "头顶补发片"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Lace",
+          "translation": "蕾丝 / 蕾丝网底",
+          "variants": [
+            "蕾丝",
+            "蕾丝网底"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [
+        "6×7",
+        "7×7",
+        "8×8",
+        "110",
+        "130%",
+        "16",
+        "20"
+      ],
+      "notes": "场景信号：wholesale、size、price、inch；命中术语：Customization、Human Hair、mono bases、20 Inches；含实体：6×7、7×7、8×8、110；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0244",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hi I am looking for110% density Skin Color 410 skin size8x10 Natural looking please send specs with price thank you",
+      "expected_terms": [
+        {
+          "source": "Density",
+          "translation": "密度",
+          "variants": [
+            "密度"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [
+        "410"
+      ],
+      "notes": "场景信号：size、price、density、color；命中术语：Density；含实体：410；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0245",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I will send these details once I have seen the goods. For now, I would just like an idea of ​​the products you have—along with their images and prices—and if I am satisfied, we can proceed with the steps you mentioned.",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：price；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0246",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I would like to inquire about wholesale prices for men’s and women’s wigs.",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：wholesale、price；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0247",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "I will use your products a lot and I would like to recommend personally from the company to my person I want to recommend a wig, and I tried to recommend through your website, but I didn't know I buy hair for myself I trust your products a lot and I want to buy for me But every two months I need a wig, and I don't want to buy from the barber because it asks me for its price twice the price you sell, please help me with this I want to buy a hair wig for my head Please help me with this request",
+      "expected_terms": [
+        {
+          "source": "Wig",
+          "translation": "假发",
+          "variants": [
+            "假发"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：price；命中术语：Wig；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0248",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "Hello Can I see your type the hair you have Virgins hair For salle I want to see some video of your hair",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "纯自然语句，无术语与实体；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0249",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "en",
+      "target_language": "zh-CN",
+      "text": "‏i want to make order can i speak with someone human and not ai",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "纯自然语句，无术语与实体；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0250",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Buenas tardes, estoy interesada en introducir prótesis capilares en mi negocio. Estoy buscando prótesis capilares o toppers femeninos y también masculinos Me gustaría saber si disponen de ambas Y también quiero saber si disponen de prótesis autoadhesivas. Gracias",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "纯自然语句，无术语与实体；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0251",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Hola buenas tardes! Estoy buscando una protesis de pelo natural de pelo corto",
+      "expected_terms": [
+        {
+          "source": "Pelo",
+          "translation": "头发",
+          "variants": [
+            "头发"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "命中术语：Pelo；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0252",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Si por favor El link para poder fotos de esa protesis Tengo la cabeza muy pequeña y y mi gran problema es que me he quedado sin flequillo, y la frente mas amplia",
+      "expected_terms": [],
+      "must_keep": [],
+      "notes": "场景信号：problema；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0253",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Me gustaría saber los precios que manejas en las Extenciones de cabello natural Me gustaría ir en persona ala tienda de Los Ángeles Me interesa saber los precios de mayoreo Son para uso de mi salón",
+      "expected_terms": [
+        {
+          "source": "Cabello",
+          "translation": "头发",
+          "variants": [
+            "头发"
+          ],
+          "accepted_variants": []
+        },
+        {
+          "source": "Tienda",
+          "translation": "商店",
+          "variants": [
+            "商店"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：precio；命中术语：Cabello、Tienda；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0254",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "Hola ¿Que precio tienen sus prótesis capilares?",
+      "expected_terms": [
+        {
+          "source": "Precio",
+          "translation": "价格",
+          "variants": [
+            "价格"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：precio；命中术语：Precio；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0255",
+      "origin": "real",
+      "scene": "sales",
+      "tone": "direct",
+      "source_language": "es",
+      "target_language": "zh-CN",
+      "text": "¿Me puedes envíar catálogo por favor? ¿Tienes un modelo que se llama SILVER? No pude abrir el catálogo ¿Puedes escribirme en español porfavor?",
+      "expected_terms": [
+        {
+          "source": "Catálogo",
+          "translation": "产品目录",
+          "variants": [
+            "产品目录"
+          ],
+          "accepted_variants": []
+        }
+      ],
+      "must_keep": [],
+      "notes": "场景信号：catálog；命中术语：Catálogo；术语自动标注，待业务复核",
+      "provenance": "b2bcs-pull-20261214",
+      "human_review": {
+        "gold_translation": "",
+        "verdict": "",
+        "reviewer": "",
+        "reviewed_at": "",
+        "notes": ""
+      }
+    },
+    {
+      "id": "ev-0256",
+      "origin": "real",
+      "scene": "other",
+      "tone": "direct",
+      "source_language": "fr",
+      "target_language": "zh-CN",
+      "text": "Seriez-vous en mesure de réaliser une prothèse sur mesure correspondant à ma demande ?",
       "expected_terms": [],
       "must_keep": [],
       "notes": "纯自然语句，无术语与实体；词库暂无 fr 列，expected_terms 留空；术语自动标注，待业务复核",

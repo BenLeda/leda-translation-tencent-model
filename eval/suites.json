@@ -4,7 +4,7 @@
   "suites": {
     "inbound-real": {
       "file": "eval/eval_inbound_real.json",
-      "cases": 223,
+      "cases": 256,
       "direction": "en/es/de/fr -> zh-CN",
       "purpose": "real_customer_comprehension",
       "origin": "real",

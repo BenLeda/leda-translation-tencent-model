@@ -121,6 +121,22 @@ SPAM = re.compile(
     r"affecting conversions|linktree|work as a|looking for a job|salary)\b"
 )
 
+# 供应商/工厂来推销原料或代工，不是我们要服务的客户来信。
+SUPPLIER_SOLICITATION = re.compile(
+    r"(?i)\b(?:i am|i'm|we are|we're)\s+(?:an?\s+)?(?:[a-z-]+\s+){0,5}"
+    r"(?:supplier|manufacturer|exporter|wholesaler)\b"
+    r"|\bwe\s+(?:manufacture|produce|export)\b"
+    r"|\bwe can offer you\b"
+)
+
+# 和假发业务无关的健康/家庭闲聊，不放进产品翻译评测。
+OFF_TOPIC_PERSONAL = re.compile(r"(?i)\b(?:hospital|thrush|nappy|poos)\b|\bbaby(?:'s)?\s+been\b")
+
+# 只打招呼或道谢、没有业务信息的短消息，测不出产品翻译能力。
+SMALL_TALK = re.compile(
+    r"(?is)^(?:hi|hello|hey)\b.{0,80}\b(?:how are you|thank(?:s| you))\b.{0,40}$"
+)
+
 # 别的商家的自动回复混进了客户来信，不是客户原话。
 AUTO_REPLY = re.compile(
     r"(?i)(?:gracias por (?:comunicarte|contactar)|c[o\u00f3]mo podemos ayudarte|thanks for contacting us)"
@@ -389,6 +405,15 @@ def main() -> None:
         if SPAM.search(text):
             dropped["spam"] += 1
             continue
+        if SUPPLIER_SOLICITATION.search(text):
+            dropped["supplier_solicitation"] += 1
+            continue
+        if OFF_TOPIC_PERSONAL.search(text):
+            dropped["off_topic_personal"] += 1
+            continue
+        if SMALL_TALK.fullmatch(text):
+            dropped["small_talk"] += 1
+            continue
         if AUTO_REPLY.search(text):
             dropped["auto_reply"] += 1
             continue
@@ -424,6 +449,7 @@ def main() -> None:
 
         case = build_case({**turn, "text": redacted}, language, glossary)
         case["_conversation_id"] = turn["conversation_id"]
+        case["_message_ids"] = turn["message_ids"]
         candidates.append(case)
 
     # 每个会话最多保留 N 条，优先正文更长、带术语/实体的。
@@ -477,6 +503,7 @@ def main() -> None:
                         "language": case["source_language"],
                         "scene": case["scene"],
                         "terms": [t["source"] for t in case["expected_terms"]],
+                        "message_ids": case.get("_message_ids") or [],
                         "text": case["text"],
                     }
                     for case in capped
@@ -497,6 +524,7 @@ def main() -> None:
     next_id = max(int(case["id"].split("-")[1]) for case in eval_doc["cases"]) + 1
     for offset, case in enumerate(capped):
         case["id"] = f"ev-{next_id + offset:04d}"
+        case.pop("_message_ids", None)
     eval_doc["cases"].extend(capped)
     eval_doc["direction"] = "en/es/de/fr -> zh-CN"
     eval_doc["source"]["description"] = (

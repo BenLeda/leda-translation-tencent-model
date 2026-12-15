@@ -1,8 +1,8 @@
 # 术语库变更说明（2026-12-14）
 
-依据：真实客户来信 / 人工客服回复（313 个会话、2067 条消息）+ 真实入站评测的 37 行术语核对单。原始正文只在本地 `.local/`，本报告只记聚合数。
+依据：真实客户来信 / 人工客服回复（最终 407 个会话、2698 条消息）+ 真实入站评测的 37 行术语核对单。原始正文只在本地 `.local/`，本报告只记聚合数。
 
-当前词库：1004 条，其中可用 995 条、停用 9 条；本轮人工新增 22 条。
+当前词库：1007 条，其中可用 998 条、停用 9 条；本轮人工新增 25 条。
 
 ## 1. 修正“翻译与真实要求不一致”
 
@@ -14,7 +14,7 @@
 | 蕾丝 / 前头 / 中 / 密 等 8 条飞书单字词 | 与主条目共用英文键，后加载覆盖主条目 | 停用，中文简称并入主条目 aliases | `medium density` 被覆盖成“中”、`front` 成“前头”、`lace` 成“蕾丝” |
 | Silk/Mono Top + Realistic Scalp | 斜杠被拆开，任何 silk 都锁整串 | 整串匹配（atomic） | 真实来信 “silk base / silk top” 会被误锁 |
 
-## 2. 对话里有、词库原来没有：已补 22 条
+## 2. 对话里有、词库原来没有：已补 25 条
 
 | 中文 | English | 真实出现 |
 |---|---|---|
@@ -40,6 +40,9 @@
 | 定制包装 | Custom packaging | 客户 4 条 |
 | 即戴 | Ready-to-wear | 客户写 ready-to-wear wigs |
 | 磨损 | Wear and tear | 停用单字 wear 后保留义项 |
+| 发质 | Hair quality | 客户规格表 13 条（Hair quality 一栏） |
+| 意大利角蛋白 | Italian keratin | 客户询价 U-tip 3 条（Italian keratin bond） |
+| 发帘 | Weft | 客户 8 条（Weft hair extensions / Genius Weft）；原来只有各种长词发帘 |
 
 ## 3. 别名（不新增概念，只认真实说法）
 
@@ -50,11 +53,22 @@
 - `i-tip / i tip / i-tips` → I-tip接发（客服写 “I tip and tape”）
 - `网底` → Base；`蕾丝` → Lace；`前头` → Front；`特稀 / 稀 / 中 / 密` 只作中文输入别名，不参与英文原文的子串匹配
 - `light to medium density / light-to-medium density` → 稀中
+- `real hair` → human hair（客户 3 条：“real hair not synthetic”）
+- `colour chart` → color chart（客户 4 条，英式拼写）
+- `hair extension` → hair extensions（客户 4 条，单数）
+- `hair unit / hair units / hair-units` → hairpiece（客户 7 条；不改 `unit=顶` 的量词条目，靠长词优先锁定）
+- `u-tip / u tip / u-tips` → U-tip接发（客户 5 条，原词库只有 U-Tip Extensions）
+- `flat tip / flat tips` → 扁平接发（客户 2 条）
+- `tape-in / tape ins` → 胶贴式接发（客户 2 条；长于已有的 tape in）
+- `clip-in toppers` → 夹式头顶补发（客户 2 条，原词库只有单数 clip-in topper）
 
 ## 4. 待业务确认（本轮没硬改）
 
 - 单独出现的 `closure`（客户 1 条）：是“蕾丝闭合 / 闭合片”还是具体 4×4、5×5，需按上下文定，暂不建通用条目。
 - 单独出现的 `injected`（客户 6 条）：可能指 injected hair 或 injected skin base，已有长词条目覆盖，暂不建通用条目。
+- `Burmese curls`（客户 2 条）：中文行业叫法“缅甸卷”待业务确认，暂不建条目。
+- `closed lace`（客户 1 条）：出现频次太低，暂不建条目。
+- `hair replacement` 现译“毛发替代”、`hair system` 现译“头发系统”：行业口语更常说“补发 / 男士假发”，但改主译法会影响已有评测快照（`ev-0106`、`ev-0144` 等），留待业务拍板后连同评测一起改。
 - 新加的西班牙语 / 德语译法（批发账户、营业执照、退换货政策等）是按行业常规写的，建议同事过一眼。
 
 ## 5. 与同事修改版的合并状态
