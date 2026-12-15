@@ -61,6 +61,8 @@ ssh wig-compare "cd ~/wig-compare/repo && git pull --ff-only && bash scripts/res
 ```
 
 - 端口：`8080` 是本翻译页/接口；`8000` 是旧版 `/v1/translate` 接口服务，互不影响。
+- HTTPS（2026-12-14 加）：Caddy 2.6.2 装在宿主机，`/etc/caddy/Caddyfile` 把 `https://104.223.73.3.sslip.io` 反代到 `127.0.0.1:8080`，自动向 Let's Encrypt 申请并续期证书；80/443 已对外。临时域名走 sslip.io，公司自有域名拿到后把 A 记录指到 104.223.73.3，改 Caddyfile 一行即可切换。HTTP 8080/8000 仍然开着，给旧链接用。
+- 注意：服务端目前**无状态**，`/v1/quick`、`/v1/translate` 不落任何翻译记录；要收集运营反馈，还得加日志表、反馈/实发接口和扩展，HTTPS 只是传输层。
 - 服务器只有 2 核 4 GiB，别在上面做本地推理。
 - 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令）、`POLISH_API_URL/KEY`（Requesty，润色关闭）、`ALIYUN_*`（已停用）。
 
