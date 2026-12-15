@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 步骤 | 机翻 → 占位符还原 → 评审 | 一次出译文 → 占位符还原 → 评审 |
 | 术语怎么保证 | 占位符锁定 | 同样占位符锁定，并额外告诉模型占位符里是什么词 |
-| 语气/润色 | 不做（2026-12-15 整条链路已删除） | 不做（同上） |
+| 语气/润色 | 不判断（代码保留，默认关闭） | 同左 |
 | 兜底 | 评审不过重译 / 退回机翻 | 同上 |
 
 两条线共用 `app/translation_service.py`：术语锁定、占位符还原、review、重译、兜底都在这一处，换引擎只换 provider。
@@ -30,7 +30,7 @@
 
 变形交给模型，代码不维护变形表——一个词用哪种形态取决于它在句子里的角色，穷举不下。代码只负责划边界和事后校验。
 
-译文只有「术语锁 + 翻译规则 + review」三件事，prompt 里没有语气段，后面也没有第二段润色模型。
+接口不接收 `tone` / `scene`，prompt 里也不写语气段；润色代码保留但默认关闭（`POLISH_ENABLED=false`），不要在生产打开。
 
 ## 对照页（打开就能用）
 
@@ -58,6 +58,8 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 ```
 
 页面就一件事：选好源语言和目标语言，粘一句话，点翻译，出译文、耗时、花费（按 token 折算）和 review 结果。页面只跑腾讯一条链路，不陪着对照链路付钱和等待。横评接口 `/v1/compare` 还在，给内部比引擎用，页面不调它。页面下方一行累计：翻了几次、合计多少钱、平均多久。
+
+接口不判断语气：请求体只有 `text` / `source_language` / `target_language`，服务端不按原文猜语气，prompt 里也没有 `Tone baseline`。返回里的 `tone` 恒为 `plain`，表示没做语气对齐。
 
 支持语种跟着术语库走：中文（简体）、English、Español、Deutsch。不是模型只能翻四种——Hy-MT 本身支持三十多种——而是**词库里有哪几列就开哪几个语种**。没有词库兜着的语种，翻出来就是裸翻，术语、品牌名、规格全靠模型猜，拿出来给客户看没有意义。
 
@@ -89,17 +91,13 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 服务器启动脚本会把 `data/` 挂到容器的 `/data`，重建容器不会丢反馈。运营账号用 `API_KEYS=name:key,...` 按人签发；反馈查看权限用 `FEEDBACK_ADMIN_CALLERS=ben` 配置。
 
-## 语气 / 润色已彻底删除（2026-12-15）
+## 语气不判断，润色代码保留
 
-业务确认润色没用：30 条话术里润色改了 24 条，8 条凭空加话，还多 1.2 秒和一份钱。
-所以整条链路删干净，而不是关开关：
+业务确认润色没用：30 条话术里润色改了 24 条，8 条凭空加话，还多 1.2 秒和一份钱。处理方式是「停用而不是删除」：
 
-- 删除 `app/polish_agent.py`、`tests/test_polish_agent.py`、`scripts/bench_polish_models.py`
-- 删除 `POLISH_*` 全部配置项与 `tone` / `polish_applied` 返回字段、`scene` / `tone` 请求参数
-- 删除 `hunyuan_provider.py` 里的 `Tone baseline: {tone}` 与三档 `_TONE_RULES`
-- 删除 `compare_service.py` 里按键猜语气的 `infer_tone`
-
-翻译就是术语占位符硬锁 → 模型一次出稿 → 后处理 → 规则 review，没有语气判断，也不再有第二个模型。
+- 接口层：`TranslateRequest` / `CompareRequest` 不再接收 `scene` / `tone`，`main.py` 不往下传
+- 行为层：`compare_service` 不再调用 `infer_tone`，`translation_service` 不再调用 `_resolve_tone`，`hunyuan_provider` 只有显式传 tone 时才注入 `Tone baseline`
+- 代码保留：`app/polish_agent.py`、`infer_tone`、`_TONE_RULES`、`POLISH_*` 配置全部留在仓库里，默认关闭；以后要恢复，把 tone 接回请求即可
 
 ## 怎么配置
 
@@ -146,7 +144,7 @@ API_KEY=<给同事的访问口令>
 命令：
 
 ```bash
-./.venv/Scripts/python.exe scripts/cross_eval.py --arms aliyun_locked --cases eval/eval_zh.json
+./.venv/Scripts/python.exe scripts/cross_eval.py --arms aliyun_locked,aliyun_polish --cases eval/eval_zh.json
 TENCENT_API_KEY=... TENCENT_MODEL=... TENCENT_BASE_URL=... ./.venv/Scripts/python.exe scripts/cross_eval.py --arms tencent_single --cases eval/eval_zh.json
 ```
 
@@ -158,7 +156,7 @@ TENCENT_API_KEY=... TENCENT_MODEL=... TENCENT_BASE_URL=... ./.venv/Scripts/pytho
 | 实体保真 | 数字、尺寸、SKU、链接、邮箱是否逐字保留 | 自动 |
 | 语言正确 | 目标语言是否混入中文或第三种语言 | 自动 |
 | 幻觉/增译 | 是否出现原文没有的承诺、折扣、交期 | 规则 + 人工复核 |
-| 致歉表达 | 原文有道歉时译文是否保留道歉语气 | 人工，30 条盲评 |
+| 语气达标 | 报价是否干脆、道歉是否先致歉后给方案 | 人工，30 条盲评 |
 | 延迟 | 端到端 p50 / p95，含重试 | 自动 |
 | 成本 | 每千条多少钱（按输入输出 token 计） | 自动 |
 | 稳定性 | 同一句跑 3 次，译文差异多大、失败率多少 | 自动 |
@@ -411,6 +409,8 @@ Invoke-RestMethod `
     }
   ],
   "warnings": [],
+  "tone": "plain",
+  "polish_applied": false,
   "needs_human": false,
   "review": {
     "passed": true,
@@ -422,7 +422,7 @@ Invoke-RestMethod `
 
 `language_confidence` 低于 `LANGUAGE_CONFIDENCE_THRESHOLD` 时会返回警告。调用方只应保存达到阈值、且属于支持语种的首次检测结果。
 
-`needs_human=true` 表示评审没通过，建议人工看一眼再发。
+`tone` 为 `plain` 表示这次没有做语气对齐（润色关闭、方向不支持或被守卫拦下），返回的就是机翻原文。`needs_human=true` 表示评审没通过，建议人工看一眼再发。
 
 ## Agent 对接流程
 
@@ -434,21 +434,22 @@ Invoke-RestMethod `
   -> 返回客户语言回复并交给渠道 Agent 发送
 ```
 
-## 翻译质量流水线（评审）
+## 翻译质量流水线（润色 + 评审）
 
-出稿之后只有一步规则评审：
+机翻之后还有两步，都可以单独关掉：
 
 ```text
-术语匹配 -> 占位符锁定 -> 机翻 -> 回填 -> 在线规则评审 -> 返回
-                                            |
-                               术语类：确定性替换后复检
-                               语义/语种/长度：带问题重译一次
-                               仍不通过：回退机翻原文 + needs_human
+术语匹配 -> 占位符锁定 -> 机翻 -> 回填 -> [润色] -> 在线规则评审 -> 返回
+                                                   |
+                                      术语类：确定性替换后复检
+                                      语义/语种/长度：带问题重译一次
+                                      仍不通过：回退机翻原文 + needs_human
 ```
 
+- **润色**（`app/polish_agent.py`）：只处理中文→英/西，只改语气不改事实。三档 tone：`direct`（报价、规格、库存、交期）、`neutral-business`（默认）、`apologetic`（投诉、延误、错发）。800ms 超时、原文超 200 字、长度增幅超 30%、丢了数字或 SKU、换了术语、多出承诺——任何一条命中就直接退回机翻并标 `tone=plain`。默认关闭（`POLISH_ENABLED=false`）。
 - **评审**（`app/review_agent.py`）：纯规则、不调模型、单条低于 10ms。查实体、术语、语种、长度比、否定、承诺、同语回显，结果放在 `review.issues`。术语漏译且源词还留在译文里时给确定性替换，其余交给重译一次或兜底。
 
-评审不阻塞返回：评审失败标记人工，不返回半修好的结果。润色链路已于 2026-12-15 删除。
+两步都不阻塞返回：润色失败退机翻，评审失败标记人工，不返回半修好的结果。
 
 ## 配置项
 
@@ -473,6 +474,11 @@ Invoke-RestMethod `
 | `REVIEW_ENABLED` | `true` | 是否开启译后规则评审 |
 | `REVIEW_LENGTH_MIN` | `0.4` | 译文/原文长度比下限 |
 | `REVIEW_LENGTH_MAX` | `2.5` | 译文/原文长度比上限 |
+| `POLISH_ENABLED` | `false` | 是否开启译后语气润色（仅中文→英/西） |
+| `POLISH_MODEL` | 空 | 润色用的模型；留空则复用 `TRANSLATION_MODEL` |
+| `POLISH_TIMEOUT_SECONDS` | `0.8` | 润色超时，超时直接用机翻结果 |
+| `POLISH_MAX_CHARS` | `200` | 原文超过该长度跳过润色 |
+| `POLISH_MAX_GROWTH` | `1.30` | 润色后长度增幅上限，超过判为编造 |
 
 应用启动时会自动读取项目根目录的 `.env`，但真实进程环境变量优先。`.env` 已被 Git 忽略，不会上传；请只提交 `.env.example`。
 

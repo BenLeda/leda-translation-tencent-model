@@ -1,7 +1,7 @@
 """逐条抄检译文：语法、词序、内容偏差。
 
-用单独的审计模型（AUDIT_API_URL / AUDIT_API_KEY / AUDIT_MODEL），
-跟线上翻译不是同一个模型，避免「自己批自己」。
+调用的是润色那条网关（POLISH_*），跟线上翻译不是同一个模型，
+避免「自己批自己」。
 
     python scripts/grammar_audit.py                    # 最新一份 reports/eval_zh_*.json
     python scripts/grammar_audit.py reports/xxx.json
@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import os
 import re
 import sys
 from datetime import datetime
@@ -66,10 +65,10 @@ def _parse(raw: str) -> dict:
 
 async def audit(rows: list[dict], concurrency: int) -> list[dict]:
     client = OpenAICompatibleChatClient(
-        api_url=os.getenv("AUDIT_API_URL", ""),
-        api_key=os.getenv("AUDIT_API_KEY", ""),
-        model=os.getenv("AUDIT_MODEL", ""),
-        # 离线跑，等得起。
+        api_url=settings.polish_api_url,
+        api_key=settings.polish_api_key,
+        model=settings.polish_model,
+        # 润色那 3.5 秒是给线上延迟用的；抄检是离线跑，等得起。
         timeout_seconds=60.0,
         temperature=0.0,
         error_prefix="grammar_audit",

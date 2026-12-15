@@ -27,7 +27,7 @@ def build():
     return provider, stub
 
 
-def test_prompt_carries_approved_terms_and_no_tone_block():
+def test_prompt_carries_tone_and_approved_terms():
     provider, stub = build()
     request = ProviderTranslationRequest(
         text="抱歉，这批货的发网偏紧，我们补发两顶。",
@@ -35,6 +35,7 @@ def test_prompt_carries_approved_terms_and_no_tone_block():
         target_language="en",
         glossary_terms=[{"source": "发网", "translation": "wig net"}],
         protected_placeholders=[],
+        tone="apologetic",
     )
 
     out = asyncio.run(provider.translate(request))
@@ -42,9 +43,9 @@ def test_prompt_carries_approved_terms_and_no_tone_block():
     system, user = stub.calls[0]
     assert out == "ok"
     assert user == request.text
+    assert "apology" in system                # 语气进了 prompt
     assert "发网 => wig net" in system        # 术语进了 prompt
     assert "English" in system
-    assert "Tone baseline" not in system      # 润色/语气已彻底移除
     # 曾经因为「plus one clear next step」这句，模型给一句缺货自动补了一句
     # 原文没有的追问，所以这条禁令必须在 prompt 里。
     assert "one-sentence source stays one sentence" in system
@@ -59,6 +60,7 @@ def test_prompt_keeps_feedback_from_review():
         glossary_terms=[],
         protected_placeholders=[],
         feedback=("数字 13x4 被改写",),
+        tone="direct",
     )
 
     asyncio.run(provider.translate(request))

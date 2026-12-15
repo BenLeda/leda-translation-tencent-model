@@ -7,6 +7,9 @@ from pydantic import BaseModel, Field, field_validator
 
 LanguageCode = Literal["zh-CN", "en", "es", "de"]
 SourceLanguageCode = Literal["auto", "zh-CN", "en", "es", "de"]
+SceneCode = Literal["sales", "maintenance", "expansion"]
+ToneCode = Literal["direct", "neutral-business", "apologetic"]
+ReportedToneCode = Literal["plain", "direct", "neutral-business", "apologetic"]
 
 
 class TranslateRequest(BaseModel):
@@ -15,6 +18,8 @@ class TranslateRequest(BaseModel):
     text: str = Field(min_length=1)
     source_language: SourceLanguageCode = "auto"
     target_language: LanguageCode
+    # 语气对齐已停用：接口不再接收 scene / tone，代码保留在下方类型与
+    # compare_service.infer_tone、hunyuan_provider._TONE_RULES 里，别再接回请求。
 
     @field_validator("text")
     @classmethod
@@ -53,6 +58,8 @@ class TranslateResponse(BaseModel):
     target_language: LanguageCode
     glossary_terms: list[GlossaryTerm] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+    tone: ReportedToneCode = "plain"
+    polish_applied: bool = False
     needs_human: bool = False
     review: dict | None = None
 
@@ -64,6 +71,8 @@ class HealthResponse(BaseModel):
     translation_provider: str
     general_translation_ready: bool
     translation_ready: bool
+    polish_enabled: bool = False
+    polish_ready: bool = False
     review_enabled: bool = True
 
 

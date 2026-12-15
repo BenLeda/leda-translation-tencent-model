@@ -1,7 +1,7 @@
 """对照页的后端：同一句话同时走两条链路，结果并排返回。
 
-A 阿里云：机翻 -> 术语占位符还原
-B 腾讯：Hy-MT 一次出译文，术语和翻译规则都写在 prompt 里（一次调用）
+A 阿里云：机翻 -> 术语占位符还原 -> 润色模型（两次调用）
+B 腾讯：Hy-MT 一次出译文，语气和术语都写在 prompt 里（一次调用）
 """
 from __future__ import annotations
 
@@ -22,6 +22,34 @@ ARM_TIMEOUT_SECONDS = 25.0
 # 成本口径：阿里通用版 ¥58/百万字符；腾讯 Hy-MT3 输入 ¥0.5、输出 ¥2 每百万 token。
 ALIYUN_CNY_PER_CHAR = 58 / 1_000_000
 TENCENT_CNY_PER_TOKEN = (0.5 / 1_000_000, 2.0 / 1_000_000)
+
+# 语气不该让人选：客服打那句话的时候，心里想的是「我在道歉」还是「我在报价」，
+# 文字里本来就有信号。这里只做粗判，判不准就按常规商务。
+_APOLOGETIC_MARKERS = (
+    "抱歉", "对不起", "不好意思", "道歉", "延误", "延迟", "退款", "退货",
+    "投诉", "破损", "损坏", "漏发", "错发", "缺货", "补发", "色差",
+    "sorry", "apolog", "refund", "delay", "damaged", "broken", "wrong item",
+    "missing", "compensat", "disculpa", "perdón", "perdon", "lamentamos",
+    "retraso", "reembolso", "dañado", "faltante",
+)
+_DIRECT_MARKERS = (
+    "单价", "报价", "价格", "多少钱", "库存", "现货", "起订量", "交期",
+    "工期", "折扣", "运费",
+    "price", "quote", "quotation", "stock", "moq", "lead time", "discount",
+    "shipping cost", "how much",
+    "precio", "cotización", "cotizacion", "descuento", "envío", "envio",
+)
+
+
+def infer_tone(text: str) -> str:
+    """按文本内容猜语气，判不出来就按常规商务。"""
+    lowered = text.casefold()
+    if any(marker in lowered for marker in _APOLOGETIC_MARKERS):
+        return "apologetic"
+    if any(marker in lowered for marker in _DIRECT_MARKERS):
+        return "direct"
+    return "neutral-business"
+
 
 @dataclass(frozen=True)
 class ArmResult:
@@ -62,7 +90,7 @@ class CompareService:
                 reviewer=reviewer,
                 protected_names=protected_names,
             ),
-            # 腾讯这条一次出稿，术语和翻译规则都由 provider 的 prompt 负责。
+            # 腾讯这条没有第二段润色，语气由 provider 的 prompt 负责。
             "tencent": TranslationService(
                 glossary,
                 0.80,
@@ -82,6 +110,7 @@ class CompareService:
         text: str,
         source_language: str,
         target_language: str,
+        tone: str | None = None,
     ) -> ArmResult:
         """只跑生产链路一条，页面用这个，不陪着对照链路付钱和等待。"""
         return await self._run(
@@ -90,6 +119,7 @@ class CompareService:
             text,
             source_language,
             target_language,
+            tone,
         )
 
     async def compare(
@@ -97,9 +127,12 @@ class CompareService:
         text: str,
         source_language: str,
         target_language: str,
+        tone: str | None = None,
     ) -> dict:
+        # 语气自动判断已停用（infer_tone 仍保留在文件里，需要时可手动接回）。
+        resolved_tone = tone
         results = await asyncio.gather(
-            *(self._run(name, service, text, source_language, target_language)
+            *(self._run(name, service, text, source_language, target_language, resolved_tone)
               for name, service in self._services.items())
         )
         detected = next(
@@ -109,6 +142,7 @@ class CompareService:
         return {
             "arms": [result.as_dict() for result in results],
             "detected_language": detected,
+            "tone": resolved_tone,
         }
 
     async def _run(
@@ -118,6 +152,7 @@ class CompareService:
         text: str,
         source_language: str,
         target_language: str,
+        tone: str | None,
     ) -> ArmResult:
         # 每个任务自己的用量计数器，先清零，跑完读回来算钱。
         reset_usage()
@@ -130,7 +165,7 @@ class CompareService:
             return ArmResult(arm, False, "", elapsed(), "这条链路还没配好接口凭据。")
         try:
             result = await asyncio.wait_for(
-                service.translate(text, source_language, target_language),
+                service.translate(text, source_language, target_language, tone=tone),
                 timeout=ARM_TIMEOUT_SECONDS,
             )
         except asyncio.TimeoutError:

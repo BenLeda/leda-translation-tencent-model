@@ -35,8 +35,8 @@
 | `extension/` | Chrome / Edge 的 WhatsApp Web 扩展（安装见 `extension/README.md`） |
 | `eval/eval_zh_200.json` | 评测集 200 条（英 70 / 西 65 / 德 65） |
 
-已废弃、不要再接：阿里云机翻那条对照链路（`app/aliyun_mt.py` 只留作行评测参照，页面不再并排展示）。
-**润色已彻底删除（2026-12-15）**：业务确认不需要额外措辞，`app/polish_agent.py` 及其测试、基准脚本、`POLISH_*` 配置、`tone` / `scene` 参数、prompt 里的 `Tone baseline` 全部移除，没有开关可再打开。
+已废弃、不要再接：阿里云机翻 + gpt 润色那条对照链路（代码还在 `app/aliyun_mt.py`、`app/polish_agent.py`，默认关闭，页面不再并排展示）。
+2026-12-15 定稿：**接口不判断语气**——`TranslateRequest` / `CompareRequest` 只收 `text` / `source_language` / `target_language`，`infer_tone` / `_resolve_tone` 不在链路里，prompt 没有 `Tone baseline`；**代码不删**——`polish_agent.py`、`_TONE_RULES`、`infer_tone`、`POLISH_*` 配置全部保留，默认关闭，需要时显式传 tone 即可接回。
 
 ## 2. 交付物清单
 
@@ -71,7 +71,7 @@ ssh wig-compare "cd ~/wig-compare/repo && git pull --ff-only && bash scripts/res
 - 扩展（2026-12-14 上线）：`extension/` 是 Chrome/Edge Manifest V3 插件，只注入 `https://web.whatsapp.com/`；WhatsApp 电脑客户端不是浏览器页面，插件不能注入。扩展走 HTTPS 服务，API Key 存本机 `chrome.storage.local`。
 - `scripts/restart-compare.sh` 会把 `~/wig-compare/repo/data` 以 UID 10001 挂到容器 `/data`，并传 `FEEDBACK_DB_PATH=/data/feedback.db`，重建容器不丢反馈。
 - 服务器只有 2 核 4 GiB，别在上面做本地推理。
-- 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令，已配 `ben`、`libra`、`ops` 三把独立 Key；旧共享 Key 保留作 `default` 过渡）、`FEEDBACK_ADMIN_CALLERS=ben`、`ALIYUN_*`（已停用）。`POLISH_*` 已随润色一起删除。
+- 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令，已配 `ben`、`libra` 两把独立 Key；旧共享 Key 保留作 `default` 过渡）、`FEEDBACK_ADMIN_CALLERS=ben`、`POLISH_API_URL/KEY`（Requesty，润色关闭）、`ALIYUN_*`（已停用）。
 
 ## 4. 引擎与账单
 
@@ -157,7 +157,7 @@ curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?
 2. **术语库业务签字 + 合并同事修改版**：德语原有 37 条、其余是补的（查证记录在 `docs/`）；加上第 5 节那批待拍板义项。本轮新增 25 条（详见 `reports/glossary_changes_20261214.md`）的西/德译法建议业务过目。同事返回的审阅 Excel 尚未到工作区（当前两份“业务意见”列都是空的）；文件一到按“概念”列合并，他的意见优先，要删的写 overrides 停用，出一版合并稿。没人署名确认，这库只能算“我方单方口径”。
 3. **真实对话验收**：入站集已用全量重拉扩到 256 条（99 旧 + 124 第一批 + 33 第二批，见 5.1），新样本的术语是自动标注，仍需人工过一遍；德语真实入站只有 4 条，德语“看得懂”要另造合成样本。200 条合成中文出站只做回归，不能当交付验收。2026-12-14 最终重拉 407 个会话 / 2698 条消息（含 `/earlier` 回溯）后确认：旧“266 条出站”实际是 265 条人工 agent + 1 条方向写反的德语客户信，全部能在新数据里对上，**AI 0 条是旧脚本过滤造成的**；新全量出站 1138 条 = 人工 436 / AI 496 / system 206。结论：人工回复只能当术语与语气参考，接口没有中文原稿，**真实出站验收走灰度采集**（记录中文原稿 + 实发外语 + 审核人），另采 30–50 对；详见 `reports/b2bcs_author_audit_20261214.md`。
 4. **口令按人签发 + 额度告警**：按人 Key 已上线（`ben`、`libra`，Key 在服务器 `.env` 和本机忽略目录 `.local/`，不入库）；旧共享 `API_KEY` 仍作 `default`，全量迁移后可删掉。TokenHub 的消费告警/预算仍需去控制台设置。
-5. ~~润色 agent~~：2026-12-15 已按业务结论彻底删除（代码、配置、参数、prompt 段落），不再保留入口。
+5. 润色 agent：不启用、不删除。接口层已摘掉 `tone` / `scene`，prompt 不写语气段；代码与配置留在仓库里，默认关闭。
 6. **WhatsApp Web 插件实机验收**：先发 zip 给 1–2 个运营，在真实聊天验证「翻译、插入输入框、发送后回传、👍/👎」四步；出站文本抓取依赖 WhatsApp DOM，改版可能失效，一旦抓不到先保留手动反馈。
 
 ## 8. 交接注意

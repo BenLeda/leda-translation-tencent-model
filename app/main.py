@@ -23,6 +23,7 @@ from app.llm_client import (
     read_usage,
     reset_usage,
 )
+from app.polish_agent import PolishAgent
 from app.protected_entities import load_protected_names
 from app.review_agent import ReviewAgent
 from app.schemas import (
@@ -40,6 +41,20 @@ from app.translation_provider import build_translation_provider
 glossary_service = GlossaryService(settings.glossary_path)
 # 兜底防止超大请求体占满内存；正常上限仍由 MAX_TEXT_LENGTH 控制。
 MAX_BODY_BYTES = 1_000_000
+polish_agent = PolishAgent(
+    build_chat_client(
+        settings,
+        model=settings.polish_model,
+        error_prefix="polish",
+        reasoning_effort=settings.polish_reasoning_effort,
+    ),
+    enabled=settings.polish_enabled,
+    timeout_seconds=settings.polish_timeout_seconds,
+    max_chars=settings.polish_max_chars,
+    max_growth=settings.polish_max_growth,
+    min_chars=settings.polish_min_chars,
+    cache_size=settings.polish_cache_size,
+)
 review_agent = ReviewAgent(
     enabled=settings.review_enabled,
     length_min=settings.review_length_min,
@@ -49,6 +64,7 @@ translation_service = TranslationService(
     glossary_service,
     settings.language_confidence_threshold,
     build_translation_provider(settings),
+    polish=polish_agent,
     reviewer=review_agent,
     protected_names=load_protected_names(settings.protected_entities_path),
 )
@@ -224,6 +240,8 @@ async def health() -> HealthResponse:
         translation_provider=settings.translation_provider,
         general_translation_ready=general_translation_ready,
         translation_ready=translation_ready,
+        polish_enabled=settings.polish_enabled,
+        polish_ready=translation_service.polish_ready,
         review_enabled=translation_service.review_enabled,
     )
 
@@ -291,6 +309,8 @@ async def translate(payload: TranslateRequest, request: Request) -> TranslateRes
         target_language=payload.target_language,
         glossary_terms=result.glossary_terms,
         warnings=result.warnings,
+        tone=result.tone,
+        polish_applied=result.polish_applied,
         needs_human=result.needs_human,
         review=result.review,
     )

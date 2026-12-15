@@ -35,7 +35,7 @@ def _record_usage(usage: object) -> None:
 
 
 class ChatClient(Protocol):
-    """Minimal chat-completions surface shared by translation and review."""
+    """Minimal chat-completions surface shared by the polish and review agents."""
 
     @property
     def is_configured(self) -> bool: ...
@@ -55,7 +55,8 @@ class OpenAICompatibleChatClient:
     """Calls any OpenAI-shaped chat-completions endpoint.
 
     error_prefix keeps error codes readable per caller, so a translation
-    timeout reports translation_provider_timeout on the shared transport.
+    timeout reports translation_provider_timeout while a polish timeout
+    reports polish_timeout on the same underlying transport.
     """
 
     def __init__(

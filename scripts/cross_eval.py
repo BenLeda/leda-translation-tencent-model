@@ -1,9 +1,10 @@
 """Run the same eval set through several translation pipelines and score them.
 
 Arms:
-  aliyun_plain    Aliyun MT, no term locking. Baseline.
+  aliyun_plain    Aliyun MT, no term locking, no polish. Baseline.
   aliyun_locked   Aliyun MT with placeholder term locking and entity protection.
-  tencent_single  Tencent Hy-MT, one call, terms locked in the prompt.
+  aliyun_polish   aliyun_locked plus tone polish (zh -> en/es only).
+  tencent_single  Tencent Hy-MT, translation and tone in one prompt.
 
 Usage (from wig-translation-api/):
     ./.venv/Scripts/python.exe scripts/cross_eval.py --arms aliyun_plain,aliyun_locked
@@ -26,6 +27,7 @@ import httpx
 from app.config import settings
 from app.glossary_service import GlossaryService
 from app.llm_client import OpenAICompatibleChatClient
+from app.polish_agent import PolishAgent
 from app.protected_entities import load_protected_names
 from app.text_protector import (
     entity_present,
@@ -70,6 +72,8 @@ class Outcome:
     tokens_in: int = 0
     tokens_out: int = 0
     chars: int = 0
+    polished: bool = False
+    polish_latency: float = 0.0
 
 
 class Locking:
@@ -112,16 +116,17 @@ async def run_aliyun(text, source, target, locking: Locking, provider):
 
 TENCENT_PROMPT = (
     "Translate the message for a wig and hair-product export business into {target}.\n"
+    "Tone baseline: {tone}.\n"
     "Rules: keep every number, size, SKU, price and placeholder exactly as written; "
     "use the approved industry terms; do not add information the source does not contain; "
     "return only the translation."
 )
 
 
-async def run_tencent(client, model, text, source, target, locking: Locking):
+async def run_tencent(client, model, text, source, target, tone, locking: Locking):
     protected, terms = locking.prepare(text, source, target)
     glossary = "\n".join(f"- {t['source']} => {t['translation']}" for t in terms[:20])
-    prompt = TENCENT_PROMPT.format(target=target)
+    prompt = TENCENT_PROMPT.format(target=target, tone=tone or "neutral-business")
     if glossary:
         prompt += "\nApproved terms:\n" + glossary
     started = time.perf_counter()
@@ -198,6 +203,7 @@ def summarize(rows: list[dict], cost_fn) -> dict:
         "language_ok_rate": round(sum(1 for r in ok if r["language_ok"]) / len(ok), 3),
         "p50_s": round(statistics.median(lat), 2),
         "p95_s": round(sorted(lat)[max(int(len(lat) * 0.95) - 1, 0)], 2),
+        "polished_rate": round(sum(1 for r in ok if r.get("polished")) / len(ok), 3),
         "cny_per_1k": round(sum(cost_fn(r) for r in ok) / len(ok) * 1000, 2),
     }
 
@@ -221,6 +227,24 @@ async def main():
     provider = build_translation_provider(settings)
     semaphore = asyncio.Semaphore(CONCURRENCY)
 
+    polish_client = None
+    if os.getenv("BENCH_API_KEY"):
+        polish_client = OpenAICompatibleChatClient(
+            api_url=os.getenv("BENCH_BASE_URL", "https://router.requesty.ai/v1"),
+            api_key=os.getenv("BENCH_API_KEY", ""),
+            model=os.getenv("POLISH_MODEL", "openai/gpt-6-luna"),
+            timeout_seconds=3.5,
+            error_prefix="bench",
+            reasoning_effort="none",
+        )
+    polisher = PolishAgent(
+        polish_client,
+        enabled=polish_client is not None,
+        timeout_seconds=3.5,
+        max_chars=400,
+        max_growth=1.6,
+    )
+
     tencent_ready = bool(os.getenv("TENCENT_API_KEY") and os.getenv("TENCENT_BASE_URL"))
     tencent_model = os.getenv("TENCENT_MODEL", "")
 
@@ -239,13 +263,29 @@ async def main():
                             out = await run_tencent(
                                 http, tencent_model, case["text"],
                                 case["source_language"], case["target_language"],
-                                locking,
+                                case.get("tone"), locking,
                             )
                         else:
-                            out, _ = await run_aliyun(
+                            out, arm_terms = await run_aliyun(
                                 case["text"], case["source_language"],
                                 case["target_language"], locking, provider,
                             )
+                            if arm == "aliyun_polish":
+                                polish_started = time.perf_counter()
+                                polished = await polisher.polish(
+                                    source_text=case["text"],
+                                    translated_text=out.text,
+                                    source_language=case["source_language"],
+                                    target_language=case["target_language"],
+                                    tone=case.get("tone") or "neutral-business",
+                                    glossary_terms=arm_terms,
+                                )
+                                # 端到端延迟必须含润色，否则润色看起来是免费的。
+                                out.polish_latency = time.perf_counter() - polish_started
+                                out.latency += out.polish_latency
+                                out.polished = polished.applied
+                                if polished.applied:
+                                    out.text = polished.text
                     except Exception as exc:  # noqa: BLE001
                         rows.append({"id": case["id"], "error": f"{type(exc).__name__}: {exc}"[:200]})
                         continue
@@ -254,6 +294,7 @@ async def main():
                              "source": case["text"], "output": out.text,
                              "latency": out.latency, "chars": out.chars,
                              "tokens_in": out.tokens_in, "tokens_out": out.tokens_out,
+                             "polished": out.polished,
                              **score(case, out)})
 
             if arm.startswith("aliyun"):

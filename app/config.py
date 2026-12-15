@@ -124,6 +124,27 @@ class Settings:
     protected_entities_path: Path = PROJECT_ROOT / os.getenv(
         "PROTECTED_ENTITIES_PATH", "resources/protected_entities.json"
     )
+    # Post-translation tone polish. Off by default: it costs one extra model
+    # call, so it stays behind a switch until the glossary is stable.
+    polish_enabled: bool = _as_bool("POLISH_ENABLED", False)
+    # 同一个模型走 azure 直连区域比走网关上游快一倍（1.7s vs 3.4s）。
+    polish_model: str = os.getenv("POLISH_MODEL", "azure/gpt-5.6-luna@eastus2")
+    # Measured p50 through the gateway is ~2.5s, so a sub-second budget would
+    # always fall back to the machine translation.
+    polish_timeout_seconds: float = _as_float("POLISH_TIMEOUT_SECONDS", 3.5)
+    polish_max_chars: int = _as_int("POLISH_MAX_CHARS", 200)
+    # Apologetic rewrites legitimately run 40-50% longer than the machine
+    # translation; anything past 1.6x points at invented content.
+    polish_max_growth: float = _as_float("POLISH_MAX_GROWTH", 1.60)
+    polish_reasoning_effort: str = os.getenv("POLISH_REASONING_EFFORT", "none")
+    # 对照页要同时跑「机翻+润色」，润色模型走单独的网关，不能复用
+    # TRANSLATION_*（那组是腾讯 Hy-MT 的凭据）。留空表示不启用润色。
+    polish_api_url: str = os.getenv("POLISH_API_URL", "").strip()
+    polish_api_key: str = os.getenv("POLISH_API_KEY", "").strip()
+    # 短句润色和机翻几乎一样，跳过它省一次调用。
+    polish_min_chars: int = _as_int("POLISH_MIN_CHARS", 0)
+    # 客服话术重复率高，同样的输入直接复用上次结果。
+    polish_cache_size: int = _as_int("POLISH_CACHE_SIZE", 512)
     # Deterministic post-translation review. Cheap, so it is on by default.
     review_enabled: bool = _as_bool("REVIEW_ENABLED", True)
     review_length_min: float = _as_float("REVIEW_LENGTH_MIN", 0.40)

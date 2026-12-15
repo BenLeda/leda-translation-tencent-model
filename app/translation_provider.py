@@ -38,6 +38,9 @@ class ProviderTranslationRequest:
     # first pass; the retry path fills it so the model knows what to fix
     # without leaking instructions into the text being translated.
     feedback: tuple[str, ...] = field(default_factory=tuple)
+    # One-shot providers (Hunyuan) put the tone inside the prompt, so the tone
+    # has to travel with the request. Machine engines ignore it.
+    tone: str = "neutral-business"
 
 
 class TranslationProvider(Protocol):
@@ -49,7 +52,7 @@ class OpenAICompatibleProvider:
 
     Works with the official OpenAI API, OpenRouter, and internal gateways.
     Transport and error handling live in OpenAICompatibleChatClient so the
-    translation and review steps share exactly one HTTP code path.
+    polish and review agents share exactly one HTTP code path.
     """
 
     def __init__(
@@ -197,7 +200,7 @@ def build_translation_provider(settings) -> TranslationProvider | None:
         )
 
     if provider_name == "hunyuan":
-        # 一次出译文：术语和翻译规则都在一个 prompt 里。
+        # 一次出译文：翻译和语气合并在一个 prompt 里，不需要再跑润色 Agent。
         from app.hunyuan_provider import HUNYUAN_BASE_URL, HunyuanTranslationProvider
 
         api_key = settings.translation_api_key.strip()

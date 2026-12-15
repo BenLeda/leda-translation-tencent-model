@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from app.glossary_service import GlossaryService
 from app.language_detector import LanguageDetector
+from app.polish_agent import DEFAULT_TONE, PolishAgent
 from app.post_edit import collapse_stacked_values, tidy_german, tidy_spanish
 from app.review_agent import ReviewAgent
 from app.term_forms import (
@@ -46,6 +47,10 @@ class TranslationResult:
     language_confidence: float
     glossary_terms: list[dict]
     warnings: list[str] = field(default_factory=list)
+    # tone is "plain" whenever no tone alignment was applied, which is the
+    # honest label for a raw machine translation.
+    tone: str = "plain"
+    polish_applied: bool = False
     needs_human: bool = False
     review: dict | None = None
 
@@ -55,12 +60,32 @@ class TranslationResult:
 # hallucinated promise must go to a human, not to another model.
 RETRYABLE_REVIEW_TYPES = {"semantic", "language", "length", "echo"}
 
+# Expected skips stay silent so inbound foreign messages do not fill every
+# response with "polish_skipped". Guard hits and provider failures are worth
+# surfacing because they mean the polish step wanted to run and could not.
+REPORTABLE_POLISH_SKIPS = {
+    "entity_changed",
+    "term_changed",
+    "promise_added",
+    "wrong_language",
+    "too_verbose",
+    "polish_failed",
+    "polish_not_configured",
+    "polish_timeout",
+    "polish_unavailable",
+    "polish_http_error",
+    "polish_empty_response",
+    "polish_invalid_response",
+}
+
+
 class TranslationService:
     def __init__(
         self,
         glossary: GlossaryService,
         confidence_threshold: float = 0.80,
         provider: TranslationProvider | None = None,
+        polish: PolishAgent | None = None,
         reviewer: ReviewAgent | None = None,
         protected_names: list[str] | None = None,
     ):
@@ -69,8 +94,9 @@ class TranslationService:
         self.confidence_threshold = confidence_threshold
         self.provider = provider
         self.protected_names = list(protected_names or [])
+        self.polish = polish or PolishAgent(None, enabled=False)
         # Review is deterministic and cheap, so it is on unless a caller turns
-        # it off explicitly.
+        # it off explicitly. Polish costs a model call and stays opt-in.
         self.reviewer = reviewer or ReviewAgent()
 
     @property
@@ -78,6 +104,10 @@ class TranslationService:
         if self.provider is None:
             return False
         return bool(getattr(self.provider, "is_configured", True))
+
+    @property
+    def polish_ready(self) -> bool:
+        return self.polish.ready
 
     @property
     def review_enabled(self) -> bool:
@@ -88,6 +118,9 @@ class TranslationService:
         text: str,
         source_language: str,
         target_language: str,
+        *,
+        tone: str | None = None,
+        scene: str | None = None,
     ) -> TranslationResult:
         if source_language == "auto":
             detection = self.detector.detect(text)
@@ -124,8 +157,8 @@ class TranslationService:
         ]
         exact = self.glossary.exact_translation(text, detected, target_language)
         if exact:
-            # A dictionary hit is already the approved wording; reviewing it
-            # would only add latency and second-guess the glossary.
+            # A dictionary hit is already the approved wording; polishing or
+            # reviewing it would only add latency and second-guess the glossary.
             return TranslationResult(exact, detected, confidence, terms, warnings)
 
         if self.provider is None:
@@ -158,6 +191,9 @@ class TranslationService:
         provider_terms += protected_terms
         raw_terms = self._locked_raw_terms(locked_terms)
         raw_terms += protected_terms
+        # 语气对齐已停用：调用方不传就不带任何语气基线，prompt 里也不出现
+        # Tone baseline。_resolve_tone / polish_agent 的代码保留，需要时接回。
+        resolved_tone = tone or ""
         machine_text = await self._run_provider(
             protected,
             provider_terms,
@@ -166,6 +202,7 @@ class TranslationService:
             raw_terms=raw_terms,
             warnings=warnings,
             original_text=text,
+            tone=resolved_tone,
         )
 
         return await self._finish(
@@ -179,6 +216,7 @@ class TranslationService:
             terms=terms,
             confidence=confidence,
             warnings=warnings,
+            tone=resolved_tone,
         )
 
     async def _finish(
@@ -194,8 +232,24 @@ class TranslationService:
         terms: list[dict],
         confidence: float,
         warnings: list[str],
+        tone: str,
     ) -> TranslationResult:
         final_text = machine_text
+        polish_applied = False
+
+        polish_result = await self.polish.polish(
+            source_text=source_text,
+            translated_text=final_text,
+            source_language=detected,
+            target_language=target_language,
+            tone=tone,
+            glossary_terms=terms,
+        )
+        if polish_result.applied:
+            final_text = polish_result.text
+            polish_applied = True
+        elif polish_result.reason in REPORTABLE_POLISH_SKIPS:
+            warnings.append(f"polish_skipped:{polish_result.reason}")
 
         review = self.reviewer.review(
             source_text, final_text, detected, target_language, terms
@@ -222,9 +276,13 @@ class TranslationService:
                 raw_terms=raw_terms,
                 warnings=warnings,
                 original_text=source_text,
+                tone=tone,
             )
             if retried:
                 final_text = retried
+                # A retry returns fresh machine text, so any earlier polish is
+                # gone. Reporting tone=plain keeps that visible to callers.
+                polish_applied = False
                 review = self.reviewer.review(
                     source_text, final_text, detected, target_language, terms
                 )
@@ -233,6 +291,7 @@ class TranslationService:
             # 修不回就退回第一版：宁可发原始机翻，也不发半修好的句子。退回以后
             # 必须重新评审，否则报出去的状态和真正发出去的文本对不上。
             final_text = machine_text
+            polish_applied = False
             review = self.reviewer.review(
                 source_text, final_text, detected, target_language, terms
             )
@@ -247,6 +306,8 @@ class TranslationService:
             language_confidence=confidence,
             glossary_terms=terms,
             warnings=warnings,
+            tone=tone if (polish_applied and tone) else "plain",
+            polish_applied=polish_applied,
             needs_human=review.needs_human or not review.passed,
             review=review.to_dict(),
         )
@@ -269,6 +330,7 @@ class TranslationService:
         raw_terms: list[dict] | None = None,
         warnings: list[str] | None = None,
         original_text: str = "",
+        tone: str = "neutral-business",
     ) -> str:
         try:
             translated = await self.provider.translate(
@@ -279,6 +341,7 @@ class TranslationService:
                     glossary_terms=provider_terms,
                     protected_placeholders=protected.placeholders,
                     feedback=feedback,
+                    tone=tone,
                 )
             )
         except ProviderError as exc:
@@ -358,6 +421,7 @@ class TranslationService:
                     glossary_terms=raw_terms if raw_terms is not None else provider_terms,
                     protected_placeholders=[],
                     feedback=feedback,
+                    tone=tone,
                 )
             )
             if warnings is not None:
@@ -423,3 +487,11 @@ class TranslationService:
             for term in locked_terms
         ]
 
+    @staticmethod
+    def _resolve_tone(tone: str | None, scene: str | None) -> str:
+        if tone:
+            return tone
+        # Sales replies are quotes, specs and stock: lead with the number.
+        if scene == "sales":
+            return "direct"
+        return DEFAULT_TONE

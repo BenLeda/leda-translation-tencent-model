@@ -19,7 +19,7 @@ def test_demo_page_serves_the_single_engine_ui():
 
 
 def test_quick_runs_only_the_production_engine(monkeypatch):
-    async def fake_translate_one(text, source_language, target_language):
+    async def fake_translate_one(text, source_language, target_language, tone=None):
         return ArmResult(
             "tencent",
             True,
@@ -90,7 +90,7 @@ def test_unknown_target_language_is_rejected():
 
 
 def test_compare_returns_both_engines_with_latency(monkeypatch):
-    async def fake_compare(text, source_language, target_language):
+    async def fake_compare(text, source_language, target_language, tone=None):
         return {
             "detected_language": "zh-CN",
             "arms": [
