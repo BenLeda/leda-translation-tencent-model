@@ -94,11 +94,21 @@ class CommunicationService:
             "zh-CN",
             payload.target_language,
         )
+        answer = plan.answer
+        if (
+            not answer
+            and payload.previous_translation.strip()
+            and result.translation.strip() == payload.previous_translation.strip()
+        ):
+            answer = (
+                "这版外语译文和上一版相同，语气上的调整没有体现在译文中。"
+                "可以把想改的地方说得更具体一些，再试一次。"
+            )
         return CommunicationOutcome(
             status="ready",
             canonical_zh=plan.canonical_zh,
             translation=result.translation,
-            answer=plan.answer,
+            answer=answer,
             target_language=payload.target_language,
             glossary_terms=list(result.glossary_terms),
             warnings=list(result.warnings),

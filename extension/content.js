@@ -941,7 +941,7 @@
 
   function messageText(msg) {
     var parts = [];
-    if (msg.answer && msg.status !== 'ready') {
+    if (msg.answer) {
       parts.push(String(msg.answer).trim());
     }
     if (msg.questions && msg.questions.length) {
@@ -1199,7 +1199,7 @@
     var parts = [];
     if (msg.answer) parts.push(msg.answer);
     if (msg.canonicalZh) parts.push('中文定稿：' + msg.canonicalZh);
-    if (msg.translation) parts.push(msg.translation);
+    if (msg.translation) parts.push('客户话术译文：' + msg.translation);
     if (!msg.translation && msg.questions && msg.questions.length) {
       parts.push(msg.questions.join('\n'));
     }

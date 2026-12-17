@@ -113,7 +113,7 @@ curl -X POST "https://104.223.73.3.sslip.io/v1/communicate" \
 - 继续修改时带 `previous_canonical_zh` / `previous_translation`，后端返回新的完整中文定稿和重新锁术语后的译文。
 - 上下文最多 200 条、总 30,000 字、单条 10,000 字。默认整理模型 `azure/gpt-5.6-luna@eastus2`，`COMMUNICATION_*` 凭据留空时回退现有 `POLISH_API_URL/KEY`；不启用润色/语气判断。
 - 普通成功请求不保存完整聊天上下文；只有运营在沟通翻译结果上提交差评时，诊断数据（要点、定稿、上一版和当次上下文）才写入 `feedback_diagnostics`，约保留 30 天。
-- WhatsApp Web 扩展 `1.3.1` 使用白灰配色的右侧抽屉：上方是连续对话和结果，下方固定输入框；只保留「忠实翻译 / 沟通翻译」两个主模式，沟通翻译不再拆分「生成回复 / 问 AI」。面板默认收在右侧，点击才展开，不会自动收回；点击面板左侧中间的「收」把手才收起。上下文优先从后端 WhatsApp API 读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
+- WhatsApp Web 扩展 `1.3.2` 使用白灰配色的右侧抽屉：上方是连续对话和结果，下方固定输入框；只保留「忠实翻译 / 沟通翻译」两个主模式，沟通翻译不再拆分「生成回复 / 问 AI」。语气调整会先看上一轮是 AI 回答还是客户话术，避免把 AI 回答当成客户话术；出稿时可选在译文上方附一句简短说明，定稿或译文没变时会明确解释。面板默认收在右侧，点击才展开，不会自动收回；点击面板左侧中间的「收」把手才收起。上下文优先从后端 WhatsApp API 读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
 
 ### 兼容接口：独立问 AI（`POST /v1/assistant`）
 

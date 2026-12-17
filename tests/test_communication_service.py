@@ -171,3 +171,73 @@ def test_history_is_forwarded_to_agent_as_plain_turns():
         {"role": "user", "content": "她问了什么？"},
         {"role": "assistant", "content": "她在问什么时候发货。"},
     ]
+
+
+def test_ready_plan_note_is_returned_with_translation():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="亲，黑色目前是有现货的。",
+            answer="已把语气调得更柔和，保留了“有现货”的原意。",
+        )
+    )
+    service = CommunicationService(agent, StubTranslator())
+
+    outcome = asyncio.run(service.communicate(_request()))
+
+    assert outcome.status == "ready"
+    assert outcome.translation == "Yes, it is in stock."
+    assert outcome.answer == "已把语气调得更柔和，保留了“有现货”的原意。"
+
+
+def test_unchanged_translation_after_revision_gets_explanation():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="亲，黑色目前是有现货的哦。",
+        )
+    )
+    service = CommunicationService(agent, StubTranslator())
+    request = CommunicateRequest.model_validate(
+        {
+            "sales_input": "语气温柔点",
+            "target_language": "en",
+            "conversation_context": [
+                {"sender": "customer", "text": "Do you have black?"}
+            ],
+            "previous_canonical_zh": "有的，黑色有现货。",
+            "previous_translation": "Yes, it is in stock.",
+        }
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert outcome.status == "ready"
+    assert outcome.translation == "Yes, it is in stock."
+    assert "和上一版相同" in outcome.answer
+
+
+def test_unchanged_translation_keeps_model_note_unreplaced():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="有的，黑色有现货。",
+            answer="这句已经足够客气，译文不会变。",
+        )
+    )
+    service = CommunicationService(agent, StubTranslator())
+    request = CommunicateRequest.model_validate(
+        {
+            "sales_input": "语气温柔点",
+            "target_language": "en",
+            "conversation_context": [
+                {"sender": "customer", "text": "Do you have black?"}
+            ],
+            "previous_canonical_zh": "有的，黑色有现货。",
+            "previous_translation": "Yes, it is in stock.",
+        }
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert outcome.answer == "这句已经足够客气，译文不会变。"
