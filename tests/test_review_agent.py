@@ -136,6 +136,8 @@ def test_promise_added_is_flagged_and_needs_human():
 
     assert "promise" in result.issue_types
     assert result.needs_human is True
+    promise = [issue for issue in result.issues if issue.type == "promise"][0]
+    assert promise.severity == "critical"
 
 
 def test_promise_already_in_source_is_not_reported():
@@ -169,6 +171,85 @@ def test_disabled_reviewer_always_passes():
 
     assert result.passed is True
     assert result.issues == ()
+
+
+def test_added_number_is_fabrication_not_silent_rewrite():
+    result = review(
+        "这款 13x4 有现货",
+        "This 13x4 wig is in stock for $20.",
+        "zh-CN",
+        "en",
+    )
+
+    fabrication = [issue for issue in result.issues if issue.type == "fabrication"]
+    assert len(fabrication) == 1
+    assert fabrication[0].code == "entity_added"
+    assert fabrication[0].severity == "critical"
+    assert fabrication[0].evidence == "$20"
+    assert result.needs_human is True
+    assert fabrication[0].fix is None
+
+
+def test_equivalent_currency_rewrite_does_not_look_fabricated():
+    result = review("报价 199 美元", "Price is 199 USD.", "zh-CN", "en")
+
+    assert "fabrication" not in result.issue_types
+    assert result.passed is True
+
+
+def test_added_url_is_fabrication():
+    result = review(
+        "订购链接发给你",
+        "I will send the order link now.",
+        "zh-CN",
+        "en",
+    )
+    assert "fabrication" not in result.issue_types
+
+    result = review(
+        "有现货",
+        "It is in stock at https://invented.example.",
+        "zh-CN",
+        "en",
+    )
+    assert any(issue.code == "entity_added" for issue in result.issues)
+
+
+def test_forbidden_translation_is_automatically_replaced():
+    result = review(
+        "这款网帽很紧",
+        "This hair net is tight.",
+        "zh-CN",
+        "en",
+        terms=[
+            {
+                "source": "网帽",
+                "translation": "wig cap",
+                "forbidden_translations": ["hair net"],
+            }
+        ],
+    )
+
+    issue = [item for item in result.issues if item.code == "term_forbidden"][0]
+    assert issue.fix == {"find": "hair net", "replace": "wig cap"}
+    fixed, remaining = ReviewAgent().apply_term_fixes("This hair net is tight.", [issue])
+    assert fixed == "This wig cap is tight."
+    assert remaining == []
+
+
+def test_review_dict_exposes_language_evidence_and_severity():
+    result = review(
+        "这款 13x4 报价 199 美元",
+        "This wig cap is available now.",
+        "zh-CN",
+        "en",
+    )
+
+    data = result.to_dict()
+    missing = [issue for issue in data["issues"] if issue["code"] == "entity_missing"]
+    assert missing
+    assert missing[0]["severity"] == "critical"
+    assert missing[0]["evidence"]
 
 
 def test_apply_term_fixes_replaces_and_drops_fixed_issue():

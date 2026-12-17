@@ -103,3 +103,25 @@ def test_unconfigured_agent_is_503():
 
     assert exc_info.value.code == "communication_provider_not_configured"
     assert exc_info.value.status_code == 503
+
+
+def test_media_type_survives_context_normalization():
+    agent = StubAgent(CommunicationPlan(status="ready", canonical_zh="图片里是黑色。"))
+    service = CommunicationService(agent, StubTranslator())
+    request = CommunicateRequest(
+        sales_input="确认图片颜色",
+        target_language="en",
+        conversation_context=[
+            ConversationMessage(
+                sender="customer",
+                text="这个颜色有货吗？",
+                media_type="image",
+            )
+        ],
+    )
+
+    asyncio.run(service.communicate(request))
+
+    assert agent.calls[0]["conversation_context"] == [
+        {"sender": "customer", "text": "这个颜色有货吗？", "media_type": "image"}
+    ]

@@ -81,6 +81,24 @@ def test_chinese_alternates_without_spaces_still_split(tmp_path):
     ]
 
 
+def test_forbidden_translation_metadata_follows_the_target_language(tmp_path):
+    entry = _entry("网帽", "Wig cap", "", "Perückennetz")
+    entry["forbidden_translations"] = {
+        "en": ["hair net"],
+        "de": ["Haarnetz"],
+    }
+    service = _service(tmp_path, [entry])
+
+    assert service.find_terms("网帽", "zh-CN", "en") == [
+        {
+            "source": "网帽",
+            "translation": "Wig cap",
+            "forbidden_translations": ["hair net"],
+        }
+    ]
+    assert service.find_terms("网帽", "zh-CN", "es") == []
+
+
 def test_shipped_glossary_has_no_leaked_markers_and_locks_cleanly():
     entries = json.loads(GLOSSARY.read_text(encoding="utf-8"))
     assert len(entries) == 982

@@ -4,6 +4,7 @@
   // WhatsApp Web 是 SPA，偶尔会重复注入脚本，这里防一手。
   if (window.__wigTranslatorLoaded) return;
   window.__wigTranslatorLoaded = true;
+  var WAProto = window.WigWhatsAppProtocol || null;
 
   var DIRECTION_OPTIONS = [
     { value: 'zh-en', label: '中文 → English', source: 'zh-CN', target: 'en' },
@@ -260,6 +261,22 @@
     if (titleEl && titleEl.getAttribute) title = titleEl.getAttribute('title') || '';
     if (!title) title = (titleEl && (titleEl.innerText || titleEl.textContent)) || '';
     return String(title).replace(/\s+/g, ' ').trim().slice(0, 160);
+  }
+
+  function currentWhatsAppChatId() {
+    if (!WAProto) return '';
+    var main = document.querySelector('#main');
+    if (!main) return '';
+    var nodes = main.querySelectorAll('[data-id^="true_"], [data-id^="false_"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var parsed = WAProto.parseMessageId(nodes[i].getAttribute('data-id') || '');
+      if (parsed && parsed.chatId) return parsed.chatId;
+    }
+    return '';
+  }
+
+  function currentChatIdentity() {
+    return currentChatFingerprint() || currentWhatsAppChatId();
   }
 
   function clearQuestions() {
@@ -551,6 +568,10 @@
   function directionFromNode(node) {
     if (!node || !node.getAttribute) return '';
     var dataId = String(node.getAttribute('data-id') || node.getAttribute('data-message-id') || '');
+    if (WAProto) {
+      var parsed = WAProto.parseMessageId(dataId, { allowGroups: true });
+      if (parsed) return parsed.fromMe ? 'sales' : 'customer';
+    }
     if (/^true_/i.test(dataId)) return 'sales';
     if (/^false_/i.test(dataId)) return 'customer';
     var testId = String(node.getAttribute('data-testid') || '').toLowerCase();
@@ -615,12 +636,14 @@
     if (!text) return null;
     var pre = prePlainText(el);
     var timeMs = parseWhatsAppTimestamp(pre);
+    var mediaType = WAProto ? WAProto.detectMediaType(el) : null;
     return {
       sender: messageSender(el),
       text: text,
       timeMs: timeMs,
       sentAt: timeMs ? new Date(timeMs).toISOString() : '',
-      senderName: senderNameFromPre(pre)
+      senderName: senderNameFromPre(pre),
+      mediaType: mediaType || ''
     };
   }
 
@@ -633,6 +656,10 @@
     if (!id && el.closest) {
       var idParent = el.closest('[data-id^="true_"], [data-id^="false_"]');
       id = idParent ? (idParent.getAttribute('data-id') || '') : '';
+    }
+    if (WAProto) {
+      var parsed = WAProto.parseMessageId(id, { allowGroups: true });
+      if (parsed) return 'id:' + parsed.canonicalKey;
     }
     if (id) return 'id:' + id;
     return [item.sender, item.sentAt, item.senderName, item.text].join('|').slice(0, 800);
@@ -748,9 +775,28 @@
   }
 
   async function readCurrentConversationContext() {
-    var fingerprint = currentChatFingerprint();
+    var fingerprint = currentChatIdentity();
     if (!fingerprint) {
       throw contextError('chat_not_open', '请先打开一个 WhatsApp 客户聊天');
+    }
+    var chatId = currentWhatsAppChatId();
+    if (chatId) {
+      var providerContext = await askBackground({
+        type: 'whatsappContext',
+        chat_id: chatId,
+        limit: CONTEXT_MAX_MESSAGES
+      });
+      if (
+        providerContext && providerContext.ok && providerContext.data &&
+        Array.isArray(providerContext.data.messages) && providerContext.data.messages.length &&
+        currentChatIdentity() === fingerprint
+      ) {
+        return {
+          messages: providerContext.data.messages,
+          fingerprint: fingerprint,
+          source: providerContext.data.source || 'provider'
+        };
+      }
     }
     var scroller = findChatScroller();
     var savedBottomDistance = scroller
@@ -811,21 +857,21 @@
         scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
         rounds += 1;
         await delay(CONTEXT_SCROLL_DELAY_MS);
-        if (currentChatFingerprint() !== fingerprint) {
+        if (currentChatIdentity() !== fingerprint) {
           throw contextError('chat_changed', '读取过程中切换了聊天，请重新生成');
         }
         scanNow();
         if (entries.size === beforeCount && scroller.scrollTop >= beforeTop - 1) break;
       }
     } finally {
-      if (scroller && currentChatFingerprint() === fingerprint) {
+      if (scroller && currentChatIdentity() === fingerprint) {
         var restoredTop = scroller.scrollHeight - scroller.clientHeight - savedBottomDistance;
         scroller.scrollTop = Math.max(0, restoredTop);
         scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
       }
     }
 
-    if (currentChatFingerprint() !== fingerprint) {
+    if (currentChatIdentity() !== fingerprint) {
       throw contextError('chat_changed', '读取过程中切换了聊天，请重新生成');
     }
 
@@ -875,6 +921,7 @@
       if (!text) continue;
       var payload = { sender: entry.sender, text: text };
       if (entry.sentAt) payload.sent_at = entry.sentAt;
+      if (entry.mediaType) payload.media_type = entry.mediaType;
       kept.unshift(payload);
       total += text.length;
     }
@@ -956,7 +1003,7 @@
         showAuthOrError(res, '沟通翻译失败');
         return;
       }
-      if (requestMeta.chatFingerprint && currentChatFingerprint() !== requestMeta.chatFingerprint) {
+      if (requestMeta.chatFingerprint && currentChatIdentity() !== requestMeta.chatFingerprint) {
         toast('生成过程中切换了聊天，结果已丢弃', true);
         return;
       }
@@ -1244,7 +1291,7 @@
       modelOutput: normalizeText(current.modelOutput),
       reference: normalizeText(reference),
       mode: current.mode || 'faithful',
-      chatFingerprint: currentChatFingerprint(),
+      chatFingerprint: currentChatIdentity(),
       createdAt: Date.now()
     });
     if (pendingSent.length > 10) pendingSent.pop();
@@ -1404,7 +1451,7 @@
     if (!sent) return false;
     var normalizedSent = normalizeText(sent);
     var now = Date.now();
-    var activeChat = currentChatFingerprint();
+    var activeChat = currentChatIdentity();
     for (var i = 0; i < pendingSent.length; i++) {
       var item = pendingSent[i];
       if (now - item.createdAt > 15 * 60 * 1000) continue;

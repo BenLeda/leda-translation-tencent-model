@@ -15,6 +15,7 @@ ISSUE_LANGUAGE = "language"
 ISSUE_LENGTH = "length"
 ISSUE_PROMISE = "promise"
 ISSUE_ECHO = "echo"
+ISSUE_FABRICATION = "fabrication"
 
 _EN_NEGATION_RE = re.compile(
     r"\b(not|no|never|without|unless|except|none|nothing|nor|cannot|"
@@ -72,6 +73,10 @@ class ReviewIssue:
     code: str
     detail: str
     fix: dict | None = None
+    # Adopted from claude-translation-skill / TransRubric so an offline rubric
+    # can sort real errors by impact without reinterpreting issue codes.
+    severity: str = "major"
+    evidence: str = ""
 
 
 @dataclass(frozen=True)
@@ -94,6 +99,8 @@ class ReviewResult:
                     "code": issue.code,
                     "detail": issue.detail,
                     "fix": issue.fix,
+                    "severity": issue.severity,
+                    "evidence": issue.evidence,
                 }
                 for issue in self.issues
             ],
@@ -135,6 +142,7 @@ class ReviewAgent:
 
         issues: list[ReviewIssue] = []
         issues.extend(self._check_entities(source_text, translated_text))
+        issues.extend(self._check_added_entities(source_text, translated_text))
         issues.extend(
             self._check_terms(glossary_terms, translated_text, target_language)
         )
@@ -163,7 +171,7 @@ class ReviewAgent:
             issues.append(echo_issue)
 
         needs_human = any(
-            issue.type in {ISSUE_ENTITY, ISSUE_PROMISE}
+            issue.type in {ISSUE_ENTITY, ISSUE_PROMISE, ISSUE_FABRICATION}
             or (issue.type == ISSUE_TERM and issue.fix is None)
             for issue in issues
         )
@@ -208,8 +216,49 @@ class ReviewAgent:
                         type=ISSUE_ENTITY,
                         code="entity_missing",
                         detail=f"「{entity}」在译文中丢失或被改动",
+                        severity="critical",
+                        evidence=entity,
                     )
                 )
+        return issues
+
+    def _check_added_entities(
+        self, source_text: str, translated_text: str
+    ) -> list[ReviewIssue]:
+        """Catch numbers/links/SKUs invented by the translation.
+
+        This is the reverse direction of entity retention from the
+        claude-translation-skill anti-fabrication checklist. It intentionally
+        compares numeric groups rather than punctuation so ``$199`` -> ``199 USD``
+        still passes while a new ``$20`` or year does not.
+        """
+
+        source_tokens = set(protect_text(source_text).tokens.values())
+        source_digit_groups = set(re.findall(r"\d+", source_text))
+        source_folded = source_text.casefold()
+        issues: list[ReviewIssue] = []
+        seen: set[str] = set()
+        for entity in protect_text(translated_text).tokens.values():
+            if not entity or entity in seen or entity in source_tokens:
+                continue
+            seen.add(entity)
+            if entity.casefold() in source_folded:
+                continue
+            groups = re.findall(r"\d+", entity)
+            if groups:
+                if all(group in source_digit_groups for group in groups):
+                    continue
+            elif not ("@" in entity or re.match(r"^https?://", entity, re.IGNORECASE)):
+                continue
+            issues.append(
+                ReviewIssue(
+                    type=ISSUE_FABRICATION,
+                    code="entity_added",
+                    detail=f"译文新增了原文没有的数字或实体「{entity}」",
+                    severity="critical",
+                    evidence=entity,
+                )
+            )
         return issues
 
     def _check_terms(
@@ -249,6 +298,31 @@ class ReviewAgent:
             ):
                 continue
 
+            forbidden = self._forbidden_translations(term)
+            forbidden_hit = next(
+                (
+                    candidate
+                    for candidate in forbidden
+                    if term_present(candidate, translated_text, is_fixed(candidate))
+                ),
+                "",
+            )
+            if forbidden_hit:
+                issues.append(
+                    ReviewIssue(
+                        type=ISSUE_TERM,
+                        code="term_forbidden",
+                        detail=(
+                            f"术语「{source}」用了禁用译法「{forbidden_hit}」，"
+                            f"应改为「{candidates[0]}」"
+                        ),
+                        fix={"find": forbidden_hit, "replace": candidates[0]},
+                        severity="major",
+                        evidence=forbidden_hit,
+                    )
+                )
+                continue
+
             leak = self._find_source_leak(source, translated_text, target_language)
             if leak:
                 issues.append(
@@ -257,6 +331,8 @@ class ReviewAgent:
                         code="term_untranslated",
                         detail=f"术语「{source}」没有译成规范译法「{candidates[0]}」",
                         fix={"find": leak, "replace": candidates[0]},
+                        severity="major",
+                        evidence=leak,
                     )
                 )
             else:
@@ -265,9 +341,24 @@ class ReviewAgent:
                         type=ISSUE_TERM,
                         code="term_missing",
                         detail=f"术语「{source}」未使用规范译法「{candidates[0]}」",
+                        severity="major",
+                        evidence=source,
                     )
                 )
         return issues
+
+    @staticmethod
+    def _forbidden_translations(term: dict) -> list[str]:
+        """Read optional blocked wording from Supervertaler-style metadata."""
+        values: list[str] = []
+        for key in ("forbidden_translations", "blocked_translations", "forbidden"):
+            raw = term.get(key)
+            items = raw if isinstance(raw, (list, tuple, set)) else [raw]
+            for item in items:
+                value = str(item or "").strip()
+                if value and value not in values:
+                    values.append(value)
+        return values
 
     def _any_term_present(
         self,
@@ -317,6 +408,8 @@ class ReviewAgent:
             type=ISSUE_LANGUAGE,
             code="language_mismatch",
             detail=f"译文语种疑似 {detected.language}，与目标语 {target_language} 不一致",
+            severity="critical",
+            evidence=detected.language,
         )
 
     def _check_length(
@@ -339,6 +432,8 @@ class ReviewAgent:
             type=ISSUE_LENGTH,
             code="length_out_of_range",
             detail=f"译文长度比 {ratio:.2f} 超出 {low}-{high}",
+            severity="major",
+            evidence=f"{ratio:.2f}",
         )
 
     def _check_negation(
@@ -355,6 +450,8 @@ class ReviewAgent:
                 type=ISSUE_SEMANTIC,
                 code="negation_lost",
                 detail="原文有否定，译文里没有否定",
+                severity="critical",
+                evidence="negation",
             )
         return None
 
@@ -388,6 +485,8 @@ class ReviewAgent:
             type=ISSUE_PROMISE,
             code="promise_added",
             detail="译文里出现了原文没有的承诺（保证/退款/免费等）",
+            severity="critical",
+            evidence=target_pattern.search(translated_text).group(0),
         )
 
     def _check_echo(
@@ -407,4 +506,6 @@ class ReviewAgent:
             type=ISSUE_ECHO,
             code="echo_translation",
             detail="译文与原文完全相同，疑似没有翻译",
+            severity="major",
+            evidence=translated_text[:80],
         )

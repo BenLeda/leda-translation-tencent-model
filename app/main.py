@@ -5,8 +5,9 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Any
 
-from fastapi import Depends, FastAPI, Header, Request
+from fastapi import Body, Depends, FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 
@@ -37,9 +38,16 @@ from app.schemas import (
     SentRequest,
     TranslateRequest,
     TranslateResponse,
+    WhatsAppContextResponse,
 )
 from app.translation_service import TranslationService, TranslationServiceError
 from app.translation_provider import build_translation_provider
+from app.whatsapp_context import (
+    WhatsAppContextService,
+    WhatsAppContextStore,
+    WhatsAppHistoryClient,
+    WhatsAppPayloadError,
+)
 
 
 glossary_service = GlossaryService(settings.glossary_path)
@@ -87,6 +95,31 @@ communication_agent = CommunicationAgent(
 )
 communication_service = CommunicationService(communication_agent, translation_service)
 feedback_store = FeedbackStore(settings.feedback_db_path)
+whatsapp_context_store = WhatsAppContextStore(
+    settings.whatsapp_context_db_path,
+    retention_days=settings.whatsapp_context_retention_days,
+    max_messages_per_chat=settings.whatsapp_context_max_messages,
+)
+
+
+def _build_whatsapp_history_client() -> WhatsAppHistoryClient | None:
+    if settings.whatsapp_provider not in {"waha", "evolution"}:
+        return None
+    if not settings.whatsapp_api_url or not settings.whatsapp_api_key:
+        return None
+    return WhatsAppHistoryClient(
+        provider=settings.whatsapp_provider,
+        api_url=settings.whatsapp_api_url,
+        api_key=settings.whatsapp_api_key,
+        instance=settings.whatsapp_instance,
+    )
+
+
+whatsapp_context_service = WhatsAppContextService(
+    whatsapp_context_store,
+    _build_whatsapp_history_client(),
+    default_session=settings.whatsapp_instance,
+)
 
 
 def _build_compare_service() -> CompareService:
@@ -216,6 +249,19 @@ async def require_feedback_admin(request: Request) -> None:
         raise TranslationServiceError("forbidden", "当前 API Key 无权查看反馈明细。", 403)
 
 
+async def require_whatsapp_webhook_token(
+    x_webhook_token: str | None = Header(default=None),
+) -> None:
+    """Authenticate provider webhooks with a dedicated token, never an API key."""
+    expected = settings.whatsapp_webhook_token
+    if not expected:
+        raise TranslationServiceError(
+            "whatsapp_webhook_not_configured", "WhatsApp webhook 尚未配置。", 503
+        )
+    if not x_webhook_token or not hmac.compare_digest(x_webhook_token, expected):
+        raise TranslationServiceError("invalid_webhook_token", "Webhook 口令无效。", 401)
+
+
 @app.exception_handler(TranslationServiceError)
 async def translation_error_handler(request: Request, exc: TranslationServiceError):
     return JSONResponse(
@@ -263,6 +309,8 @@ async def health() -> HealthResponse:
         review_enabled=translation_service.review_enabled,
         communication_provider_ready=communication_service.ready,
         communication_ready=communication_service.ready and translation_ready,
+        whatsapp_context_ready=bool(whatsapp_context_service.history_client),
+        whatsapp_history_provider=settings.whatsapp_provider,
     )
 
 
@@ -509,6 +557,54 @@ async def feedback_items(
         limit=limit, verdict=verdict or None, only_edited=only_edited
     )
     return {"items": items, "count": len(items)}
+
+
+@app.post(
+    "/v1/whatsapp/webhook",
+    dependencies=[Depends(require_whatsapp_webhook_token)],
+)
+async def whatsapp_webhook(
+    payload: dict[str, Any] = Body(...),
+) -> dict[str, Any]:
+    """Receive WAHA / Evolution message events and retain only recent context.
+
+    The payload is not logged. Non-message events are acknowledged with
+    ``accepted=0`` so providers do not retry them.
+    """
+    try:
+        accepted = whatsapp_context_service.ingest_webhook(payload)
+    except WhatsAppPayloadError as exc:
+        raise TranslationServiceError("invalid_whatsapp_payload", str(exc), 422) from exc
+    return {"ok": True, "accepted": accepted}
+
+
+@app.get(
+    "/v1/whatsapp/context",
+    response_model=WhatsAppContextResponse,
+    dependencies=[Depends(require_api_key)],
+)
+async def whatsapp_context(
+    chat_id: str,
+    session: str | None = None,
+    limit: int = 100,
+    refresh: bool = True,
+) -> WhatsAppContextResponse:
+    try:
+        result = await whatsapp_context_service.context(
+            chat_id=chat_id,
+            session=session,
+            limit=limit,
+            refresh=refresh,
+        )
+    except WhatsAppPayloadError as exc:
+        raise TranslationServiceError("invalid_whatsapp_chat_id", str(exc), 422) from exc
+    if not result["messages"]:
+        raise TranslationServiceError(
+            "whatsapp_context_unavailable",
+            "没有读到该聊天的 WhatsApp 上下文。",
+            404,
+        )
+    return WhatsAppContextResponse(**result)
 
 
 @app.post("/v1/compare", dependencies=[Depends(require_api_key)])

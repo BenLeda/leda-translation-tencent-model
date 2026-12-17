@@ -178,6 +178,23 @@ class Settings:
         "FEEDBACK_DB_PATH", "data/feedback.db"
     )
     feedback_admin_callers: frozenset[str] = field(default_factory=_parse_feedback_admins)
+    # WhatsApp API context ingestion. These credentials intentionally remain
+    # separate from API_KEYS: webhook traffic is authenticated with its own
+    # shared token, and history reads are server-to-server only.
+    whatsapp_provider: str = os.getenv("WHATSAPP_PROVIDER", "").strip().casefold()
+    whatsapp_api_url: str = os.getenv("WHATSAPP_API_URL", "").strip()
+    whatsapp_api_key: str = os.getenv("WHATSAPP_API_KEY", "").strip()
+    whatsapp_instance: str = os.getenv("WHATSAPP_INSTANCE", "default").strip() or "default"
+    whatsapp_webhook_token: str = os.getenv("WHATSAPP_WEBHOOK_TOKEN", "").strip()
+    whatsapp_context_db_path: Path = PROJECT_ROOT / os.getenv(
+        "WHATSAPP_CONTEXT_DB_PATH", "data/whatsapp_context.db"
+    )
+    whatsapp_context_retention_days: int = _as_int(
+        "WHATSAPP_CONTEXT_RETENTION_DAYS", 30
+    )
+    whatsapp_context_max_messages: int = _as_int(
+        "WHATSAPP_CONTEXT_MAX_MESSAGES", 500
+    )
 
 
 settings = Settings()

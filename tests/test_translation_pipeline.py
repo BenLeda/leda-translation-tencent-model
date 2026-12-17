@@ -81,7 +81,7 @@ def test_invented_promise_is_not_retried_and_ships_with_human_flag():
 
 
 def test_untranslated_term_is_repaired_without_a_second_model_call():
-    provider = QueueProvider(["This 网帽 density is 130%."])
+    provider = QueueProvider(["This 网帽 density is high."])
     service = build(
         provider,
         glossary=StubGlossary([{"source": "网帽", "translation": "wig cap"}]),
@@ -90,7 +90,7 @@ def test_untranslated_term_is_repaired_without_a_second_model_call():
     result = asyncio.run(service.translate("这款网帽的密度是多少", "zh-CN", "en"))
 
     assert len(provider.requests) == 1
-    assert result.translation == "This wig cap density is 130%."
+    assert result.translation == "This wig cap density is high."
     assert result.review["passed"] is True
 
 

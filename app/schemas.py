@@ -11,6 +11,7 @@ CommunicationLanguageCode = Literal["en", "es", "de"]
 SceneCode = Literal["sales", "maintenance", "expansion"]
 ToneCode = Literal["direct", "neutral-business", "apologetic"]
 ReportedToneCode = Literal["plain", "direct", "neutral-business", "apologetic"]
+MediaTypeCode = Literal["image", "video", "audio", "document"]
 
 MAX_CONTEXT_MESSAGES = 200
 MAX_CONTEXT_CHARS = 30_000
@@ -73,6 +74,7 @@ class ConversationMessage(BaseModel):
     sender: Literal["customer", "sales"]
     text: str = Field(min_length=1, max_length=MAX_CONTEXT_MESSAGE_CHARS)
     sent_at: str | None = Field(default=None, max_length=80)
+    media_type: MediaTypeCode | None = None
 
     @field_validator("text")
     @classmethod
@@ -126,6 +128,14 @@ class CommunicateResponse(BaseModel):
     review: dict | None = None
 
 
+class WhatsAppContextResponse(BaseModel):
+    source: Literal["provider", "store"]
+    provider: str = ""
+    session: str
+    chat_id: str
+    messages: list[ConversationMessage] = Field(default_factory=list)
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     glossary_entries: int
@@ -138,6 +148,8 @@ class HealthResponse(BaseModel):
     review_enabled: bool = True
     communication_provider_ready: bool = False
     communication_ready: bool = False
+    whatsapp_context_ready: bool = False
+    whatsapp_history_provider: str = ""
 
 
 class ErrorBody(BaseModel):

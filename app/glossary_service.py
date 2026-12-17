@@ -64,6 +64,29 @@ def _entry_forms(entry: dict, language: str) -> list[str]:
     return forms
 
 
+def _forbidden_translations(entry: dict, target_language: str) -> list[str]:
+    """Read optional banned wording from a concept entry.
+
+    Supervertaler keeps forbidden translations next to approved terms so a
+    generated synonym can be blocked without creating a second concept. The
+    project glossary is language-column oriented, so this accepts either a
+    list for all targets or a dict keyed by target language.
+    """
+    raw = entry.get("forbidden_translations") or entry.get("forbidden") or []
+    if isinstance(raw, dict):
+        raw = raw.get(target_language) or []
+    if isinstance(raw, str):
+        raw = [raw]
+    if not isinstance(raw, (list, tuple, set)):
+        return []
+    result: list[str] = []
+    for item in raw:
+        value = str(item or "").strip()
+        if value and value not in result:
+            result.append(value)
+    return result
+
+
 _CJK = re.compile(r"[\u3400-\u9fff]")
 _TIME_PARTS = {
     "year", "years", "jahr", "jahre", "año", "años", "ano", "anos",
@@ -194,6 +217,10 @@ class GlossaryService:
                 )
             target_term = entry.get(target, "")
             if found and target_term:
-                matches.append({"source": form, "translation": target_term})
+                match = {"source": form, "translation": target_term}
+                forbidden = _forbidden_translations(entry, target)
+                if forbidden:
+                    match["forbidden_translations"] = forbidden
+                matches.append(match)
         return matches[:20]
 

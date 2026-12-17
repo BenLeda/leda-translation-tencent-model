@@ -109,7 +109,21 @@ curl -X POST "https://104.223.73.3.sslip.io/v1/communicate" \
 - 继续修改时带 `previous_canonical_zh` / `previous_translation`，后端返回新的完整中文定稿和重新锁术语后的译文。
 - 上下文最多 200 条、总 30,000 字、单条 10,000 字。默认整理模型 `azure/gpt-5.6-luna@eastus2`，`COMMUNICATION_*` 凭据留空时回退现有 `POLISH_API_URL/KEY`；不启用润色/语气判断。
 - 普通成功请求不保存完整聊天上下文；只有运营在沟通翻译结果上提交差评时，诊断数据（要点、定稿、上一版和当次上下文）才写入 `feedback_diagnostics`，约保留 30 天。
-- WhatsApp Web 扩展 `1.1.1` 同时保留原「忠实翻译」并加入「沟通翻译」，并兼容新版消息 DOM；安装和使用见 [`extension/README.md`](extension/README.md)。
+- WhatsApp Web 扩展 `1.1.2` 同时保留原「忠实翻译」并加入「沟通翻译」；上下文优先从后端 WhatsApp API 上下文读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
+
+### WhatsApp API 上下文（2026-12-16）
+
+插件仍由客服检查并手动发送，不替客户发消息。后端新增只读适配层，借用 WAHA / Evolution API 的消息格式与历史接口，专门解决 WhatsApp Web DOM 改版后读不到上下文的问题：
+
+| 接口 | 鉴权 | 用途 |
+| --- | --- | --- |
+| `POST /v1/whatsapp/webhook` | `X-Webhook-Token` | 接收 WAHA `message / message.any` 或 Evolution `messages.upsert`，按消息 ID 去重后保留最近单聊消息；不自动发消息 |
+| `GET /v1/whatsapp/context?chat_id=...&limit=100` | `X-API-Key` | 优先调用所配置的 WAHA / Evolution 历史接口，再返回按时间升序的会话上下文 |
+
+- `WHATSAPP_PROVIDER=waha` 时读取 `GET {WHATSAPP_API_URL}/api/{WHATSAPP_INSTANCE}/chats/{chat_id}/messages`；`evolution` 时调用 `POST /chat/findMessages/{WHATSAPP_INSTANCE}`。历史请求超时 8 秒，失败时回退到已收到的 Webhook 消息，不阻塞插件随后走 DOM 兜底。
+- Webhook 只落库发送方、正文、时间、媒体类型和来源，便于按 `WHATSAPP_CONTEXT_RETENTION_DAYS`（默认 30 天）清理；不保存原始回调包、下载媒体或群聊消息。
+- 媒体说明作为 `media_type` 传给沟通整理模型（`image / video / audio / document`）；模型只能引用 caption，不能臆测图片或文件内容。
+- 这里的 `WHATSAPP_API_KEY`、`WHATSAPP_WEBHOOK_TOKEN` 和 `WHATSAPP_API_URL` 都是服务器 `.env` 项，不进入仓库。Webhook 单独用共享 Token 鉴权，不复用客服的 `X-API-Key`。
 
 ## 语气不判断，润色代码保留
 
@@ -505,6 +519,14 @@ Invoke-RestMethod `
 | `COMMUNICATION_TIMEOUT_SECONDS` | `12` | 沟通整理调用超时秒数 |
 | `COMMUNICATION_TEMPERATURE` | `0.2` | 沟通整理采样温度 |
 | `COMMUNICATION_REASONING_EFFORT` | `none` | 沟通整理推理档位 |
+| `WHATSAPP_PROVIDER` | 空 | 可选 `waha` / `evolution`，仅控制历史消息读取入口 |
+| `WHATSAPP_API_URL` | 空 | WAHA 或 Evolution API 基础地址 |
+| `WHATSAPP_API_KEY` | 空 | WhatsApp API 服务端 Key，只读历史，不写仓库 |
+| `WHATSAPP_INSTANCE` | `default` | WAHA session 或 Evolution instance |
+| `WHATSAPP_WEBHOOK_TOKEN` | 空 | WAHA / Evolution 回调使用的独立共享 Token；留空时 Webhook 返回 503 |
+| `WHATSAPP_CONTEXT_DB_PATH` | `data/whatsapp_context.db` | 最近单聊上下文 SQLite；应和反馈库一样挂持久卷 |
+| `WHATSAPP_CONTEXT_RETENTION_DAYS` | `30` | 上下文保留天数 |
+| `WHATSAPP_CONTEXT_MAX_MESSAGES` | `500` | 每个单聊最多保留条数 |
 
 应用启动时会自动读取项目根目录的 `.env`，但真实进程环境变量优先。`.env` 已被 Git 忽略，不会上传；请只提交 `.env.example`。
 

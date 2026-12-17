@@ -49,6 +49,7 @@ class CommunicationService:
                 "sender": message.sender,
                 "text": message.text,
                 **({"sent_at": message.sent_at} if message.sent_at else {}),
+                **({"media_type": message.media_type} if message.media_type else {}),
             }
             for message in payload.conversation_context
         ]

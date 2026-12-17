@@ -9,3 +9,7 @@ os.environ.setdefault("SKIP_DOTENV", "1")
 os.environ.setdefault(
     "FEEDBACK_DB_PATH", str(Path(tempfile.gettempdir()) / "wig-feedback-test.db")
 )
+os.environ.setdefault(
+    "WHATSAPP_CONTEXT_DB_PATH",
+    str(Path(tempfile.gettempdir()) / "wig-whatsapp-context-test.db"),
+)

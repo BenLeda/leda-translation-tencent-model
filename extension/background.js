@@ -86,6 +86,40 @@ async function apiPost(path, body, requestId) {
   }
 }
 
+async function apiGet(path, params, requestId, timeoutMs) {
+  var settings = await getSettings();
+  var headers = {};
+  if (settings.apiKey) headers['X-API-Key'] = settings.apiKey;
+  if (requestId) headers['X-Request-ID'] = requestId;
+  var query = [];
+  Object.keys(params || {}).forEach(function (key) {
+    var value = params[key];
+    if (value === undefined || value === null || value === '') return;
+    query.push(encodeURIComponent(key) + '=' + encodeURIComponent(String(value)));
+  });
+  var url = settings.baseUrl + path + (query.length ? '?' + query.join('&') : '');
+  var controller = new AbortController();
+  var timer = setTimeout(function () { controller.abort(); }, timeoutMs || REQUEST_TIMEOUT_MS);
+  try {
+    var response = await fetch(url, { method: 'GET', headers: headers, signal: controller.signal });
+    var payload = null;
+    try { payload = await response.json(); } catch (e) { payload = null; }
+    if (!response.ok) {
+      return { ok: false, status: response.status, error: readableError(response.status, payload) };
+    }
+    return { ok: true, status: response.status, payload: payload };
+  } catch (error) {
+    var aborted = error && error.name === 'AbortError';
+    return {
+      ok: false,
+      status: 0,
+      error: aborted ? '请求超时' : '连不上服务器，请检查网络和服务器地址'
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   if (!message || typeof message.type !== 'string') return;
   (async function () {
@@ -132,6 +166,24 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
           requestId: communicateRequestId,
           data: communicateResult.payload || {}
         });
+        return;
+      }
+      if (message.type === 'whatsappContext') {
+        var contextResult = await apiGet(
+          '/v1/whatsapp/context',
+          {
+            chat_id: message.chat_id,
+            limit: message.limit || 100,
+            refresh: true
+          },
+          message.requestId || newRequestId(),
+          8000
+        );
+        if (!contextResult.ok) {
+          sendResponse(contextResult);
+          return;
+        }
+        sendResponse({ ok: true, data: contextResult.payload || {} });
         return;
       }
       if (message.type === 'sent') {
