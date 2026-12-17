@@ -6,6 +6,7 @@ from typing import Any
 
 from app.communication_agent import CommunicationAgent
 from app.errors import ProviderError
+from app.glossary_service import GlossaryService
 from app.schemas import CommunicateRequest
 from app.translation_service import TranslationService, TranslationServiceError
 
@@ -29,9 +30,11 @@ class CommunicationService:
         self,
         agent: CommunicationAgent,
         translator: TranslationService,
+        glossary: GlossaryService | None = None,
     ):
         self.agent = agent
         self.translator = translator
+        self.glossary = glossary
 
     @property
     def ready(self) -> bool:
@@ -58,12 +61,28 @@ class CommunicationService:
             {"role": turn.role, "content": turn.content}
             for turn in payload.history
         ]
+        glossary_source = "\n".join(
+            part
+            for part in [
+                payload.sales_input,
+                payload.previous_canonical_zh,
+                *[str(item.get("text") or "") for item in context[-40:]],
+                *[str(turn.get("content") or "") for turn in history[-4:]],
+            ]
+            if part
+        )
+        glossary_hints = (
+            self.glossary.find_concepts(glossary_source, limit=24)
+            if self.glossary is not None
+            else []
+        )
 
         try:
             plan = await self.agent.plan(
                 sales_input=payload.sales_input,
                 target_language=payload.target_language,
                 conversation_context=context,
+                glossary_hints=glossary_hints,
                 previous_canonical_zh=payload.previous_canonical_zh,
                 previous_translation=payload.previous_translation,
                 history=history,

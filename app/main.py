@@ -97,7 +97,9 @@ communication_agent = CommunicationAgent(
     timeout_seconds=settings.communication_timeout_seconds,
     temperature=settings.communication_temperature,
 )
-communication_service = CommunicationService(communication_agent, translation_service)
+communication_service = CommunicationService(
+    communication_agent, translation_service, glossary_service
+)
 assistant_agent = AssistantAgent(
     OpenAICompatibleChatClient(
         api_url=settings.assistant_api_url,

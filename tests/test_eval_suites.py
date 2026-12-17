@@ -17,8 +17,36 @@ def test_official_eval_suites_are_separated_by_purpose():
     assert suites["inbound-real"]["direction"] == "en/es/de/fr -> zh-CN"
     assert suites["outbound-regression"]["cases"] == 200
     assert suites["outbound-regression"]["purpose"] == "synthetic_regression_only"
+    assert suites["communication-regression"]["cases"] == 12
+    assert suites["communication-regression"]["purpose"] == (
+        "synthetic_communication_regression"
+    )
     assert suites["outbound-acceptance"]["status"] == "collecting"
     assert suites["outbound-acceptance"]["minimum_cases"] == 30
+
+
+def test_communication_suite_covers_generation_and_guardrail_scenarios():
+    suite = load("suites.json")["suites"]["communication-regression"]
+    document = load("eval_communication.json")
+
+    assert suite["file"] == "eval/eval_communication.json"
+    assert document["suite_id"] == "communication-regression"
+    assert len(document["cases"]) == suite["cases"]
+    scenes = {case["scene"] for case in document["cases"]}
+    assert {
+        "generate_without_tip",
+        "tip_adds_facts",
+        "revision_remove_promise",
+        "missing_fact_question",
+        "glossary_spanish",
+        "glossary_german",
+        "prompt_injection_in_context",
+    } <= scenes
+    assert {case["target_language"] for case in document["cases"]} == {
+        "en",
+        "es",
+        "de",
+    }
 
 
 def test_inbound_real_suite_contains_only_real_customer_messages():

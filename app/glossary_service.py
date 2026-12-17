@@ -191,6 +191,47 @@ class GlossaryService:
             return None
         return entry.get(target) or None
 
+    def find_concepts(self, text: str, limit: int = 24) -> list[dict[str, str]]:
+        """Return relevant glossary concepts as one row per concept, all languages.
+
+        The reply model needs concept-level hints instead of a flat term list:
+        one row keeps the Chinese source term together with its approved
+        English, Spanish and German wording so the model can choose the right
+        concept before Hy-MT3 performs the terminology-locked translation.
+        """
+        if not text or limit <= 0:
+            return []
+        languages = ("zh-CN", "en", "es", "de")
+        concepts: list[dict[str, str]] = []
+        seen: set[str] = set()
+        for language in languages:
+            for match in self.find_terms(text, language, "zh-CN"):
+                form = str(match.get("source") or "")
+                found = self._term_forms.get(language, {}).get(normalize_term(form))
+                if not found:
+                    continue
+                entry = found[1]
+                key = str(
+                    entry.get("key")
+                    or normalize_term(
+                        str(entry.get("zh-CN") or entry.get("en") or form)
+                    )
+                ).strip().lower()
+                if not key or key in seen:
+                    continue
+                row = {
+                    name: str(entry.get(name) or "").strip()
+                    for name in languages
+                    if str(entry.get(name) or "").strip()
+                }
+                if not row:
+                    continue
+                concepts.append(row)
+                seen.add(key)
+                if len(concepts) >= limit:
+                    return concepts
+        return concepts
+
     def find_terms(self, text: str, source: str, target: str) -> list[dict]:
         normalized_text = normalize_term(text)
         matches: list[dict] = []

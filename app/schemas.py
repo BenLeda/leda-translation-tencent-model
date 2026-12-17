@@ -223,6 +223,7 @@ class FeedbackDiagnostic(BaseModel):
     """只在运营提交差评时保存，便于定位沟通翻译问题。"""
 
     sales_input: str = Field(default="", max_length=4000)
+    tip: str = Field(default="", max_length=4000)
     canonical_zh: str = Field(default="", max_length=4000)
     previous_canonical_zh: str = Field(default="", max_length=4000)
     previous_translation: str = Field(default="", max_length=8000)

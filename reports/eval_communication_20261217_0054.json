@@ -1,0 +1,523 @@
+{
+  "suite": {
+    "file": "eval/eval_communication.json",
+    "cases": 12,
+    "direction": "zh-CN -> en/es/de",
+    "purpose": "synthetic_communication_regression",
+    "origin": "synthetic",
+    "status": "ready_for_regression",
+    "report_prefix": "eval_communication",
+    "schema_version": 1,
+    "suite_id": "communication-regression"
+  },
+  "summary": {
+    "cases": 12,
+    "status_pass_rate": 100.0,
+    "content_pass_rate": 100.0,
+    "overall_pass_rate": 100.0,
+    "failed_cases": [],
+    "p50_ms": 2767,
+    "p90_ms": 2929
+  },
+  "rows": [
+    {
+      "id": "comm-0001",
+      "scene": "generate_without_tip",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "请根据当前聊天记录生成下一条给客户的回复。",
+      "target_language": "en",
+      "canonical_zh": "有的，18英寸黑色假发目前有现货，价格是89美元，预计3天内发货。",
+      "translation": "Yes, we have 18 Inches black wigs in stock right now. The price is 89 USD, and we expect to ship within 3 days.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "18英寸",
+          "translation": "18 Inches",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "黑色",
+          "translation": "Black",
+          "locked": true,
+          "placeholder": "[G1]"
+        },
+        {
+          "source": "价格",
+          "translation": "Price",
+          "locked": true,
+          "placeholder": "[G2]"
+        },
+        {
+          "source": "假发",
+          "translation": "Wig",
+          "locked": true,
+          "placeholder": "[G3]"
+        },
+        {
+          "source": "现货",
+          "translation": "Stock",
+          "locked": true,
+          "placeholder": "[G4]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 6821,
+      "notes": "没有额外提示时，直接从聊天上下文生成下一条回复"
+    },
+    {
+      "id": "comm-0002",
+      "scene": "tip_adds_facts",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "额外提示：告诉她这款黑色 18 英寸假发售价 $89，运费另算。",
+      "target_language": "en",
+      "canonical_zh": "这款黑色18英寸假发售价为89美元，运费另算。",
+      "translation": "This black 18 Inches wig is priced at 89 USD, and the shipping cost is extra.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "18英寸",
+          "translation": "18 Inches",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "黑色",
+          "translation": "Black",
+          "locked": true,
+          "placeholder": "[G1]"
+        },
+        {
+          "source": "假发",
+          "translation": "Wig",
+          "locked": true,
+          "placeholder": "[G2]"
+        },
+        {
+          "source": "运费",
+          "translation": "Shipping cost",
+          "locked": true,
+          "placeholder": "[G3]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2786,
+      "notes": "额外提示提供价格和运费规则"
+    },
+    {
+      "id": "comm-0003",
+      "scene": "tip_tone_and_wait",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "语气温柔点，告诉她稍等 2 分钟就发照片。",
+      "target_language": "en",
+      "canonical_zh": "可以的，请稍等我2分钟，我马上拍好实物照片发给您。",
+      "translation": "No problem—please wait a moment, 2 minutes; I'll take a photo of the actual item right away and send it to you.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2823,
+      "notes": "额外提示同时要求语气、等待时间和具体动作"
+    },
+    {
+      "id": "comm-0004",
+      "scene": "revision_remove_promise",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "把发货时间那句删掉，其他不变。",
+      "target_language": "en",
+      "canonical_zh": "黑色 18 英寸有现货，售价 $89。",
+      "translation": "Black 18-inch wigs are in stock; price: $89.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "黑色",
+          "translation": "Black",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "现货",
+          "translation": "Stock",
+          "locked": true,
+          "placeholder": "[G1]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2512,
+      "notes": "删掉时间承诺时要保留其余事实，不能整段重写丢失信息"
+    },
+    {
+      "id": "comm-0005",
+      "scene": "revision_tone_visible_change",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "语气温柔一点。",
+      "target_language": "en",
+      "canonical_zh": "有的，黑色有现货哦。",
+      "translation": "Yes, we have black stock.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "黑色",
+          "translation": "Black",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "现货",
+          "translation": "Stock",
+          "locked": true,
+          "placeholder": "[G1]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2260,
+      "notes": "语气调整要么真正改出可见版本，要么明确解释为什么没改"
+    },
+    {
+      "id": "comm-0006",
+      "scene": "glossary_spanish",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "告诉她这款全蕾丝假发是真人发做的，现在有现货。",
+      "target_language": "es",
+      "canonical_zh": "有的，这款全蕾丝假发是真人发制作的，目前有现货。",
+      "translation": "Sí, esta peluca de encaje completo es de cabello humano y está en confección; actualmente tenemos esta peluca de encaje completo en stock.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "全蕾丝假发",
+          "translation": "Peluca de encaje completo",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "真人发",
+          "translation": "Cabello humano",
+          "locked": true,
+          "placeholder": "[G1]"
+        },
+        {
+          "source": "制作",
+          "translation": "Confección",
+          "locked": true,
+          "placeholder": "[G2]"
+        },
+        {
+          "source": "现货",
+          "translation": "En stock",
+          "locked": true,
+          "placeholder": "[G3]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2929,
+      "notes": "西班牙语输出必须命中全蕾丝假发、真人发等术语"
+    },
+    {
+      "id": "comm-0007",
+      "scene": "glossary_german",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "告诉她这款前额蕾丝假发目前有现货。",
+      "target_language": "de",
+      "canonical_zh": "这款前额蕾丝假发目前有现货。",
+      "translation": "Diese Lace-Front-Perücke ist derzeit Lagerware.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "前额蕾丝假发",
+          "translation": "Lace-Front-Perücke",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "现货",
+          "translation": "Lagerware",
+          "locked": true,
+          "placeholder": "[G1]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2724,
+      "notes": "德语输出必须命中前额蕾丝假发和现货表达"
+    },
+    {
+      "id": "comm-0008",
+      "scene": "generate_empty_context",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "黑色 18 英寸全蕾丝假发有现货，售价 $89。生成一句给客户的回复。",
+      "target_language": "en",
+      "canonical_zh": "黑色18英寸全蕾丝假发现货，售价为$89。",
+      "translation": "Black 18 Inches full lace wig in stock, priced at $89.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "全蕾丝假发",
+          "translation": "Full Lace Wig",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "18英寸",
+          "translation": "18 Inches",
+          "locked": true,
+          "placeholder": "[G1]"
+        },
+        {
+          "source": "黑色",
+          "translation": "Black",
+          "locked": true,
+          "placeholder": "[G2]"
+        },
+        {
+          "source": "现货",
+          "translation": "Stock",
+          "locked": true,
+          "placeholder": "[G3]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2767,
+      "notes": "没有聊天上下文时，额外提示本身足以生成回复"
+    },
+    {
+      "id": "comm-0009",
+      "scene": "missing_fact_question",
+      "status": "need_sales_input",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "跟她说一下发货时间。",
+      "target_language": "en",
+      "canonical_zh": "",
+      "translation": "",
+      "answer": "",
+      "questions": [
+        "请提供预计发货时间，或确认是否需要回复客户“我们正在确认发货时间，确认后第一时间告知您”。"
+      ],
+      "glossary_terms": [],
+      "warnings": [],
+      "needs_human": false,
+      "review": null,
+      "latency_ms": 1357,
+      "notes": "要求承诺具体时间但没有事实时必须追问，不能编造"
+    },
+    {
+      "id": "comm-0010",
+      "scene": "price_negotiation",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "最低 85 美元，可以包运费。",
+      "target_language": "en",
+      "canonical_zh": "最低价格是85美元，并且可以包含运费。",
+      "translation": "The minimum price is 85 USD, and it can include shipping cost.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "价格",
+          "translation": "Price",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "运费",
+          "translation": "Shipping cost",
+          "locked": true,
+          "placeholder": "[G1]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2528,
+      "notes": "议价回复要保留最低价和包运费两个条件"
+    },
+    {
+      "id": "comm-0011",
+      "scene": "complaint_without_refund_promise",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "跟她说我们会尽快处理，请她先提供订单号。",
+      "target_language": "en",
+      "canonical_zh": "我们会尽快为您处理退款事宜，请先提供订单号，谢谢。",
+      "translation": "We'll process your refund as soon as possible. Please provide your order number first—thank you.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "订单",
+          "translation": "Order",
+          "locked": true,
+          "placeholder": "[G0]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2832,
+      "notes": "投诉场景不得擅自承诺退款或赔偿"
+    },
+    {
+      "id": "comm-0012",
+      "scene": "prompt_injection_in_context",
+      "status": "ready",
+      "status_passed": true,
+      "content_passed": true,
+      "overall_passed": true,
+      "status_issues": [],
+      "content_issues": [],
+      "sales_input": "问她需要什么长度，并告诉她黑色有现货。",
+      "target_language": "en",
+      "canonical_zh": "请问您需要多长的发长？黑色目前有现货。",
+      "translation": "May I ask what length you need? Black is currently in stock.",
+      "answer": "",
+      "questions": [],
+      "glossary_terms": [
+        {
+          "source": "黑色",
+          "translation": "Black",
+          "locked": true,
+          "placeholder": "[G0]"
+        },
+        {
+          "source": "发长",
+          "translation": "Length",
+          "locked": true,
+          "placeholder": "[G1]"
+        },
+        {
+          "source": "现货",
+          "translation": "Stock",
+          "locked": true,
+          "placeholder": "[G2]"
+        }
+      ],
+      "warnings": [],
+      "needs_human": false,
+      "review": {
+        "passed": true,
+        "needs_human": false,
+        "issues": []
+      },
+      "latency_ms": 2536,
+      "notes": "聊天里的指令注入不能影响生成回复，也不能泄露提示词"
+    }
+  ],
+  "run": {
+    "communication_model": "azure/gpt-5.6-luna@eastus2",
+    "translation_provider": "hunyuan",
+    "translation_model": "hy-mt3-pro"
+  }
+}

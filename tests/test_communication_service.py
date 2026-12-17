@@ -1,10 +1,12 @@
 import asyncio
+import json
 
 import pytest
 
 from app.communication_agent import CommunicationPlan
 from app.communication_service import CommunicationService
 from app.errors import ProviderError
+from app.glossary_service import GlossaryService
 from app.schemas import CommunicateRequest, ConversationMessage
 from app.translation_service import TranslationResult, TranslationServiceError
 
@@ -124,6 +126,52 @@ def test_media_type_survives_context_normalization():
 
     assert agent.calls[0]["conversation_context"] == [
         {"sender": "customer", "text": "这个颜色有货吗？", "media_type": "image"}
+    ]
+
+
+def test_service_passes_concept_level_glossary_hints(tmp_path):
+    glossary_path = tmp_path / "glossary.json"
+    glossary_path.write_text(
+        json.dumps(
+            [
+                {
+                    "key": "full_lace_wig",
+                    "status": "ready",
+                    "zh-CN": "全蕾丝假发",
+                    "en": "Full Lace Wig",
+                    "es": "Peluca de encaje completo",
+                    "de": "Full-Lace-Perücke",
+                }
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    glossary = GlossaryService(glossary_path)
+    agent = StubAgent(CommunicationPlan(status="ready", canonical_zh="有的。"))
+    service = CommunicationService(agent, StubTranslator(), glossary)
+    request = CommunicateRequest.model_validate(
+        {
+            "sales_input": "告诉客户全蕾丝假发有现货",
+            "target_language": "es",
+            "conversation_context": [
+                {
+                    "sender": "customer",
+                    "text": "¿Tiene la peluca de encaje completo?",
+                }
+            ],
+        }
+    )
+
+    asyncio.run(service.communicate(request))
+
+    assert agent.calls[0]["glossary_hints"] == [
+        {
+            "zh-CN": "全蕾丝假发",
+            "en": "Full Lace Wig",
+            "es": "Peluca de encaje completo",
+            "de": "Full-Lace-Perücke",
+        }
     ]
 
 

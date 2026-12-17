@@ -57,7 +57,7 @@ X-API-Key: <运营 Key>
 
 ## 3. 插件切换
 
-插件 1.3.2 会先从当前聊天消息节点解析 `chat_id`（兼容 WAHA 的 `{fromMe}_{chatId}_{id}[_{participant}]` 格式），再调 `/v1/whatsapp/context`。成功就使用后端上下文；未配置、404、超时或返回空时才回退旧的 DOM 抓取。
+插件 1.3.3 会先从当前聊天消息节点解析 `chat_id`（兼容 WAHA 的 `{fromMe}_{chatId}_{id}[_{participant}]` 格式），再调 `/v1/whatsapp/context`。成功就使用后端上下文；未配置、404、超时或返回空时才回退旧的 DOM 抓取。
 
 上线时先重载扩展并刷新 WhatsApp Web，然后按以下顺序验收：
 

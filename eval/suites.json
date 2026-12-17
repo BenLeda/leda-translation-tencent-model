@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-17",
   "suites": {
     "inbound-real": {
       "file": "eval/eval_inbound_real.json",
@@ -19,6 +19,15 @@
       "origin": "synthetic",
       "status": "ready_for_regression",
       "report_prefix": "eval_outbound_regression"
+    },
+    "communication-regression": {
+      "file": "eval/eval_communication.json",
+      "cases": 12,
+      "direction": "zh-CN -> en/es/de",
+      "purpose": "synthetic_communication_regression",
+      "origin": "synthetic",
+      "status": "ready_for_regression",
+      "report_prefix": "eval_communication"
     },
     "outbound-acceptance": {
       "file": "eval/eval_outbound_acceptance.json",
