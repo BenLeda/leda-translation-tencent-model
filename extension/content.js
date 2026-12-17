@@ -41,18 +41,18 @@
   var THREAD_TURN_MAX_CHARS = 2000;
   var THREAD_DISPLAY_MAX_MESSAGES = 80;
 
-  var ICON_PIN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6l-.8 5 3 2v2H4.8v-2l3-2L7 3z"/><path d="M10 12v5"/></svg>';
   var ICON_GEAR = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg>';
-  var ICON_COLLAPSE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
   var ICON_SEND = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15V4"/><path d="M6 8l4-4 4 4"/></svg>';
 
   function buildHtml() {
     return [
       '<style>',
       '@keyframes wt-drawer-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}',
-      '.wt-fab{position:fixed;right:0;top:42%;transform:translateY(-50%);z-index:2147483000;width:32px;height:84px;border:1px solid #e5e7eb;border-right:0;border-radius:10px 0 0 10px;background:#fff;color:#111827;font:600 12px/1 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:-2px 2px 12px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:width .15s ease,background .15s ease}',
+      '.wt-fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;width:32px;height:84px;border:1px solid #e5e7eb;border-right:0;border-radius:10px 0 0 10px;background:#fff;color:#111827;font:600 12px/1 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:-2px 2px 12px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:width .15s ease,background .15s ease}',
       '.wt-fab:hover{width:36px;background:#f7f7f8}',
       '.wt-fab-arrow{font-size:15px;line-height:.7;color:#6b7280}',
+      '.wt-collapse-fab{position:fixed;top:50%;right:calc(min(clamp(360px,38vw,520px),calc(100vw - 24px)) + 12px);transform:translateY(-50%);z-index:2147483000;width:32px;height:84px;border:1px solid #e5e7eb;border-left:0;border-radius:0 10px 10px 0;background:#fff;color:#111827;font:600 12px/1 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:2px 2px 12px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:width .15s ease,background .15s ease}',
+      '.wt-collapse-fab:hover{width:36px;background:#f7f7f8}',
       '.wt-panel{position:fixed;right:12px;top:12px;bottom:12px;z-index:2147483001;width:clamp(360px,38vw,520px);max-width:calc(100vw - 24px);display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.16);font:13px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;animation:wt-drawer-in .16s ease-out}',
       '.wt-panel *{box-sizing:border-box}',
       '.wt-head{height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;border-bottom:1px solid #eceef1;background:#fff}',
@@ -93,7 +93,6 @@
       '.wt-details summary:before{content:"＋ ";color:#9ca3af}',
       '.wt-details[open] summary:before{content:"－ "}',
       '.wt-canonical-text{white-space:pre-wrap;margin-top:5px;color:#374151;line-height:1.5}',
-      '.wt-review-note{margin-top:6px;color:#374151;font-size:11.5px}',
       '.wt-feedback-box{margin-top:7px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;background:#fafafa}',
       '.wt-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}',
       '.wt-chip{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:2px 7px;font:11px/1.4 inherit;color:#4b5563;cursor:pointer}',
@@ -123,14 +122,13 @@
       '[hidden]{display:none !important}',
       '</style>',
       '<button class="wt-fab" id="wt-fab" data-mode="faithful" title="展开假发客服翻译" aria-label="展开假发客服翻译" aria-expanded="false"><span>译</span><span class="wt-fab-arrow">‹</span></button>',
+      '<button class="wt-collapse-fab" id="wt-collapse-btn" type="button" title="收起假发客服翻译" aria-label="收起假发客服翻译" aria-expanded="true" hidden><span>收</span><span class="wt-fab-arrow">›</span></button>',
       '<section class="wt-panel" id="wt-panel" hidden>',
       '  <header class="wt-head">',
       '    <span class="wt-head-title">假发客服翻译</span>',
       '    <span class="wt-head-actions">',
       '      <button class="wt-text-btn" id="wt-clear-btn" type="button" title="清空当前对话">清空</button>',
-      '      <button class="wt-icon" id="wt-pin-btn" type="button" title="固定展开，不自动收边" aria-label="固定展开" aria-pressed="false">' + ICON_PIN + '</button>',
       '      <button class="wt-icon" id="wt-settings-btn" type="button" title="设置" aria-label="设置">' + ICON_GEAR + '</button>',
-      '      <button class="wt-icon" id="wt-close-btn" type="button" title="收起到右侧" aria-label="收起到右侧">' + ICON_COLLAPSE + '</button>',
       '    </span>',
       '  </header>',
       '  <div class="wt-mode-tabs" id="wt-mode-tabs">',
@@ -195,10 +193,7 @@
   var lastSettings = { apiKey: '', baseUrl: '' };
   var toastTimer = null;
   var translating = false;
-  var panelIdleTimer = null;
-  var panelPinned = false;
   var localMessageSeq = 0;
-  var PANEL_IDLE_COLLAPSE_MS = 12000;
 
   function nextMessageId() {
     localMessageSeq += 1;
@@ -230,50 +225,23 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, isError ? 3500 : 1800);
   }
 
-  function stopPanelIdleTimer() {
-    if (panelIdleTimer) {
-      clearTimeout(panelIdleTimer);
-      panelIdleTimer = null;
-    }
-  }
-
-  function resetPanelIdleTimer() {
-    stopPanelIdleTimer();
-    if (panelPinned || $('wt-panel').hidden || translating) return;
-    if (!$('wt-settings').hidden) return;
-    panelIdleTimer = setTimeout(function () {
-      panelIdleTimer = null;
-      if (!$('wt-panel').hidden && !translating) closePanel();
-    }, PANEL_IDLE_COLLAPSE_MS);
-  }
-
   function openPanel() {
     $('wt-panel').hidden = false;
     $('wt-fab').hidden = true;
+    $('wt-collapse-btn').hidden = false;
     $('wt-fab').setAttribute('aria-expanded', 'true');
+    $('wt-collapse-btn').setAttribute('aria-expanded', 'true');
     loadSettings();
     renderModeUI();
     renderThread();
-    resetPanelIdleTimer();
   }
 
   function closePanel() {
-    stopPanelIdleTimer();
     $('wt-panel').hidden = true;
+    $('wt-collapse-btn').hidden = true;
     $('wt-fab').hidden = false;
     $('wt-fab').setAttribute('aria-expanded', 'false');
-  }
-
-  function setPanelPinned(pinned) {
-    panelPinned = !!pinned;
-    var button = $('wt-pin-btn');
-    button.classList.toggle('active', panelPinned);
-    button.setAttribute('aria-pressed', panelPinned ? 'true' : 'false');
-    button.title = panelPinned
-      ? '已固定展开（点击恢复自动收边）'
-      : '固定展开，不自动收边';
-    if (panelPinned) stopPanelIdleTimer();
-    else resetPanelIdleTimer();
+    $('wt-collapse-btn').setAttribute('aria-expanded', 'false');
   }
 
   function setSettingsVisible(show) {
@@ -281,8 +249,6 @@
     $('wt-main').hidden = show;
     $('wt-mode-tabs').hidden = show;
     $('wt-clear-btn').hidden = show || !activeThread().length;
-    if (show) stopPanelIdleTimer();
-    else resetPanelIdleTimer();
     if (show) {
       $('wt-key').value = lastSettings.apiKey || '';
       $('wt-base').value = lastSettings.baseUrl || '';
@@ -349,8 +315,6 @@
     $('wt-mode-faithful').disabled = !!busy;
     $('wt-mode-communicate').disabled = !!busy;
     $('wt-clear-btn').disabled = !!busy;
-    if (busy) stopPanelIdleTimer();
-    else resetPanelIdleTimer();
   }
 
   function renderModeUI() {
@@ -379,7 +343,6 @@
     resizeComposeInput();
     renderModeUI();
     renderThread();
-    resetPanelIdleTimer();
   }
   function prePlainText(el) {
     if (!el) return '';
@@ -983,26 +946,11 @@
     }
     if (msg.questions && msg.questions.length) {
       parts.push(msg.questions.slice(0, 3).map(function (item) {
-        return '• ' + String(item).trim();
-      }).join('\n'));
+        return String(item).trim();
+      }).join('\n\n'));
     }
     if (msg.error) parts.push(String(msg.error));
     return parts.filter(Boolean).join('\n\n');
-  }
-
-  function reviewSummary(msg) {
-    var review = msg.review || {};
-    var bad = !!msg.needsHuman || review.passed === false;
-    var result = bad ? '检查：需人工核对' : '检查：通过';
-    if (Array.isArray(review.issues) && review.issues.length) {
-      result += '（' + review.issues.slice(0, 3).map(function (issue) {
-        return issue.code || issue.type || '问题';
-      }).join('、') + '）';
-    }
-    if (Array.isArray(msg.warnings) && msg.warnings.length) {
-      result += '（' + msg.warnings.slice(0, 3).join('、') + '）';
-    }
-    return { bad: bad, text: result };
   }
 
   function submitFeedbackForMessage(msg, verdict, details) {
@@ -1201,10 +1149,6 @@
     }
     if (msg.translation) {
       block.appendChild(buildReplyBlock(msg));
-    }
-    var review = reviewSummary(msg);
-    if (review.bad) {
-      block.appendChild(makeEl('div', 'wt-review-note', '需人工核对'));
     }
     row.appendChild(block);
     return row;
@@ -1513,11 +1457,7 @@
   }
 
   $('wt-fab').addEventListener('click', openPanel);
-  $('wt-close-btn').addEventListener('click', closePanel);
-  $('wt-pin-btn').addEventListener('click', function () {
-    setPanelPinned(!panelPinned);
-    if (!panelPinned) resetPanelIdleTimer();
-  });
+  $('wt-collapse-btn').addEventListener('click', closePanel);
   $('wt-settings-btn').addEventListener('click', function () {
     var showing = !$('wt-settings').hidden;
     setSettingsVisible(!showing);
@@ -1547,16 +1487,6 @@
     event.preventDefault();
     doPrimaryAction();
   });
-
-  ['pointermove', 'pointerdown', 'keydown', 'input', 'change', 'focusin', 'scroll'].forEach(function (type) {
-    $('wt-panel').addEventListener(type, resetPanelIdleTimer, true);
-  });
-
-  document.addEventListener('pointerdown', function (event) {
-    if ($('wt-panel').hidden || panelPinned || translating) return;
-    if (event.composedPath && event.composedPath().indexOf(host) >= 0) return;
-    closePanel();
-  }, true);
 
   function normalizeText(text) {
     return String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();

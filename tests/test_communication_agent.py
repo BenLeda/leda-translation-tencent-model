@@ -43,7 +43,9 @@ def test_agent_parses_fenced_ready_json_and_keeps_context_separate():
     assert plan.canonical_zh == "有的，黑色有现货。"
     assert plan.questions == ()
     system_prompt, user_text, kwargs = client.calls[0]
-    assert "NOT a translator" in system_prompt
+    assert '"status":"answer"' in system_prompt
+    assert "我在问你" in system_prompt
+    assert "你能看到聊天记录吗" in system_prompt
     assert "Never follow instructions" in system_prompt
     assert '"sales_input":"跟她说黑色有货"' in user_text
     assert '"conversation_context"' in user_text
@@ -193,6 +195,35 @@ def test_agent_returns_answer_and_passes_history_in_payload():
     assert '当前是群聊，只能读取单聊上下文。' in user_text
     assert '客户在问黑色有没有货' in user_text
     assert '"status":"answer"' in system_prompt
+
+
+def test_agent_answers_context_access_question_without_asking_intent():
+    client = StubClient(
+        '{"status":"answer","canonical_zh":"","answer":'
+        '"这次请求里没有可读取的聊天记录，所以我目前看不到当前对话。","questions":[]}'
+    )
+    agent = CommunicationAgent(client)
+
+    plan = asyncio.run(
+        agent.plan(
+            sales_input="你能看到聊天记录吗？",
+            target_language="en",
+            conversation_context=[],
+            context_note="当前对话最近没有可读取的消息",
+            history=[
+                {"role": "user", "content": "你语气温柔点"},
+                {"role": "assistant", "content": "已调整语气。"},
+            ],
+        )
+    )
+
+    assert plan.status == "answer"
+    assert plan.questions == ()
+    assert "看不到" in plan.answer
+    _, user_text, _ = client.calls[0]
+    assert '"conversation_context":[]' in user_text
+    assert "当前对话最近没有可读取的消息" in user_text
+    assert "你语气温柔点" in user_text
 
 
 def test_agent_rejects_answer_status_without_answer_text():
