@@ -22,13 +22,6 @@
     { value: 'other', label: '其他' }
   ];
 
-  var COMMUNICATE_TARGET_OPTIONS = [
-    { value: 'auto', label: '客户语言：自动' },
-    { value: 'en', label: 'English' },
-    { value: 'es', label: 'Español' },
-    { value: 'de', label: 'Deutsch' }
-  ];
-
   // 当前会话最多带给后端的上下文范围；超限时保留最新的消息和文本。
   var CONTEXT_MAX_MESSAGES = 200;
   var CONTEXT_MAX_CHARS = 30000;
@@ -144,7 +137,6 @@
       '        <div class="wt-compose-tools">',
       '          <div class="wt-compose-options">',
       '            <select class="wt-tool-select" id="wt-direction" title="翻译方向" aria-label="翻译方向"></select>',
-      '            <select class="wt-tool-select" id="wt-comm-target" title="客户语言" aria-label="客户语言" hidden></select>',
       '          </div>',
       '          <button class="wt-send-btn" id="wt-send-btn" type="button" title="翻译" aria-label="翻译"><span class="wt-send-icon" id="wt-send-icon">' + ICON_SEND + '</span></button>',
       '        </div>',
@@ -179,15 +171,6 @@
     option.textContent = opt.label;
     dirEl.appendChild(option);
   });
-
-  var commTargetEl = $('wt-comm-target');
-  COMMUNICATE_TARGET_OPTIONS.forEach(function (opt) {
-    var option = document.createElement('option');
-    option.value = opt.value;
-    option.textContent = opt.label;
-    commTargetEl.appendChild(option);
-  });
-  commTargetEl.value = 'auto';
 
   var currentMode = 'faithful';
   var faithfulMessages = [];
@@ -313,7 +296,6 @@
     $('wt-send-btn').disabled = !!busy;
     $('wt-input').disabled = !!busy;
     $('wt-direction').disabled = !!busy;
-    $('wt-comm-target').disabled = !!busy;
     $('wt-mode-faithful').disabled = !!busy;
     $('wt-mode-communicate').disabled = !!busy;
     $('wt-clear-btn').disabled = !!busy;
@@ -327,7 +309,6 @@
     $('wt-fab').dataset.mode = currentMode;
     $('wt-panel').dataset.mode = currentMode;
     $('wt-direction').hidden = communicate;
-    $('wt-comm-target').hidden = !communicate;
     $('wt-input').placeholder = communicate ? '和 AI 聊当前对话…' : '输入要翻译的内容';
     $('wt-input').setAttribute('aria-label', communicate ? '和 AI 对话' : '输入要翻译的内容');
     $('wt-send-btn').title = communicate ? '发送' : '翻译';
@@ -1248,7 +1229,7 @@
       toast('内容太长了，请压到 4000 字以内', true);
       return;
     }
-    var target = commTargetEl.value || 'auto';
+    var target = 'auto';
     var history = communicationHistoryPayload();
     var previous = latestCommunicationResult();
     var previousCanonical = previous ? previous.canonicalZh : '';

@@ -59,7 +59,6 @@ class CommunicationService:
         self,
         *,
         requested: str,
-        plan_target: str,
         message: str,
         context: list[dict[str, Any]],
         previous_translation: str,
@@ -67,8 +66,6 @@ class CommunicationService:
         supported = {"en", "es", "de"}
         if requested in supported:
             return requested
-        if plan_target in supported:
-            return plan_target
         explicit_matches: list[tuple[int, str]] = []
         for language, pattern in _TARGET_LANGUAGE_PATTERNS:
             for match in pattern.finditer(message):
@@ -159,15 +156,14 @@ class CommunicationService:
 
         target_language = self._infer_target_language(
             requested=payload.target_language,
-            plan_target=plan.target_language,
             message=payload.message,
             context=context,
             previous_translation=payload.previous_translation,
         )
         if not target_language:
             notice = (
-                "我还判断不出客户使用哪种语言，所以先不擅自翻成英语。"
-                "请在下方选一下客户语言，或直接告诉我翻译成西班牙语、英语还是德语。"
+                "我还判断不出要翻成哪种语言，所以先不擅自翻成英语。"
+                "直接告诉我翻译成英语、西班牙语还是德语就行。"
             )
             return CommunicationOutcome(
                 status="answer",

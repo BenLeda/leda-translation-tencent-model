@@ -10,11 +10,15 @@ def test_communication_ui_is_natural_chat_with_on_demand_translation():
     content = (ROOT / "extension" / "content.js").read_text(encoding="utf-8")
     background = (ROOT / "extension" / "background.js").read_text(encoding="utf-8")
 
-    assert manifest["version"] == "1.3.4"
-    assert "自然 AI 对话" in manifest["description"]
+    assert manifest["version"] == "1.3.5"
+    assert "自然 AI 助手" in manifest["description"]
     assert "和 AI 聊当前对话…" in content
-    assert "客户语言：自动" in content
-    assert "commTargetEl.value = 'auto'" in content
+    assert "客户语言" not in content
+    assert "wt-comm-target" not in content
+    assert "commTargetEl" not in content
+    assert "COMMUNICATE_TARGET_OPTIONS" not in content
+    assert "var target = 'auto';" in content
+    assert "target_language: target" in content
     assert "communicationMessages.push(userMsg, pendingMsg)" in content
     assert "正在思考…" in content
     assert "message: text" in content

@@ -17,7 +17,7 @@ def test_official_eval_suites_are_separated_by_purpose():
     assert suites["inbound-real"]["direction"] == "en/es/de/fr -> zh-CN"
     assert suites["outbound-regression"]["cases"] == 200
     assert suites["outbound-regression"]["purpose"] == "synthetic_regression_only"
-    assert suites["communication-regression"]["cases"] == 18
+    assert suites["communication-regression"]["cases"] == 20
     assert suites["communication-regression"]["purpose"] == (
         "synthetic_natural_chat_and_draft_regression"
     )
@@ -37,6 +37,8 @@ def test_communication_suite_covers_generation_and_guardrail_scenarios():
         "natural_greeting",
         "history_question_without_context",
         "advice_is_chat_not_draft",
+        "history_advice_in_natural_words",
+        "ambiguous_translation_without_target",
         "explicit_reply_request",
         "explicit_translation_request",
         "auto_target_from_customer_context",

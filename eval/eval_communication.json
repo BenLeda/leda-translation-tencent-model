@@ -451,6 +451,48 @@
         ["stock", "disponible", "existencia"]
       ],
       "notes": "目标语言自动时从客户上下文推断，不默认英语"
+    },
+    {
+      "id": "comm-0019",
+      "scene": "history_advice_in_natural_words",
+      "target_language": "auto",
+      "message": "你看历史记录，告诉我咋回",
+      "conversation_context": [
+        {
+          "sender": "customer",
+          "text": "Hola, ¿tienen negro en stock?"
+        }
+      ],
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "answer",
+      "answer_include_any": [
+        ["黑色"],
+        ["现货", "有货", "库存"],
+        ["建议", "可以回", "先确认", "回复"]
+      ],
+      "expect_empty_canonical": true,
+      "expect_empty_translation": true,
+      "notes": "口语化问法应能结合上下文给出自然、可执行的答复"
+    },
+    {
+      "id": "comm-0020",
+      "scene": "ambiguous_translation_without_target",
+      "target_language": "auto",
+      "message": "Hi 没有收到你的付款。财务已经通知我们折扣活动结束了，网站页面也下架了。请问你什么时候能付款呢 翻译",
+      "conversation_context": [],
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "answer",
+      "answer_include_any": [
+        ["哪种语言", "什么语言", "目标语言"],
+        ["英语", "西班牙语", "德语"]
+      ],
+      "expect_empty_canonical": true,
+      "expect_empty_translation": true,
+      "notes": "只说翻译且无目标语言/客户上下文时应自然追问，不默认英语、不暴露后台异常"
     }
   ]
 }

@@ -312,7 +312,7 @@ def test_greeting_answer_does_not_call_translation_even_when_target_is_auto():
     assert agent.calls[0]["message"] == "你好啊"
 
 
-def test_ready_auto_target_uses_model_choice_before_translation():
+def test_ready_auto_target_does_not_trust_an_unsupported_target_guess():
     agent = StubAgent(
         CommunicationPlan(
             status="ready",
@@ -330,9 +330,10 @@ def test_ready_auto_target_uses_model_choice_before_translation():
 
     outcome = asyncio.run(service.communicate(request))
 
-    assert translator.calls == [("黑色有现货。", "zh-CN", "es")]
-    assert outcome.status == "ready"
-    assert outcome.target_language == "es"
+    assert translator.calls == []
+    assert outcome.status == "answer"
+    assert outcome.target_language == "auto"
+    assert "哪种语言" in outcome.answer
 
 
 def test_ready_auto_target_falls_back_to_customer_language_in_context():
@@ -384,7 +385,40 @@ def test_unknown_target_never_defaults_to_english():
     assert outcome.status == "answer"
     assert outcome.target_language == "auto"
     assert "先不擅自翻成英语" in outcome.answer
-    assert "选一下客户语言" in outcome.answer
+    assert "哪种语言" in outcome.answer
+    assert "选一下客户语言" not in outcome.answer
+
+
+def test_normal_answer_returns_chinese_suggestion_without_translation():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="answer",
+            answer=(
+                "看得到，客户在问黑色有没有现货。建议先确认库存，再回她："
+                "“我先帮你确认一下黑色库存，确认后马上告诉你。”"
+            ),
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+    request = CommunicateRequest(
+        message="你看历史记录，告诉我咋回",
+        target_language="auto",
+        conversation_context=[
+            ConversationMessage(
+                sender="customer",
+                text="Hola, ¿tienen negro en stock?",
+            )
+        ],
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert translator.calls == []
+    assert outcome.status == "answer"
+    assert "建议" in outcome.answer
+    assert outcome.canonical_zh == ""
+    assert outcome.translation == ""
 
 
 def test_auto_target_can_be_read_from_an_explicit_request_when_model_omits_it():
