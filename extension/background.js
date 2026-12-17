@@ -153,6 +153,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
           sales_input: message.sales_input,
           target_language: message.target_language,
           conversation_context: message.conversation_context || [],
+          history: message.history || [],
+          context_note: message.context_note || '',
           previous_canonical_zh: message.previous_canonical_zh || '',
           previous_translation: message.previous_translation || ''
         }, communicateRequestId);

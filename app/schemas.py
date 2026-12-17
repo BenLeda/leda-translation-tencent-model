@@ -96,11 +96,28 @@ def _validate_context_budget(messages: list[ConversationMessage]) -> None:
         )
 
 
+class AssistantTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=MAX_ASSISTANT_TURN_CHARS)
+
+    @field_validator("content")
+    @classmethod
+    def content_must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("assistant history content must not be blank")
+        return value
+
+
 class CommunicateRequest(BaseModel):
     sales_input: str = Field(min_length=1, max_length=4000)
     target_language: CommunicationLanguageCode
     conversation_context: list[ConversationMessage] = Field(
-        min_length=1, max_length=MAX_CONTEXT_MESSAGES
+        default_factory=list, max_length=MAX_CONTEXT_MESSAGES
+    )
+    context_note: str = Field(default="", max_length=300)
+    history: list[AssistantTurn] = Field(
+        default_factory=list, max_length=MAX_ASSISTANT_HISTORY_MESSAGES
     )
     previous_canonical_zh: str = Field(default="", max_length=4000)
     previous_translation: str = Field(default="", max_length=8000)
@@ -116,32 +133,24 @@ class CommunicateRequest(BaseModel):
     @model_validator(mode="after")
     def context_within_budget(self):
         _validate_context_budget(self.conversation_context)
+        if sum(len(turn.content) for turn in self.history) > MAX_ASSISTANT_HISTORY_CHARS:
+            raise ValueError(
+                f"communication history exceeds {MAX_ASSISTANT_HISTORY_CHARS} characters"
+            )
         return self
 
 
 class CommunicateResponse(BaseModel):
-    status: Literal["ready", "need_sales_input"]
+    status: Literal["ready", "need_sales_input", "answer"]
     questions: list[str] = Field(default_factory=list)
     canonical_zh: str = ""
     translation: str = ""
+    answer: str = ""
     target_language: CommunicationLanguageCode
     glossary_terms: list[GlossaryTerm] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     needs_human: bool = False
     review: dict | None = None
-
-
-class AssistantTurn(BaseModel):
-    role: Literal["user", "assistant"]
-    content: str = Field(min_length=1, max_length=MAX_ASSISTANT_TURN_CHARS)
-
-    @field_validator("content")
-    @classmethod
-    def content_must_not_be_blank(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("assistant history content must not be blank")
-        return value
 
 
 class AssistantRequest(BaseModel):

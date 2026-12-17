@@ -1,4 +1,4 @@
-"""Internal AI conversation agent for the salesperson-facing browser extension.
+"""Compatibility answer agent for the legacy /v1/assistant endpoint.
 
 This path answers questions and suggests next steps. It never turns the
 operator's message into a customer reply automatically and never calls the

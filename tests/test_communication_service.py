@@ -125,3 +125,49 @@ def test_media_type_survives_context_normalization():
     assert agent.calls[0]["conversation_context"] == [
         {"sender": "customer", "text": "这个颜色有货吗？", "media_type": "image"}
     ]
+
+
+def test_answer_plan_returns_answer_without_calling_hy_translation():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="answer",
+            answer="客户在问是否有现货，建议先确认颜色再回答。",
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+
+    outcome = asyncio.run(service.communicate(_request()))
+
+    assert translator.calls == []
+    assert outcome.status == "answer"
+    assert outcome.answer == "客户在问是否有现货，建议先确认颜色再回答。"
+    assert outcome.translation == ""
+    assert outcome.canonical_zh == ""
+
+
+def test_history_is_forwarded_to_agent_as_plain_turns():
+    agent = StubAgent(
+        CommunicationPlan(status="answer", answer="客户在催发货。")
+    )
+    service = CommunicationService(agent, StubTranslator())
+    request = CommunicateRequest.model_validate(
+        {
+            "sales_input": "她刚才是什么意思？",
+            "target_language": "en",
+            "conversation_context": [
+                {"sender": "customer", "text": "When will it ship?"}
+            ],
+            "history": [
+                {"role": "user", "content": "她问了什么？"},
+                {"role": "assistant", "content": "她在问什么时候发货。"},
+            ],
+        }
+    )
+
+    asyncio.run(service.communicate(request))
+
+    assert agent.calls[0]["history"] == [
+        {"role": "user", "content": "她问了什么？"},
+        {"role": "assistant", "content": "她在问什么时候发货。"},
+    ]

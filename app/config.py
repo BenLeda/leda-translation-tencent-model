@@ -165,7 +165,7 @@ class Settings:
     communication_reasoning_effort: str = os.getenv(
         "COMMUNICATION_REASONING_EFFORT", "none"
     ).strip()
-    # 插件沟通模式内的“问 AI”独立于翻译：可单独指向豆包/Codex 等模型网关；
+    # 兼容旧版插件的 /v1/assistant：可单独指向豆包/Codex 等模型网关；
     # 未单独配置时沿用沟通整理模型，不调用 Hy-MT 翻译。
     assistant_api_url: str = (
         os.getenv("ASSISTANT_API_URL", "").strip()

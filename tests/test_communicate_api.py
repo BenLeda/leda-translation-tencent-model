@@ -115,17 +115,99 @@ def test_communicate_need_sales_input_returns_questions_and_no_record(monkeypatc
     assert store.recent(limit=5) == []
 
 
-def test_communicate_requires_context_and_accepts_revision_fields():
-    response = client.post(
-        "/v1/communicate",
-        json={
-            "sales_input": "把第二句删掉",
-            "target_language": "en",
-            "conversation_context": [],
-        },
+def test_communicate_answer_returns_answer_without_recording(monkeypatch, store):
+    outcome = CommunicationOutcome(
+        status="answer",
+        answer="客户在说明天要收到，建议先确认地址。",
+        target_language="en",
+    )
+    _install(monkeypatch, outcome=outcome)
+
+    response = _post()
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "answer"
+    assert body["answer"] == "客户在说明天要收到，建议先确认地址。"
+    assert body["canonical_zh"] == ""
+    assert body["translation"] == ""
+    assert store.recent(limit=5) == []
+
+
+def test_communicate_accepts_history_and_forwards_it_to_service(monkeypatch, store):
+    service = _install(
+        monkeypatch,
+        outcome=CommunicationOutcome(status="answer", answer="她在催发货。", target_language="en"),
+    )
+
+    response = _post(
+        history=[
+            {"role": "user", "content": "客户问什么？"},
+            {"role": "assistant", "content": "她问什么时候发货。"},
+        ]
+    )
+
+    assert response.status_code == 200
+    assert [turn.content for turn in service.calls[0].history] == [
+        "客户问什么？",
+        "她问什么时候发货。",
+    ]
+
+
+def test_communicate_rejects_history_over_character_budget(monkeypatch, store):
+    _install(
+        monkeypatch,
+        outcome=CommunicationOutcome(status="answer", answer="好的", target_language="en"),
+    )
+    response = _post(
+        history=[
+            {"role": "user", "content": "a" * 2000} for _ in range(7)
+        ]
     )
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "invalid_request"
+
+
+def test_communicate_allows_empty_context_with_context_note(monkeypatch, store):
+    service = _install(
+        monkeypatch,
+        outcome=CommunicationOutcome(
+            status="answer",
+            answer="当前读不到聊天上下文。",
+            target_language="en",
+        ),
+    )
+
+    response = _post(
+        conversation_context=[],
+        context_note="当前是群聊，只能读取单聊上下文。",
+    )
+
+    assert response.status_code == 200
+    assert service.calls[0].conversation_context == []
+    assert service.calls[0].context_note == "当前是群聊，只能读取单聊上下文。"
+
+
+def test_communicate_accepts_revision_fields_and_forwards_them(monkeypatch, store):
+    service = _install(
+        monkeypatch,
+        outcome=CommunicationOutcome(
+            status="ready",
+            canonical_zh="好的。",
+            translation="OK.",
+            target_language="en",
+        ),
+    )
+
+    response = _post(
+        sales_input="把第二句删掉",
+        previous_canonical_zh="好的，第二句。",
+        previous_translation="OK, second sentence.",
+    )
+
+    assert response.status_code == 200
+    assert service.calls[0].previous_canonical_zh == "好的，第二句。"
+    assert service.calls[0].previous_translation == "OK, second sentence."
 
 
 def test_communicate_rejects_context_over_character_budget(monkeypatch, store):

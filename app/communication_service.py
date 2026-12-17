@@ -16,6 +16,7 @@ class CommunicationOutcome:
     questions: list[str] = field(default_factory=list)
     canonical_zh: str = ""
     translation: str = ""
+    answer: str = ""
     target_language: str = ""
     glossary_terms: list[dict[str, Any]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -53,6 +54,10 @@ class CommunicationService:
             }
             for message in payload.conversation_context
         ]
+        history = [
+            {"role": turn.role, "content": turn.content}
+            for turn in payload.history
+        ]
 
         try:
             plan = await self.agent.plan(
@@ -61,6 +66,8 @@ class CommunicationService:
                 conversation_context=context,
                 previous_canonical_zh=payload.previous_canonical_zh,
                 previous_translation=payload.previous_translation,
+                history=history,
+                context_note=payload.context_note,
             )
         except ProviderError as exc:
             raise TranslationServiceError(exc.code, exc.message, exc.status_code) from exc
@@ -69,6 +76,14 @@ class CommunicationService:
             return CommunicationOutcome(
                 status="need_sales_input",
                 questions=list(plan.questions),
+                answer=plan.answer,
+                target_language=payload.target_language,
+            )
+
+        if plan.status == "answer":
+            return CommunicationOutcome(
+                status="answer",
+                answer=plan.answer,
                 target_language=payload.target_language,
             )
 
@@ -83,6 +98,7 @@ class CommunicationService:
             status="ready",
             canonical_zh=plan.canonical_zh,
             translation=result.translation,
+            answer=plan.answer,
             target_language=payload.target_language,
             glossary_terms=list(result.glossary_terms),
             warnings=list(result.warnings),

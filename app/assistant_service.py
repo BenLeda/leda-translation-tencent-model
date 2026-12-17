@@ -1,4 +1,4 @@
-"""沟通翻译内「问 AI」子工具的编排。"""
+"""兼容旧版插件的独立问答接口 `/v1/assistant` 编排。"""
 from __future__ import annotations
 
 from app.assistant_agent import AssistantAgent

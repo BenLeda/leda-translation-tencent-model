@@ -124,6 +124,28 @@ def test_agent_allows_numbers_grounded_in_context():
     assert "12345" in plan.canonical_zh
 
 
+def test_agent_allows_numbers_grounded_in_discussion_history():
+    client = StubClient(
+        '{"status":"ready","canonical_zh":"运费是 99 元。","answer":"","questions":[]}'
+    )
+    agent = CommunicationAgent(client)
+
+    plan = asyncio.run(
+        agent.plan(
+            sales_input="把刚才的运费发给她",
+            target_language="en",
+            conversation_context=_context(),
+            history=[
+                {"role": "user", "content": "这单运费是 99 元。"},
+                {"role": "assistant", "content": "好的，需要我整理给客户吗？"},
+            ],
+        )
+    )
+
+    assert plan.status == "ready"
+    assert "99" in plan.canonical_zh
+
+
 def test_agent_not_configured_returns_503():
     class Unconfigured:
         is_configured = False
@@ -141,3 +163,71 @@ def test_agent_not_configured_returns_503():
 
     assert exc_info.value.code == "communication_not_configured"
     assert exc_info.value.status_code == 503
+
+
+def test_agent_returns_answer_and_passes_history_in_payload():
+    client = StubClient(
+        '{"status":"answer","canonical_zh":"","answer":'
+        '"客户在催发货，建议先确认付款状态。","questions":[]}'
+    )
+    agent = CommunicationAgent(client)
+
+    plan = asyncio.run(
+        agent.plan(
+            sales_input="结合聊天记录给我一个回复建议",
+            target_language="en",
+            conversation_context=_context(),
+            history=[
+                {"role": "user", "content": "客户在问什么？"},
+                {"role": "assistant", "content": "客户在问黑色有没有货。"},
+            ],
+            context_note="当前是群聊，只能读取单聊上下文。",
+        )
+    )
+
+    assert plan.status == "answer"
+    assert plan.answer == "客户在催发货，建议先确认付款状态。"
+    assert plan.canonical_zh == ""
+    system_prompt, user_text, _ = client.calls[0]
+    assert '"history":[' in user_text
+    assert '当前是群聊，只能读取单聊上下文。' in user_text
+    assert '客户在问黑色有没有货' in user_text
+    assert '"status":"answer"' in system_prompt
+
+
+def test_agent_rejects_answer_status_without_answer_text():
+    agent = CommunicationAgent(
+        StubClient('{"status":"answer","canonical_zh":"","answer":"","questions":[]}')
+    )
+
+    with pytest.raises(ProviderError) as exc_info:
+        asyncio.run(
+            agent.plan(
+                sales_input="客户什么意思",
+                target_language="en",
+                conversation_context=_context(),
+            )
+        )
+
+    assert exc_info.value.code == "communication_invalid_response"
+
+
+def test_agent_ready_plan_drops_optional_preamble_answer():
+    agent = CommunicationAgent(
+        StubClient(
+            '{"status":"ready","canonical_zh":"有的，黑色有现货。",'
+            '"answer":"可以这样回复：","questions":[]}'
+        )
+    )
+
+    plan = asyncio.run(
+        agent.plan(
+            sales_input="跟她说黑色有货",
+            target_language="en",
+            conversation_context=_context(),
+        )
+    )
+
+    assert plan.status == "ready"
+    assert plan.canonical_zh == "有的，黑色有现货。"
+    assert plan.answer == ""

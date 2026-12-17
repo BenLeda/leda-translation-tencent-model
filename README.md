@@ -2,9 +2,9 @@
 
 翻译链路只有一条：腾讯混元 Hy-MT3 一次出译文。阿里云机翻留在对照页里当参照，用来回答「换引擎到底有没有变好」。
 
-2026-12-16 新增的「沟通翻译」只在翻译前多一次通用模型调用：把销售要点和当前 WhatsApp 对话整理成中文定稿，再走下面同一条 Hy-MT3 术语硬锁链路；原有「忠实翻译」不经过整理模型。
+2026-12-16 新增的「沟通翻译」是统一 AI 对话入口：通用模型先判断是回答/建议、追问还是需要出稿；只有出稿时才把中文定稿交给下面同一条 Hy-MT3 术语硬锁链路。原有「忠实翻译」不经过通用模型。
 
-沟通翻译内部另有一个「问 AI」子工具，用来分析当前聊天、回答问题或给回复建议；它走独立的 `POST /v1/assistant`，不会自动改写客户回复，也不调用 Hy-MT3 翻译链路。
+沟通翻译在插件里是一个连续对话入口：可以直接问业务建议，也可以让它起草或修改客户回复。回答/建议返回 `answer`，不进入 Hy-MT3；需要出稿时返回 `ready`，先整理中文定稿再走 Hy-MT3；信息不够时返回 `need_sales_input` 追问。`POST /v1/assistant` 保留作兼容接口，1.3.0 插件不再调用。
 
 | | 阿里线（参照） | 腾讯线（生产） |
 | --- | --- | --- |
@@ -79,8 +79,8 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 - `GET /v1/compare/auth`：只校验口令，不调模型，页面用它做输错提示
 - `POST /v1/quick`：页面用，只跑生产链路，返回译文、耗时、花费、命中术语和 review
 - `POST /v1/compare`：`{text, source_language, target_language}`，返回两条链路各自的译文、耗时、花费、review 结果、失败原因
-- `POST /v1/communicate`：沟通翻译入口，先整理中文定稿再翻译；详见下面「沟通翻译」一节
-- `POST /v1/assistant`：沟通翻译内「问 AI」子工具，只讨论/回答/给建议，不自动改写成客户回复，不写翻译日志
+- `POST /v1/communicate`：沟通翻译统一入口，返回回答、追问或中文定稿 + 外语译文；详见下面「沟通翻译」一节
+- `POST /v1/assistant`：兼容的独立问答接口，只讨论/回答/给建议，不自动改写成客户回复，不写翻译日志
 
 除语种清单外都要带 `X-API-Key`，没配 `API_KEYS` / `API_KEY` 时服务端会放行（只适合本机调试）。页面试用接口 `/v1/quick` 另有限制：每 IP 每小时 60 次、单条 1,500 字；其他接口长度上限见请求模型（如 `/v1/communicate` 的 `sales_input` 最多 4,000 字，`/v1/assistant` 的问题最多 4,000 字）。线上入口请用前述 HTTPS 地址，HTTP 只留给旧链接。
 
@@ -88,7 +88,7 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 运营用 Chrome / Edge 的 WhatsApp Web 扩展在聊天页面直接翻译、插入输入框，并把结果回传服务器。安装和使用见 [`extension/README.md`](extension/README.md)。
 
-服务端把 `POST /v1/translate`、`POST /v1/agent/translate`、`POST /v1/quick`、`POST /v1/communicate` 的原文、译文、命中术语、review 结果、耗时、费用和调用人写入 SQLite（默认 `data/feedback.db`，可用 `FEEDBACK_DB_PATH` 指定）。数据库不进仓库。
+服务端把 `POST /v1/translate`、`POST /v1/agent/translate`、`POST /v1/quick` 的原文、译文、命中术语、review 结果、耗时、费用和调用人写入 SQLite（默认 `data/feedback.db`，可用 `FEEDBACK_DB_PATH` 指定）；`POST /v1/communicate` 只有 `status=ready` 出稿时写入，`answer` 与 `need_sales_input` 不写翻译日志。数据库不进仓库。
 
 - `POST /v1/feedback`：写入 `request_id`、`good/bad`、原因标签、备注和改正文本。
 - `POST /v1/sent`：写入扩展抓到的实际发送文本，与模型译文比对后标记是否改过。
@@ -108,15 +108,16 @@ curl -X POST "https://104.223.73.3.sslip.io/v1/communicate" \
   -d '{"sales_input":"跟她说黑色有现货","target_language":"en","conversation_context":[{"sender":"customer","text":"Do you have black?","sent_at":"10:01"}]}'
 ```
 
-- 返回 `status=ready` 时有 `canonical_zh`（中文定稿）、`translation`（外语结果）和术语/review 信息；`status=need_sales_input` 时 `questions` 给最多 3 个需要销售补充的问题，不调用 Hy 翻译。
+- 返回 `status=answer` 时 `answer` 是给销售的回答或建议，不调用 Hy 翻译；`status=ready` 时有 `canonical_zh`（中文定稿）、`translation`（外语结果）和术语/review 信息；`status=need_sales_input` 时 `questions` 给最多 3 个需要销售补充的问题，也不调用 Hy 翻译。
+- 连续对话可带 `history`（最多 8 条、共 12,000 字、单条 2,000 字）和 `context_note`（上下文为空或不可用时最多 300 字的说明）；请求仍按当前 `sales_input` 优先。
 - 继续修改时带 `previous_canonical_zh` / `previous_translation`，后端返回新的完整中文定稿和重新锁术语后的译文。
 - 上下文最多 200 条、总 30,000 字、单条 10,000 字。默认整理模型 `azure/gpt-5.6-luna@eastus2`，`COMMUNICATION_*` 凭据留空时回退现有 `POLISH_API_URL/KEY`；不启用润色/语气判断。
 - 普通成功请求不保存完整聊天上下文；只有运营在沟通翻译结果上提交差评时，诊断数据（要点、定稿、上一版和当次上下文）才写入 `feedback_diagnostics`，约保留 30 天。
-- WhatsApp Web 扩展 `1.2.1` 只保留「忠实翻译 / 沟通翻译」两个主模式；沟通翻译内再分「生成回复 / 问 AI」。面板默认收在右侧，点击才展开，12 秒无操作自动收回；上下文优先从后端 WhatsApp API 读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
+- WhatsApp Web 扩展 `1.3.0` 使用白灰配色的右侧抽屉：上方是连续对话和结果，下方固定输入框；只保留「忠实翻译 / 沟通翻译」两个主模式，沟通翻译不再拆分「生成回复 / 问 AI」。面板默认收在右侧，点击才展开，12 秒无操作自动收回；上下文优先从后端 WhatsApp API 读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
 
-### 沟通翻译内问 AI（`POST /v1/assistant`）
+### 兼容接口：独立问 AI（`POST /v1/assistant`）
 
-`/v1/assistant` 只回答业务问题或提供建议。除非用户明确要求起草回复，它不会把用户的问题当成客户消息来改写；返回结构只有 `reply`。它可接收当前单聊上下文和最多 8 条历史消息（约 4 轮问答），不调用 Hy-MT，也不写入翻译日志或反馈库。
+`/v1/assistant` 是 1.2.x 插件曾使用的独立问答接口，1.3.0 起界面已统一走 `/v1/communicate`，这里仅保留调用兼容。它只回答业务问题或提供建议，返回结构只有 `reply`；可接收当前单聊上下文和最多 8 条历史消息，不调用 Hy-MT，也不写入翻译日志或反馈库。
 
 ```bash
 curl -X POST "https://104.223.73.3.sslip.io/v1/assistant" \
@@ -531,16 +532,16 @@ Invoke-RestMethod `
 | `POLISH_MAX_GROWTH` | `1.30` | 润色后长度增幅上限，超过判为编造 |
 | `COMMUNICATION_API_URL` | 回退 `POLISH_API_URL` | 沟通翻译整理模型的 OpenAI-compatible 地址 |
 | `COMMUNICATION_API_KEY` | 回退 `POLISH_API_KEY` | 沟通翻译整理模型 Key |
-| `COMMUNICATION_MODEL` | `azure/gpt-5.6-luna@eastus2` | 只产中文定稿的模型；最终翻译仍用 `TRANSLATION_MODEL` |
+| `COMMUNICATION_MODEL` | `azure/gpt-5.6-luna@eastus2` | 统一沟通对话模型；回答或整理中文定稿，最终翻译仍用 `TRANSLATION_MODEL` |
 | `COMMUNICATION_TIMEOUT_SECONDS` | `12` | 沟通整理调用超时秒数 |
 | `COMMUNICATION_TEMPERATURE` | `0.2` | 沟通整理采样温度 |
 | `COMMUNICATION_REASONING_EFFORT` | `none` | 沟通整理推理档位 |
-| `ASSISTANT_API_URL` | 回退 `COMMUNICATION_API_URL` | 沟通模式内「问 AI」的通用模型地址 |
-| `ASSISTANT_API_KEY` | 回退 `COMMUNICATION_API_KEY` | 「问 AI」模型 Key |
-| `ASSISTANT_MODEL` | 回退 `COMMUNICATION_MODEL` | 「问 AI」模型；不负责最终翻译 |
-| `ASSISTANT_TIMEOUT_SECONDS` | 回退 `COMMUNICATION_TIMEOUT_SECONDS` | 「问 AI」超时秒数 |
-| `ASSISTANT_TEMPERATURE` | 回退 `COMMUNICATION_TEMPERATURE` | 「问 AI」采样温度 |
-| `ASSISTANT_REASONING_EFFORT` | 回退 `COMMUNICATION_REASONING_EFFORT` | 「问 AI」推理档位 |
+| `ASSISTANT_API_URL` | 回退 `COMMUNICATION_API_URL` | 兼容 `/v1/assistant` 的通用模型地址 |
+| `ASSISTANT_API_KEY` | 回退 `COMMUNICATION_API_KEY` | 兼容 `/v1/assistant` 模型 Key |
+| `ASSISTANT_MODEL` | 回退 `COMMUNICATION_MODEL` | 兼容 `/v1/assistant` 模型；不负责最终翻译 |
+| `ASSISTANT_TIMEOUT_SECONDS` | 回退 `COMMUNICATION_TIMEOUT_SECONDS` | 兼容 `/v1/assistant` 超时秒数 |
+| `ASSISTANT_TEMPERATURE` | 回退 `COMMUNICATION_TEMPERATURE` | 兼容 `/v1/assistant` 采样温度 |
+| `ASSISTANT_REASONING_EFFORT` | 回退 `COMMUNICATION_REASONING_EFFORT` | 兼容 `/v1/assistant` 推理档位 |
 | `WHATSAPP_PROVIDER` | 空 | 可选 `waha` / `evolution`，仅控制历史消息读取入口 |
 | `WHATSAPP_API_URL` | 空 | WAHA 或 Evolution API 基础地址 |
 | `WHATSAPP_API_KEY` | 空 | WhatsApp API 服务端 Key，只读历史，不写仓库 |
