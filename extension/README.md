@@ -1,6 +1,6 @@
 # 假发客服翻译 · WhatsApp Web 插件
 
-版本日期：2026-12-16 · 扩展版本：1.1.0 · 适用浏览器：Chrome / Edge 桌面版
+版本日期：2026-12-16 · 扩展版本：1.1.1 · 适用浏览器：Chrome / Edge 桌面版
 
 这个扩展在 WhatsApp Web 页面右下角增加一个「译」按钮，提供两种模式：
 
@@ -62,6 +62,7 @@ Key 只保存在本机浏览器里。每个人用自己的 Key，后台才能统
 ## 更新与排障
 
 - 收到新版扩展：解压覆盖原文件夹，在 `chrome://extensions` 或 `edge://extensions` 点该扩展的「重新加载」，再刷新 WhatsApp Web。
+- 1.1.1 兼容新版 WhatsApp Web 的消息节点结构（同时保留旧版 `.message-in / .message-out` 兜底），并补齐中文上下午与外语 AM/PM 时间解析。
 - 设置里改了服务器域名后，要同步修改 `manifest.json` 的 `host_permissions` 并重新加载扩展。
 - 提示 API Key 不对：点齿轮检查 Key 是否少复制字符；仍不行就找管理员重发。
 - 看不到「译」按钮：确认当前地址是 `https://web.whatsapp.com/`，扩展已启用，刷新页面。

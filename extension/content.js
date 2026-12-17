@@ -345,16 +345,39 @@
 
   function prePlainText(el) {
     if (!el) return '';
-    var node = el.getAttribute && el.getAttribute('data-pre-plain-text') !== null
-      ? el
-      : (el.closest && el.closest('[data-pre-plain-text]')) || el.querySelector('[data-pre-plain-text]');
-    return node ? String(node.getAttribute('data-pre-plain-text') || '') : '';
+    var values = [];
+    function add(value) {
+      value = String(value || '');
+      if (value && values.indexOf(value) < 0) values.push(value);
+    }
+    if (el.getAttribute && el.getAttribute('data-pre-plain-text') !== null) {
+      add(el.getAttribute('data-pre-plain-text'));
+    }
+    var parent = el.closest && el.closest('[data-pre-plain-text]');
+    if (parent) add(parent.getAttribute('data-pre-plain-text'));
+    var found = el.querySelectorAll ? el.querySelectorAll('[data-pre-plain-text]') : [];
+    for (var i = 0; i < found.length; i++) add(found[i].getAttribute('data-pre-plain-text'));
+    if (!values.length) return '';
+    if (values.length === 1) return values[0];
+
+    // 引用回复里可能同时出现“被引用消息”和“本条消息”的元数据。
+    // 优先取时间较新的那条；时间相同或都缺日期时，DOM 里靠后的通常是本条消息。
+    var best = values[0];
+    var bestTime = parseWhatsAppTimestamp(best) || 0;
+    for (var j = 1; j < values.length; j++) {
+      var time = parseWhatsAppTimestamp(values[j]) || 0;
+      if (time >= bestTime) {
+        best = values[j];
+        bestTime = time;
+      }
+    }
+    return best;
   }
 
   function senderNameFromPre(pre) {
     var end = pre.lastIndexOf(']');
     if (end < 0) return '';
-    return pre.slice(end + 1).replace(/:\s*$/, '').trim().slice(0, 120);
+    return cleanMetaText(pre.slice(end + 1).replace(/:\s*$/, '')).slice(0, 120);
   }
 
   function buildMessageTimestamp(y, m, d, hour, minute, second) {
@@ -371,15 +394,18 @@
   function parseWhatsAppTimestamp(pre) {
     if (!pre) return null;
     var inside = pre.match(/\[([^\]]+)\]/);
-    var raw = inside ? inside[1] : pre;
-    var timeMatch = raw.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?/);
+    var raw = cleanMetaText(inside ? inside[1] : pre);
+    var timeMatch = raw.match(/(清晨|早上|上午|中午|下午|傍晚|晚上|夜里|凌晨)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp]\.?\s?[Mm]\.?)?/);
     if (!timeMatch) return null;
-    var hour = Number(timeMatch[1]);
-    var minute = Number(timeMatch[2]);
-    var secondPart = timeMatch[3] ? Number(timeMatch[3]) : 0;
-    var ampm = timeMatch[4] ? timeMatch[4].toLowerCase() : '';
+    var hour = Number(timeMatch[2]);
+    var minute = Number(timeMatch[3]);
+    var secondPart = timeMatch[4] ? Number(timeMatch[4]) : 0;
+    var ampm = timeMatch[5] ? timeMatch[5].replace(/[.\s]/g, '').toLowerCase() : '';
+    var period = timeMatch[1] || '';
     if (ampm === 'pm' && hour < 12) hour += 12;
     if (ampm === 'am' && hour === 12) hour = 0;
+    if (/下午|傍晚|晚上|夜里/.test(period) && hour < 12) hour += 12;
+    if (/凌晨|早上|上午|清晨/.test(period) && hour === 12) hour = 0;
 
     var dateMatch = raw.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
     if (dateMatch) {
@@ -423,16 +449,76 @@
     return Math.abs(monthFirst - now) <= Math.abs(dayFirst - now) ? monthFirst : dayFirst;
   }
 
+  function cleanVisibleText(value) {
+    return String(value || '')
+      .replace(/\u00a0/g, ' ')
+      .trim();
+  }
+
+  function cleanMetaText(value) {
+    return cleanVisibleText(value)
+      .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+      .trim();
+  }
+
+  function textComparisonKey(value) {
+    return cleanVisibleText(value).replace(/\s+/g, ' ');
+  }
+
+  function looksLikeTimestampOnly(value) {
+    var text = cleanMetaText(value);
+    return /^\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:[AaPp]\.?\s?[Mm]\.?|清晨|早上|上午|中午|下午|傍晚|晚上|夜里|凌晨))?$/.test(text);
+  }
+
+  function pushUniqueText(parts, value) {
+    var clean = cleanVisibleText(value);
+    if (!clean || looksLikeTimestampOnly(clean)) return;
+    var key = textComparisonKey(clean);
+    for (var i = 0; i < parts.length; i++) {
+      var existing = textComparisonKey(parts[i]);
+      if (existing === key || existing.indexOf(key) >= 0) return;
+    }
+    parts.push(clean);
+  }
+
+  function pushEmojiAltTexts(el, parts) {
+    var images = el.querySelectorAll('img[alt]');
+    for (var i = 0; i < images.length; i++) {
+      var image = images[i];
+      var alt = cleanVisibleText(image.getAttribute('alt') || '');
+      if (!alt || alt.length > 24) continue;
+      var tokens = classTokens(image);
+      var looksEmoji = tokens.indexOf('emoji') >= 0 || image.hasAttribute('data-emoji') ||
+        /[\u2600-\u27bf]|[\ud83c-\udbff][\udc00-\udfff]/.test(alt);
+      if (looksEmoji) pushUniqueText(parts, alt);
+    }
+  }
+
   function extractMessageText(el) {
     var parts = [];
     var spans = el.querySelectorAll('.selectable-text');
     for (var i = 0; i < spans.length; i++) {
-      var value = String(spans[i].innerText || spans[i].textContent || '').trim();
-      if (value && parts[parts.length - 1] !== value) parts.push(value);
+      var value = spans[i].innerText || spans[i].textContent || '';
+      pushUniqueText(parts, value);
     }
+    pushEmojiAltTexts(el, parts);
     if (parts.length) {
       return parts.join('\n').slice(0, CONTEXT_MAX_MESSAGE_CHARS);
     }
+
+    // 新版 WhatsApp Web 有时不再给文字气泡挂 .selectable-text，
+    // 但消息文字仍是带 dir 的 span。只取最内层文字节点，避免把时间/引用重复带进来。
+    var dirSpans = el.querySelectorAll('span[dir="ltr"], span[dir="rtl"], span[dir="auto"]');
+    for (var k = 0; k < dirSpans.length; k++) {
+      var span = dirSpans[k];
+      if (span.querySelector('span[dir="ltr"], span[dir="rtl"], span[dir="auto"]')) continue;
+      pushUniqueText(parts, span.innerText || span.textContent || '');
+    }
+    pushEmojiAltTexts(el, parts);
+    if (parts.length) {
+      return parts.join('\n').slice(0, CONTEXT_MAX_MESSAGE_CHARS);
+    }
+
     var iconNames = [];
     var icons = el.querySelectorAll('[data-icon]');
     for (var j = 0; j < icons.length; j++) {
@@ -443,12 +529,85 @@
     if (/video/.test(iconText) || el.querySelector('video')) return '[\u89c6\u9891]';
     if (/document|doc/.test(iconText)) return '[\u6587\u4ef6]';
     if (/image|media|sticker/.test(iconText) || el.querySelector('img')) return '[\u56fe\u7247]';
+
+    // 文本节点的兜底：去掉单独成行的时间戳，保留消息正文。
+    // 只有在前面所有结构化文本入口都没命中时才会走到这里。
+    var rawLines = String(el.innerText || el.textContent || '').split(/\r?\n/);
+    for (var r = 0; r < rawLines.length; r++) {
+      var line = cleanVisibleText(rawLines[r]);
+      if (!line || looksLikeTimestampOnly(line)) continue;
+      if (/^(今天|昨天|前天|星期一|星期二|星期三|星期四|星期五|星期六|星期日|周[一二三四五六日天])$/.test(line)) continue;
+      pushUniqueText(parts, line);
+    }
+    if (parts.length) return parts.join('\n').slice(0, CONTEXT_MAX_MESSAGE_CHARS);
+    return '';
+  }
+
+  function classTokens(el) {
+    if (!el || !el.className) return [];
+    return String(el.className).split(/\s+/).filter(Boolean);
+  }
+
+  function directionFromNode(node) {
+    if (!node || !node.getAttribute) return '';
+    var dataId = String(node.getAttribute('data-id') || node.getAttribute('data-message-id') || '');
+    if (/^true_/i.test(dataId)) return 'sales';
+    if (/^false_/i.test(dataId)) return 'customer';
+    var testId = String(node.getAttribute('data-testid') || '').toLowerCase();
+    if (testId === 'msg-out' || testId === 'msg-container-out' || /outbound/.test(testId)) return 'sales';
+    if (testId === 'msg-in' || testId === 'msg-container-in' || /inbound/.test(testId)) return 'customer';
+    var tokens = classTokens(node);
+    if (tokens.indexOf('message-out') >= 0 || tokens.indexOf('msg-out') >= 0) return 'sales';
+    if (tokens.indexOf('message-in') >= 0 || tokens.indexOf('msg-in') >= 0) return 'customer';
+    return '';
+  }
+
+  function geometryMessageDirection(el) {
+    var main = document.querySelector('#main');
+    if (!main || !el || !el.getBoundingClientRect) return '';
+    var mainRect = main.getBoundingClientRect();
+    if (!mainRect || mainRect.width < 160) return '';
+
+    var anchors = el.querySelectorAll('.selectable-text, [data-pre-plain-text]');
+    var box = null;
+    var longest = -1;
+    for (var i = 0; i < anchors.length; i++) {
+      var text = cleanVisibleText(anchors[i].innerText || anchors[i].textContent || '');
+      if (!text || looksLikeTimestampOnly(text)) continue;
+      var rect = anchors[i].getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 6) continue;
+      if (text.length > longest) {
+        longest = text.length;
+        box = rect;
+      }
+    }
+    if (!box) box = el.getBoundingClientRect();
+    if (!box || box.width < 8) return '';
+    var leftGap = Math.max(0, box.left - mainRect.left);
+    var rightGap = Math.max(0, mainRect.right - box.right);
+    if (leftGap + Math.max(18, mainRect.width * 0.04) < rightGap) return 'customer';
+    if (rightGap + Math.max(18, mainRect.width * 0.04) < leftGap) return 'sales';
     return '';
   }
 
   function messageSender(el) {
-    var out = el.closest('.message-out, [data-testid="msg-out"], .message-out');
-    return out ? 'sales' : 'customer';
+    var node = el;
+    while (node && node !== document.body && node.id !== 'main') {
+      var direction = directionFromNode(node);
+      if (direction) return direction;
+      node = node.parentElement;
+    }
+
+    // 如果拿到的节点是消息行，方向标记有时在子节点里。
+    if (el && el.querySelectorAll) {
+      var markers = el.querySelectorAll('[data-id], [data-testid="msg-in"], [data-testid="msg-out"], .message-in, .message-out');
+      for (var i = 0; i < markers.length; i++) {
+        var childDirection = directionFromNode(markers[i]);
+        if (childDirection) return childDirection;
+      }
+    }
+
+    return geometryMessageDirection(el) || 'customer';
   }
 
   function extractMessageItem(el) {
@@ -467,36 +626,92 @@
 
   function messageKey(el, item) {
     var id = el.getAttribute('data-id') || el.getAttribute('data-message-id') || '';
+    if (!id && el.querySelector) {
+      var idNode = el.querySelector('[data-id^="true_"], [data-id^="false_"]');
+      id = idNode ? (idNode.getAttribute('data-id') || '') : '';
+    }
+    if (!id && el.closest) {
+      var idParent = el.closest('[data-id^="true_"], [data-id^="false_"]');
+      id = idParent ? (idParent.getAttribute('data-id') || '') : '';
+    }
     if (id) return 'id:' + id;
     return [item.sender, item.sentAt, item.senderName, item.text].join('|').slice(0, 800);
   }
 
-  function queryMessageNodes() {
-    var selectors = [
-      '#main div.message-in',
-      '#main div.message-out',
-      '#main [data-testid="msg-in"]',
-      '#main [data-testid="msg-out"]',
-      '#main .message-in',
-      '#main .message-out'
-    ];
-    var nodes = [];
-    var seen = new Set();
-    selectors.forEach(function (selector) {
-      var found = document.querySelectorAll(selector);
-      for (var i = 0; i < found.length; i++) {
-        if (!seen.has(found[i])) {
-          seen.add(found[i]);
-          nodes.push(found[i]);
-        }
-      }
-    });
-    nodes.sort(function (a, b) {
+  var STRUCTURAL_MESSAGE_SELECTORS = [
+    '[data-id^="true_"]',
+    '[data-id^="false_"]',
+    '[data-testid="msg-container"]',
+    '.message-in',
+    '.message-out',
+    '[data-testid="msg-in"]',
+    '[data-testid="msg-out"]'
+  ];
+  var STRUCTURAL_MESSAGE_SELECTOR = STRUCTURAL_MESSAGE_SELECTORS.join(', ');
+  var MESSAGE_MARKER_SELECTORS = STRUCTURAL_MESSAGE_SELECTORS.concat(['[data-pre-plain-text]']);
+  var MESSAGE_MARKER_SELECTOR = MESSAGE_MARKER_SELECTORS.join(', ');
+
+  function sortInDomOrder(nodes) {
+    return nodes.sort(function (a, b) {
       if (a === b) return 0;
       var pos = a.compareDocumentPosition(b);
       return (pos & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
     });
-    return nodes;
+  }
+
+  function canonicalMessageNode(el) {
+    if (!el || !el.closest) return null;
+    var direct = el.closest(STRUCTURAL_MESSAGE_SELECTOR);
+    if (direct) return direct;
+    var row = el.closest('[role="row"]');
+    var main = document.querySelector('#main');
+    if (row && main && main.contains(row)) return row;
+    return el.hasAttribute('data-pre-plain-text') ? el : null;
+  }
+
+  function rowLooksLikeMessage(row) {
+    if (!row || row.closest('header, footer')) return false;
+    var raw = cleanMetaText(row.innerText || row.textContent || '');
+    if (!raw) return false;
+    if (/^(今天|昨天|前天|星期一|星期二|星期三|星期四|星期五|星期六|星期日|星期一|周[一二三四五六日天])$/.test(raw)) return false;
+    if (row.querySelector('img, audio, video, [data-icon]')) return true;
+    if (/\d{1,2}:\d{2}(?:\s*(?:[AaPp]\.?\s?[Mm]\.?|上午|下午|晚上|凌晨))?/.test(raw)) return true;
+    return false;
+  }
+
+  function queryMessageNodes() {
+    var root = document.querySelector('#main');
+    if (!root) return [];
+    var raw = [];
+    try {
+      raw = Array.prototype.slice.call(root.querySelectorAll(MESSAGE_MARKER_SELECTOR));
+    } catch (error) {
+      raw = [];
+    }
+    var nodes = [];
+    var seen = new Set();
+    for (var i = 0; i < raw.length; i++) {
+      var node = canonicalMessageNode(raw[i]);
+      if (!node || !root.contains(node) || seen.has(node)) continue;
+      seen.add(node);
+      nodes.push(node);
+    }
+
+    // 去掉包住另一个消息节点的外层包装，避免同一条消息被抓两次。
+    nodes = nodes.filter(function (node) {
+      for (var j = 0; j < nodes.length; j++) {
+        if (nodes[j] !== node && node.contains(nodes[j])) return false;
+      }
+      return true;
+    });
+
+    if (!nodes.length) {
+      // 最后兜底：新版界面若连 data-id / 消息类名都改了，消息通常仍在 role=row 里。
+      // 只接收带可见消息文本或媒体图标、且不含系统/日期分隔样式的行。
+      var rows = Array.prototype.slice.call(root.querySelectorAll('[role="row"]'));
+      nodes = rows.filter(rowLooksLikeMessage);
+    }
+    return sortInDomOrder(nodes);
   }
 
   function findChatScroller() {
@@ -507,17 +722,21 @@
       var style = window.getComputedStyle(el);
       return /(auto|scroll)/.test(style.overflowY || style.overflow || '');
     }
-    if (scrollable(main) && main.querySelector('div.message-in, div.message-out, [data-testid="msg-in"], [data-testid="msg-out"]')) {
-      return main;
+    var messageNodes = queryMessageNodes();
+    if (scrollable(main) && messageNodes.length) return main;
+    if (messageNodes.length) {
+      var anchor = messageNodes[messageNodes.length - 1].parentElement;
+      while (anchor && anchor !== document.body && anchor !== main) {
+        if (scrollable(anchor)) return anchor;
+        anchor = anchor.parentElement;
+      }
     }
     var candidates = main.querySelectorAll('div');
     var fallback = null;
     for (var i = 0; i < candidates.length; i++) {
       if (!scrollable(candidates[i])) continue;
       if (!fallback) fallback = candidates[i];
-      if (candidates[i].querySelector('div.message-in, div.message-out, [data-testid="msg-in"], [data-testid="msg-out"]')) {
-        return candidates[i];
-      }
+      if (messageNodes.length && candidates[i].contains(messageNodes[messageNodes.length - 1])) return candidates[i];
     }
     return fallback;
   }
@@ -538,9 +757,11 @@
       ? Math.max(0, scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight)
       : 0;
     var entries = new Map();
+    var maxScannedNodes = 0;
 
     function scanNow() {
       var nodes = queryMessageNodes();
+      maxScannedNodes = Math.max(maxScannedNodes, nodes.length);
       for (var i = 0; i < nodes.length; i++) {
         var item = extractMessageItem(nodes[i]);
         if (!item) continue;
@@ -623,7 +844,12 @@
       candidates.push(entry);
     });
     if (!candidates.length) {
-      throw contextError('context_empty', '当前对话最近没有可读取的消息');
+      var emptyDetail = entries.size
+        ? '（识别到 ' + entries.size + ' 条消息，但都早于 30 天）'
+        : (maxScannedNodes
+          ? '（识别到 ' + maxScannedNodes + ' 条消息，但没读到文字）'
+          : '（页面未识别到消息）');
+      throw contextError('context_empty', '当前对话最近没有可读取的消息' + emptyDetail);
     }
 
     var allHaveTime = candidates.every(function (entry) { return !!entry.timeMs; });
@@ -653,7 +879,7 @@
       total += text.length;
     }
     if (!kept.length) {
-      throw contextError('context_empty', '当前对话最近没有可读取的消息');
+      throw contextError('context_empty', '当前对话最近没有可读取的消息（没有可用正文）');
     }
     return { messages: kept, fingerprint: fingerprint };
   }
@@ -1148,28 +1374,18 @@
 
   // ---------- 抓取实际发送的消息 ----------
   // 只做 best-effort：WhatsApp Web 的 DOM 随时可能改，抓不到不影响翻译和反馈。
-  var OUTGOING_SELECTORS = ['div.message-out', '[data-testid="msg-out"]', '.message-out'];
   var seenOutgoing = new WeakSet();
 
   function queryOutgoing() {
-    for (var i = 0; i < OUTGOING_SELECTORS.length; i++) {
-      var nodes = document.querySelectorAll(OUTGOING_SELECTORS[i]);
-      if (nodes.length) return Array.prototype.slice.call(nodes);
-    }
-    return [];
+    return queryMessageNodes().filter(function (node) {
+      return messageSender(node) === 'sales';
+    });
   }
 
   function extractOutgoingText(el) {
     try {
-      var spans = el.querySelectorAll('.selectable-text');
-      if (spans.length) {
-        var parts = [];
-        for (var i = 0; i < spans.length; i++) {
-          var value = String(spans[i].innerText || spans[i].textContent || '').trim();
-          if (value) parts.push(value);
-        }
-        if (parts.length) return parts.join('\n');
-      }
+      var messageText = extractMessageText(el);
+      if (messageText && !/^\[(?:\u8bed\u97f3|\u89c6\u9891|\u6587\u4ef6|\u56fe\u7247)\]$/.test(messageText)) return messageText;
       var copy = el.querySelector('[data-pre-plain-text]');
       if (copy) {
         var copyTextValue = String(copy.innerText || copy.textContent || '').trim();
