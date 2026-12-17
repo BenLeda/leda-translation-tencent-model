@@ -7,7 +7,7 @@
 - 这是一条**中文 → 英/西/德**的客服话术翻译链路：术语占位符硬锁 → 腾讯 Hy-MT3 一次出译文 → 出稿后处理 → 规则 review（不调模型）。
 - 线上页面：<https://104.223.73.3.sslip.io/>，接口文档：<https://104.223.73.3.sslip.io/docs>，访问要口令（服务器 `.env` 的 `API_KEYS` / `API_KEY`，**仓库是公开的，口令不进库**）。
 - 代码仓库：<https://github.com/BenLeda/leda-translation-tencent-model>，分支 `main`。
-- **当前状态：忠实翻译与运营反馈链路已上线；沟通翻译 1.1.0 已在本地工作树实现并通过自动化测试**。TokenHub 已开按量后付费，`hy-mt3-pro` 已恢复。沟通翻译还差真实模型联调、WhatsApp Web 实机和部署；其余待办见第 7 节。
+- **当前状态：忠实翻译、运营反馈和沟通翻译 1.1.0 均已上线（2026-12-16，提交 `3d93bf1`）**。TokenHub 已开按量后付费，`hy-mt3-pro` 已恢复；公网 `/health` 显示 `communication_ready=true`。沟通翻译还差真实模型冒烟和 WhatsApp Web 实机验收；其余待办见第 7 节。
 
 ## 1. 链路与模块
 
@@ -163,7 +163,7 @@ curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?
 4. **口令按人签发 + 额度告警**：按人 Key 已上线（`ben`、`libra`，Key 在服务器 `.env` 和本机忽略目录 `.local/`，不入库）；旧共享 `API_KEY` 仍作 `default`，全量迁移后可删掉。TokenHub 的消费告警/预算仍需去控制台设置。
 5. 润色 agent：不启用、不删除。接口层已摘掉 `tone` / `scene`，prompt 不写语气段；代码与配置留在仓库里，默认关闭。
 6. **WhatsApp Web 插件实机验收**：先发 zip 给 1–2 个运营，在真实聊天验证「翻译、插入输入框、发送后回传、👍/👎」四步；出站文本抓取依赖 WhatsApp DOM，改版可能失效，一旦抓不到先保留手动反馈。
-7. **沟通翻译 v1.1.0 上线前验收**：本地自动化已过（`208 passed`），但未调用真实付费模型、未在真实 WhatsApp Web 实机跑、未部署。上线前必须验证：真实单聊自动读取 200 条/30k 字上下文、中文定稿后术语/实体不丢、`need_sales_input` 追问、继续修改、切换聊天不串单、差评诊断入库，以及旧的忠实翻译和实发抓取不回归。`COMMUNICATION_*` 留空会回退服务器已有 `POLISH_API_URL/KEY`。
+7. **沟通翻译 v1.1.0 上线后验收**：本地自动化已过（`208 passed`），代码已部署到线上（提交 `3d93bf1`），但未调用真实付费模型、未在真实 WhatsApp Web 实机跑。上线后必须验证：真实单聊自动读取 200 条/30k 字上下文、中文定稿后术语/实体不丢、`need_sales_input` 追问、继续修改、切换聊天不串单、差评诊断入库，以及旧的忠实翻译和实发抓取不回归。`COMMUNICATION_*` 留空会回退服务器已有 `POLISH_API_URL/KEY`。
 
 ## 8. 交接注意
 
