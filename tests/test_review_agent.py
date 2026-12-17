@@ -126,6 +126,29 @@ def test_dropped_negation_is_semantic_issue():
     assert any(issue.code == "negation_lost" for issue in result.issues)
 
 
+def test_english_negative_contractions_are_not_reported_as_lost_negation():
+    translations = [
+        "We haven't received your payment yet.",
+        "We haven’t received your payment yet.",
+        "She hasn't received the parcel.",
+        "We didn't receive the payment.",
+        "The parcel wasn't delivered.",
+        "The samples weren't sent.",
+        "We wouldn't promise that.",
+        "We couldn't receive it.",
+        "This shouldn't be charged.",
+    ]
+
+    for translated in translations:
+        result = review(
+            "我们还没有收到你的付款",
+            translated,
+            "zh-CN",
+            "en",
+        )
+        assert "semantic" not in result.issue_types, translated
+
+
 def test_promise_added_is_flagged_and_needs_human():
     result = review(
         "这款有现货",

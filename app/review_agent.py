@@ -18,8 +18,8 @@ ISSUE_ECHO = "echo"
 ISSUE_FABRICATION = "fabrication"
 
 _EN_NEGATION_RE = re.compile(
-    r"\b(not|no|never|without|unless|except|none|nothing|nor|cannot|"
-    r"can't|don't|doesn't|isn't|aren't|won't)\b",
+    r"\b(?:\w+n['’]t|not|no|never|without|unless|except|none|nothing|nor|"
+    r"cannot|neither|nobody|nowhere|hardly|seldom|barely)\b",
     re.IGNORECASE,
 )
 _ES_NEGATION_RE = re.compile(
