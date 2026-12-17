@@ -141,6 +141,30 @@ class Settings:
     # TRANSLATION_*（那组是腾讯 Hy-MT 的凭据）。留空表示不启用润色。
     polish_api_url: str = os.getenv("POLISH_API_URL", "").strip()
     polish_api_key: str = os.getenv("POLISH_API_KEY", "").strip()
+    # 沟通翻译整理模型只负责把销售要点和上下文整理成中文定稿，不负责翻译。
+    # 与 Hy-MT 凭据分开；未单独配置时复用现有通用模型网关（POLISH_*）。
+    communication_api_url: str = (
+        os.getenv("COMMUNICATION_API_URL", "").strip()
+        or os.getenv("POLISH_API_URL", "").strip()
+    )
+    communication_api_key: str = (
+        os.getenv("COMMUNICATION_API_KEY", "").strip()
+        or os.getenv("POLISH_API_KEY", "").strip()
+    )
+    communication_model: str = os.getenv(
+        "COMMUNICATION_MODEL", "azure/gpt-5.6-luna@eastus2"
+    ).strip()
+    communication_timeout_seconds: float = _as_float(
+        "COMMUNICATION_TIMEOUT_SECONDS", 12.0
+    )
+    communication_temperature: float | None = (
+        _as_optional_float("COMMUNICATION_TEMPERATURE")
+        if os.getenv("COMMUNICATION_TEMPERATURE", "").strip()
+        else 0.2
+    )
+    communication_reasoning_effort: str = os.getenv(
+        "COMMUNICATION_REASONING_EFFORT", "none"
+    ).strip()
     # 短句润色和机翻几乎一样，跳过它省一次调用。
     polish_min_chars: int = _as_int("POLISH_MIN_CHARS", 0)
     # 客服话术重复率高，同样的输入直接复用上次结果。

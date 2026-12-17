@@ -91,3 +91,5 @@ def test_health_reports_pipeline_switches():
 
     assert body["polish_enabled"] is False
     assert body["review_enabled"] is True
+    assert isinstance(body["communication_provider_ready"], bool)
+    assert isinstance(body["communication_ready"], bool)

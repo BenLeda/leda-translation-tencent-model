@@ -1,0 +1,90 @@
+"""沟通翻译编排：先整理中文定稿，再走现有 Hy 翻译链路。"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.communication_agent import CommunicationAgent
+from app.errors import ProviderError
+from app.schemas import CommunicateRequest
+from app.translation_service import TranslationService, TranslationServiceError
+
+
+@dataclass(frozen=True)
+class CommunicationOutcome:
+    status: str
+    questions: list[str] = field(default_factory=list)
+    canonical_zh: str = ""
+    translation: str = ""
+    target_language: str = ""
+    glossary_terms: list[dict[str, Any]] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    needs_human: bool = False
+    review: dict[str, Any] | None = None
+
+
+class CommunicationService:
+    def __init__(
+        self,
+        agent: CommunicationAgent,
+        translator: TranslationService,
+    ):
+        self.agent = agent
+        self.translator = translator
+
+    @property
+    def ready(self) -> bool:
+        return self.agent.ready
+
+    async def communicate(self, payload: CommunicateRequest) -> CommunicationOutcome:
+        if not self.ready:
+            raise TranslationServiceError(
+                "communication_provider_not_configured",
+                "沟通翻译整理模型尚未配置。",
+                503,
+            )
+
+        context = [
+            {
+                "sender": message.sender,
+                "text": message.text,
+                **({"sent_at": message.sent_at} if message.sent_at else {}),
+            }
+            for message in payload.conversation_context
+        ]
+
+        try:
+            plan = await self.agent.plan(
+                sales_input=payload.sales_input,
+                target_language=payload.target_language,
+                conversation_context=context,
+                previous_canonical_zh=payload.previous_canonical_zh,
+                previous_translation=payload.previous_translation,
+            )
+        except ProviderError as exc:
+            raise TranslationServiceError(exc.code, exc.message, exc.status_code) from exc
+
+        if plan.status == "need_sales_input":
+            return CommunicationOutcome(
+                status="need_sales_input",
+                questions=list(plan.questions),
+                target_language=payload.target_language,
+            )
+
+        # Hy only sees the finalized Chinese reply. The raw WhatsApp context and
+        # the salesperson's working notes never enter the translation prompt.
+        result = await self.translator.translate(
+            plan.canonical_zh,
+            "zh-CN",
+            payload.target_language,
+        )
+        return CommunicationOutcome(
+            status="ready",
+            canonical_zh=plan.canonical_zh,
+            translation=result.translation,
+            target_language=payload.target_language,
+            glossary_terms=list(result.glossary_terms),
+            warnings=list(result.warnings),
+            needs_human=bool(result.needs_human),
+            review=result.review,
+        )

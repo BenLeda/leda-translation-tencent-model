@@ -3,7 +3,7 @@
 // 所有网络请求都走 service worker：content script 运行在 WhatsApp Web 页面里，
 // 直接 fetch 可能被页面 CSP 拦；由扩展后台发请求最稳。
 var DEFAULT_BASE_URL = 'https://104.223.73.3.sslip.io';
-var REQUEST_TIMEOUT_MS = 45000;
+var REQUEST_TIMEOUT_MS = 60000;
 
 function cleanBaseUrl(value) {
   var raw = String(value || '').trim().replace(/\/+$/, '');
@@ -113,6 +113,27 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         sendResponse({ ok: true, status: result.status, requestId: requestId, data: result.payload || {} });
         return;
       }
+      if (message.type === 'communicate') {
+        var communicateRequestId = message.requestId || newRequestId();
+        var communicateResult = await apiPost('/v1/communicate', {
+          sales_input: message.sales_input,
+          target_language: message.target_language,
+          conversation_context: message.conversation_context || [],
+          previous_canonical_zh: message.previous_canonical_zh || '',
+          previous_translation: message.previous_translation || ''
+        }, communicateRequestId);
+        if (!communicateResult.ok) {
+          sendResponse(communicateResult);
+          return;
+        }
+        sendResponse({
+          ok: true,
+          status: communicateResult.status,
+          requestId: communicateRequestId,
+          data: communicateResult.payload || {}
+        });
+        return;
+      }
       if (message.type === 'sent') {
         var sentResult = await apiPost('/v1/sent', {
           request_id: message.requestId,
@@ -123,13 +144,17 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         return;
       }
       if (message.type === 'feedback') {
-        var feedbackResult = await apiPost('/v1/feedback', {
+        var feedbackBody = {
           request_id: message.requestId,
           verdict: message.verdict,
           reasons: message.reasons || [],
           comment: message.comment || '',
           corrected_text: message.corrected_text || ''
-        });
+        };
+        if (message.verdict === 'bad' && message.diagnostic) {
+          feedbackBody.diagnostic = message.diagnostic;
+        }
+        var feedbackResult = await apiPost('/v1/feedback', feedbackBody);
         sendResponse(feedbackResult.ok ? { ok: true } : feedbackResult);
         return;
       }

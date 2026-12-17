@@ -2,14 +2,19 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 LanguageCode = Literal["zh-CN", "en", "es", "de"]
 SourceLanguageCode = Literal["auto", "zh-CN", "en", "es", "de"]
+CommunicationLanguageCode = Literal["en", "es", "de"]
 SceneCode = Literal["sales", "maintenance", "expansion"]
 ToneCode = Literal["direct", "neutral-business", "apologetic"]
 ReportedToneCode = Literal["plain", "direct", "neutral-business", "apologetic"]
+
+MAX_CONTEXT_MESSAGES = 200
+MAX_CONTEXT_CHARS = 30_000
+MAX_CONTEXT_MESSAGE_CHARS = 10_000
 
 
 class TranslateRequest(BaseModel):
@@ -64,6 +69,63 @@ class TranslateResponse(BaseModel):
     review: dict | None = None
 
 
+class ConversationMessage(BaseModel):
+    sender: Literal["customer", "sales"]
+    text: str = Field(min_length=1, max_length=MAX_CONTEXT_MESSAGE_CHARS)
+    sent_at: str | None = Field(default=None, max_length=80)
+
+    @field_validator("text")
+    @classmethod
+    def text_must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("context message must not be blank")
+        return value
+
+
+def _validate_context_budget(messages: list[ConversationMessage]) -> None:
+    total_chars = sum(len(message.text) for message in messages)
+    if total_chars > MAX_CONTEXT_CHARS:
+        raise ValueError(
+            f"conversation_context exceeds {MAX_CONTEXT_CHARS} characters"
+        )
+
+
+class CommunicateRequest(BaseModel):
+    sales_input: str = Field(min_length=1, max_length=4000)
+    target_language: CommunicationLanguageCode
+    conversation_context: list[ConversationMessage] = Field(
+        min_length=1, max_length=MAX_CONTEXT_MESSAGES
+    )
+    previous_canonical_zh: str = Field(default="", max_length=4000)
+    previous_translation: str = Field(default="", max_length=8000)
+
+    @field_validator("sales_input")
+    @classmethod
+    def sales_input_must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("sales_input must not be blank")
+        return value
+
+    @model_validator(mode="after")
+    def context_within_budget(self):
+        _validate_context_budget(self.conversation_context)
+        return self
+
+
+class CommunicateResponse(BaseModel):
+    status: Literal["ready", "need_sales_input"]
+    questions: list[str] = Field(default_factory=list)
+    canonical_zh: str = ""
+    translation: str = ""
+    target_language: CommunicationLanguageCode
+    glossary_terms: list[GlossaryTerm] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    needs_human: bool = False
+    review: dict | None = None
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     glossary_entries: int
@@ -74,12 +136,31 @@ class HealthResponse(BaseModel):
     polish_enabled: bool = False
     polish_ready: bool = False
     review_enabled: bool = True
+    communication_provider_ready: bool = False
+    communication_ready: bool = False
 
 
 class ErrorBody(BaseModel):
     code: str
     message: str
     request_id: str | None = None
+
+
+class FeedbackDiagnostic(BaseModel):
+    """只在运营提交差评时保存，便于定位沟通翻译问题。"""
+
+    sales_input: str = Field(default="", max_length=4000)
+    canonical_zh: str = Field(default="", max_length=4000)
+    previous_canonical_zh: str = Field(default="", max_length=4000)
+    previous_translation: str = Field(default="", max_length=8000)
+    conversation_context: list[ConversationMessage] = Field(
+        default_factory=list, max_length=MAX_CONTEXT_MESSAGES
+    )
+
+    @model_validator(mode="after")
+    def context_within_budget(self):
+        _validate_context_budget(self.conversation_context)
+        return self
 
 
 class FeedbackRequest(BaseModel):
@@ -90,6 +171,7 @@ class FeedbackRequest(BaseModel):
     reasons: list[str] = Field(default_factory=list)
     comment: str = Field(default="", max_length=2000)
     corrected_text: str = Field(default="", max_length=10000)
+    diagnostic: FeedbackDiagnostic | None = None
 
     @field_validator("reasons")
     @classmethod

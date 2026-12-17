@@ -1,6 +1,8 @@
 # 假发客服翻译（腾讯 Hy-MT3）
 
-生产链路只有一条：腾讯混元 Hy-MT3 一次出译文。阿里云机翻留在对照页里当参照，用来回答「换引擎到底有没有变好」。
+翻译链路只有一条：腾讯混元 Hy-MT3 一次出译文。阿里云机翻留在对照页里当参照，用来回答「换引擎到底有没有变好」。
+
+2026-12-16 新增的「沟通翻译」只在翻译前多一次通用模型调用：把销售要点和当前 WhatsApp 对话整理成中文定稿，再走下面同一条 Hy-MT3 术语硬锁链路；原有「忠实翻译」不经过整理模型。
 
 | | 阿里线（参照） | 腾讯线（生产） |
 | --- | --- | --- |
@@ -69,12 +71,13 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 词库是脚本拼出来的，重建完跑 `scripts/clean_glossary.py` 洗一遍：去掉混进来的批注标记、串进译文的中文，顺带生成 [docs/glossary-review.md](docs/glossary-review.md)（西语漏翻、同一个中文多条待拍板）。一条中文写成「掉发 / 脱发」这种合并格子时，两个说法各自都能锁到；同一个中文有多条时，格子正好等于那个词的优先。体检用 `scripts/audit_glossary.py`，想看某句话锁了哪些词用 `scripts/check_locks.py`。
 
-接口四个：
+常用接口：
 
 - `GET /v1/compare/languages`：页面下拉框的数据源
 - `GET /v1/compare/auth`：只校验口令，不调模型，页面用它做输错提示
 - `POST /v1/quick`：页面用，只跑生产链路，返回译文、耗时、花费、命中术语和 review
 - `POST /v1/compare`：`{text, source_language, target_language}`，返回两条链路各自的译文、耗时、花费、review 结果、失败原因
+- `POST /v1/communicate`：沟通翻译入口，先整理中文定稿再翻译；详见下面「沟通翻译」一节
 
 三个接口里除语种清单外都要带 `X-API-Key`，没配 `API_KEYS` / `API_KEY` 时服务端会放行（只适合本机调试）。频控还在：每 IP 每小时 60 次、单条 1500 字。线上入口请用前述 HTTPS 地址，HTTP 只留给旧链接。
 
@@ -82,7 +85,7 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 运营用 Chrome / Edge 的 WhatsApp Web 扩展在聊天页面直接翻译、插入输入框，并把结果回传服务器。安装和使用见 [`extension/README.md`](extension/README.md)。
 
-服务端把 `POST /v1/translate`、`POST /v1/agent/translate`、`POST /v1/quick` 的原文、译文、命中术语、review 结果、耗时、费用和调用人写入 SQLite（默认 `data/feedback.db`，可用 `FEEDBACK_DB_PATH` 指定）。数据库不进仓库。
+服务端把 `POST /v1/translate`、`POST /v1/agent/translate`、`POST /v1/quick`、`POST /v1/communicate` 的原文、译文、命中术语、review 结果、耗时、费用和调用人写入 SQLite（默认 `data/feedback.db`，可用 `FEEDBACK_DB_PATH` 指定）。数据库不进仓库。
 
 - `POST /v1/feedback`：写入 `request_id`、`good/bad`、原因标签、备注和改正文本。
 - `POST /v1/sent`：写入扩展抓到的实际发送文本，与模型译文比对后标记是否改过。
@@ -90,6 +93,23 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 - `GET /v1/feedback/items?limit=50&verdict=bad&only_edited=true`：查看最近明细，只有 `FEEDBACK_ADMIN_CALLERS` 里的调用人能访问，避免运营账号看到其他人的客户信息。
 
 服务器启动脚本会把 `data/` 挂到容器的 `/data`，重建容器不会丢反馈。运营账号用 `API_KEYS=name:key,...` 按人签发；反馈查看权限用 `FEEDBACK_ADMIN_CALLERS=ben` 配置。
+
+## 沟通翻译（2026-12-16）
+
+面向 WhatsApp Web 的「输入销售中文要点 → 自动带当前单聊上下文 → 中文定稿 → 外语译文」。整理用通用模型，最终翻译仍固定走 `hy-mt3-pro` 的术语占位符硬锁、后处理和规则 review。
+
+```bash
+curl -X POST "https://104.223.73.3.sslip.io/v1/communicate" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: <你的 Key>" \
+  -d '{"sales_input":"跟她说黑色有现货","target_language":"en","conversation_context":[{"sender":"customer","text":"Do you have black?","sent_at":"10:01"}]}'
+```
+
+- 返回 `status=ready` 时有 `canonical_zh`（中文定稿）、`translation`（外语结果）和术语/review 信息；`status=need_sales_input` 时 `questions` 给最多 3 个需要销售补充的问题，不调用 Hy 翻译。
+- 继续修改时带 `previous_canonical_zh` / `previous_translation`，后端返回新的完整中文定稿和重新锁术语后的译文。
+- 上下文最多 200 条、总 30,000 字、单条 10,000 字。默认整理模型 `azure/gpt-5.6-luna@eastus2`，`COMMUNICATION_*` 凭据留空时回退现有 `POLISH_API_URL/KEY`；不启用润色/语气判断。
+- 普通成功请求不保存完整聊天上下文；只有运营在沟通翻译结果上提交差评时，诊断数据（要点、定稿、上一版和当次上下文）才写入 `feedback_diagnostics`，约保留 30 天。
+- WhatsApp Web 扩展 `1.1.0` 同时保留原「忠实翻译」并加入「沟通翻译」，安装和使用见 [`extension/README.md`](extension/README.md)。
 
 ## 语气不判断，润色代码保留
 
@@ -479,6 +499,12 @@ Invoke-RestMethod `
 | `POLISH_TIMEOUT_SECONDS` | `0.8` | 润色超时，超时直接用机翻结果 |
 | `POLISH_MAX_CHARS` | `200` | 原文超过该长度跳过润色 |
 | `POLISH_MAX_GROWTH` | `1.30` | 润色后长度增幅上限，超过判为编造 |
+| `COMMUNICATION_API_URL` | 回退 `POLISH_API_URL` | 沟通翻译整理模型的 OpenAI-compatible 地址 |
+| `COMMUNICATION_API_KEY` | 回退 `POLISH_API_KEY` | 沟通翻译整理模型 Key |
+| `COMMUNICATION_MODEL` | `azure/gpt-5.6-luna@eastus2` | 只产中文定稿的模型；最终翻译仍用 `TRANSLATION_MODEL` |
+| `COMMUNICATION_TIMEOUT_SECONDS` | `12` | 沟通整理调用超时秒数 |
+| `COMMUNICATION_TEMPERATURE` | `0.2` | 沟通整理采样温度 |
+| `COMMUNICATION_REASONING_EFFORT` | `none` | 沟通整理推理档位 |
 
 应用启动时会自动读取项目根目录的 `.env`，但真实进程环境变量优先。`.env` 已被 Git 忽略，不会上传；请只提交 `.env.example`。
 

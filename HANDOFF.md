@@ -1,13 +1,13 @@
 # HANDOFF — 假发客服翻译（腾讯 Hy-MT3 单链路）
 
-更新时间：2026-12-14（运营反馈落库与 WhatsApp Web 插件上线后更新） · 维护人：Ben（GitHub `BenLeda`）
+更新时间：2026-12-16（沟通翻译 MVP 与插件 1.1.0 开发后更新） · 维护人：Ben（GitHub `BenLeda`）
 
 ## 0. 三十秒看懂
 
 - 这是一条**中文 → 英/西/德**的客服话术翻译链路：术语占位符硬锁 → 腾讯 Hy-MT3 一次出译文 → 出稿后处理 → 规则 review（不调模型）。
 - 线上页面：<https://104.223.73.3.sslip.io/>，接口文档：<https://104.223.73.3.sslip.io/docs>，访问要口令（服务器 `.env` 的 `API_KEYS` / `API_KEY`，**仓库是公开的，口令不进库**）。
 - 代码仓库：<https://github.com/BenLeda/leda-translation-tencent-model>，分支 `main`。
-- **当前状态：可用，运营反馈链路已上线**。TokenHub 已开按量后付费，`hy-mt3-pro` 恢复；服务端已落 SQLite，WhatsApp Web 扩展可翻译、插入输入框、回传实发文本和反馈。线上冒烟与重启持久化已通过；还差运营实机灰度验收和术语业务签字（第 7 节）。
+- **当前状态：忠实翻译与运营反馈链路已上线；沟通翻译 1.1.0 已在本地工作树实现并通过自动化测试**。TokenHub 已开按量后付费，`hy-mt3-pro` 已恢复。沟通翻译还差真实模型联调、WhatsApp Web 实机和部署；其余待办见第 7 节。
 
 ## 1. 链路与模块
 
@@ -20,9 +20,13 @@
   → 返回译文 + 置信度 + 单条耗时/花费
 ```
 
+沟通翻译在这条链路前面增加一段：`销售要点 + 当前单聊上下文 → communication_agent（通用模型，只产中文定稿或追问）→ 上面的中文原文翻译链路`。原忠实翻译不经过 `communication_agent`。
+
 | 模块 | 作用 |
 |---|---|
 | `app/translation_service.py` | 主流程编排 |
+| `app/communication_agent.py` | 沟通翻译：销售要点 + 上下文 → 中文定稿/追问（不翻译） |
+| `app/communication_service.py` | 沟通翻译编排：中文定稿后复用现有 Hy 术语翻译与 review 链路 |
 | `app/text_protector.py` | 术语占位符锁定与还原 |
 | `app/hunyuan_provider.py` | 腾讯接口 + 分语种 prompt |
 | `app/term_forms.py` | 词性/可变形判断、词头匹配、德语词尾 |
@@ -67,11 +71,11 @@ ssh wig-compare "cd ~/wig-compare/repo && git pull --ff-only && bash scripts/res
 
 - 端口：`8080` 是本翻译页/接口；`8000` 是旧版 `/v1/translate` 接口服务，互不影响。
 - HTTPS（2026-12-14 加）：Caddy 2.6.2 装在宿主机，`/etc/caddy/Caddyfile` 把 `https://104.223.73.3.sslip.io` 反代到 `127.0.0.1:8080`，自动向 Let's Encrypt 申请并续期证书；80/443 已对外。临时域名走 sslip.io，公司自有域名拿到后把 A 记录指到 104.223.73.3，改 Caddyfile 一行即可切换。HTTP 8080/8000 仍然开着，给旧链接用。
-- 落库与反馈（2026-12-14 上线）：`/v1/translate`、`/v1/agent/translate`、`/v1/quick` 写入 SQLite；`POST /v1/sent` 记录扩展实际发出去的文本并标记是否改过；`POST /v1/feedback` 记录 👍/👎、原因和改法；`GET /v1/feedback/stats|items` 查看汇总和明细，只有 `FEEDBACK_ADMIN_CALLERS` 中的账号可读。
-- 扩展（2026-12-14 上线）：`extension/` 是 Chrome/Edge Manifest V3 插件，只注入 `https://web.whatsapp.com/`；WhatsApp 电脑客户端不是浏览器页面，插件不能注入。扩展走 HTTPS 服务，API Key 存本机 `chrome.storage.local`。
+- 落库与反馈（2026-12-14 上线）：`/v1/translate`、`/v1/agent/translate`、`/v1/quick`、`/v1/communicate` 写入 SQLite；`POST /v1/sent` 记录扩展实际发出去的文本并标记是否改过；`POST /v1/feedback` 记录 👍/👎、原因和改法；`GET /v1/feedback/stats|items` 查看汇总和明细，只有 `FEEDBACK_ADMIN_CALLERS` 中的账号可读。沟通翻译只有差评时保存 `feedback_diagnostics`（当次要点、定稿、上一版和上下文，约保留 30 天）。
+- 扩展（2026-12-16 工作树版本 1.1.0）：`extension/` 是 Chrome/Edge Manifest V3 插件，只注入 `https://web.whatsapp.com/`；WhatsApp 电脑客户端不是浏览器页面，插件不能注入。扩展走 HTTPS 服务，API Key 存本机 `chrome.storage.local`。1.1.0 保留原忠实翻译，新增沟通翻译/继续修改/差评诊断。
 - `scripts/restart-compare.sh` 会把 `~/wig-compare/repo/data` 以 UID 10001 挂到容器 `/data`，并传 `FEEDBACK_DB_PATH=/data/feedback.db`，重建容器不丢反馈。
 - 服务器只有 2 核 4 GiB，别在上面做本地推理。
-- 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令，已配 `ben`、`libra` 两把独立 Key；旧共享 Key 保留作 `default` 过渡）、`FEEDBACK_ADMIN_CALLERS=ben`、`POLISH_API_URL/KEY`（Requesty，润色关闭）、`ALIYUN_*`（已停用）。
+- 密钥都在 `.env`：`TRANSLATION_API_KEY`（腾讯 TokenHub）、`API_KEY` / `API_KEYS`（页面与接口口令，已配 `ben`、`libra` 两把独立 Key；旧共享 Key 保留作 `default` 过渡）、`FEEDBACK_ADMIN_CALLERS=ben`、`POLISH_API_URL/KEY`（Requesty，润色关闭）、`COMMUNICATION_*`（留空回退 `POLISH_*`，整理模型默认 `azure/gpt-5.6-luna@eastus2`）、`ALIYUN_*`（已停用）。
 
 ## 4. 引擎与账单
 
@@ -132,7 +136,7 @@ $env:PYTHONUTF8=1
 $env:NO_PROXY='127.0.0.1,localhost'   # 不加这条 test_llm_client 会被本机代理搞挂
 
 # 测试
-..\wig-translation-api\.venv\Scripts\python.exe -m pytest -q        # 190 passed
+..\wig-translation-api\.venv\Scripts\python.exe -m pytest -q        # 208 passed
 
 # 查看线上反馈汇总（用 ben 的独立 Key）
 curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?days=7"
@@ -159,6 +163,7 @@ curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?
 4. **口令按人签发 + 额度告警**：按人 Key 已上线（`ben`、`libra`，Key 在服务器 `.env` 和本机忽略目录 `.local/`，不入库）；旧共享 `API_KEY` 仍作 `default`，全量迁移后可删掉。TokenHub 的消费告警/预算仍需去控制台设置。
 5. 润色 agent：不启用、不删除。接口层已摘掉 `tone` / `scene`，prompt 不写语气段；代码与配置留在仓库里，默认关闭。
 6. **WhatsApp Web 插件实机验收**：先发 zip 给 1–2 个运营，在真实聊天验证「翻译、插入输入框、发送后回传、👍/👎」四步；出站文本抓取依赖 WhatsApp DOM，改版可能失效，一旦抓不到先保留手动反馈。
+7. **沟通翻译 v1.1.0 上线前验收**：本地自动化已过（`208 passed`），但未调用真实付费模型、未在真实 WhatsApp Web 实机跑、未部署。上线前必须验证：真实单聊自动读取 200 条/30k 字上下文、中文定稿后术语/实体不丢、`need_sales_input` 追问、继续修改、切换聊天不串单、差评诊断入库，以及旧的忠实翻译和实发抓取不回归。`COMMUNICATION_*` 留空会回退服务器已有 `POLISH_API_URL/KEY`。
 
 ## 8. 交接注意
 
@@ -167,4 +172,5 @@ curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?
 - 术语值里的“库存 / 现货”这类备选写法只取主译法上 prompt，否则模型会把整串抄进译文。
 - 一个概念只建一行。中文简称放进 `aliases`，不要另建同英文键的条目（后加载会覆盖主条目，2026-12-14 已踩坑，测试 `test_repo_glossary_has_no_duplicate_ready_english_keys` 会拦截）。
 - 服务器 git pull 的是 `main`，本地没 push 的改动线上拿不到；反之线上 `.env` 不会被 git 覆盖。
+- 沟通翻译只把上下文发给后端用于当次整理；普通成功不把完整上下文写库，只有差评 `verdict=bad` 保存诊断，约 30 天后在后续诊断写入时清理。
 

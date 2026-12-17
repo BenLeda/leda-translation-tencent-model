@@ -74,9 +74,16 @@ CREATE TABLE IF NOT EXISTS sent_events (
     created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS feedback_diagnostics (
+    request_id TEXT PRIMARY KEY,
+    payload TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_feedback_request ON feedback(request_id);
 CREATE INDEX IF NOT EXISTS idx_sent_request ON sent_events(request_id);
 CREATE INDEX IF NOT EXISTS idx_translations_created ON translations(created_at);
+CREATE INDEX IF NOT EXISTS idx_feedback_diagnostics_created ON feedback_diagnostics(created_at);
 """
 
 
@@ -223,9 +230,15 @@ class FeedbackStore:
         comment: str = "",
         corrected_text: str = "",
         caller: str = "",
+        diagnostic: dict[str, Any] | None = None,
     ) -> None:
         reasons = [reason for reason in (reasons or []) if reason in FEEDBACK_REASONS]
         now = _now_iso()
+        diagnostic_json = (
+            json.dumps(diagnostic, ensure_ascii=False, separators=(",", ":"))
+            if verdict == "bad" and diagnostic
+            else ""
+        )
         try:
             with self._lock, self._connect() as conn:
                 conn.execute(
@@ -254,6 +267,21 @@ class FeedbackStore:
                         request_id,
                     ),
                 )
+                if diagnostic_json:
+                    cutoff = (
+                        datetime.now(timezone.utc) - timedelta(days=30)
+                    ).isoformat(timespec="seconds")
+                    conn.execute(
+                        "DELETE FROM feedback_diagnostics WHERE created_at < ?",
+                        (cutoff,),
+                    )
+                    conn.execute(
+                        "INSERT INTO feedback_diagnostics "
+                        "(request_id, payload, created_at) VALUES (?, ?, ?) "
+                        "ON CONFLICT(request_id) DO UPDATE SET "
+                        "payload=excluded.payload, created_at=excluded.created_at",
+                        (request_id, diagnostic_json, now),
+                    )
         except Exception:  # noqa: BLE001
             logger.exception("记录反馈失败 request_id=%s", request_id)
 
@@ -335,6 +363,23 @@ class FeedbackStore:
         try:
             with self._connect() as conn:
                 rows = conn.execute(sql, params).fetchall()
+                request_ids = [row["request_id"] for row in rows]
+                diagnostics: dict[str, dict[str, Any]] = {}
+                if request_ids:
+                    placeholders = ",".join("?" for _ in request_ids)
+                    diag_rows = conn.execute(
+                        "SELECT request_id, payload FROM feedback_diagnostics "
+                        f"WHERE request_id IN ({placeholders})",
+                        request_ids,
+                    ).fetchall()
+                    for diag in diag_rows:
+                        try:
+                            parsed = json.loads(diag["payload"] or "{}")
+                        except (TypeError, ValueError):
+                            parsed = {}
+                        diagnostics[diag["request_id"]] = (
+                            parsed if isinstance(parsed, dict) else {}
+                        )
         except Exception:  # noqa: BLE001
             logger.exception("读取最近记录失败")
             return []
@@ -343,5 +388,6 @@ class FeedbackStore:
             item = dict(row)
             item["feedback_reasons"] = json.loads(item.get("feedback_reasons") or "[]")
             item["review_details"] = json.loads(item.get("review_details") or "[]")
+            item["diagnostic"] = diagnostics.get(item["request_id"])
             items.append(item)
         return items

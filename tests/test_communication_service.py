@@ -1,0 +1,105 @@
+import asyncio
+
+import pytest
+
+from app.communication_agent import CommunicationPlan
+from app.communication_service import CommunicationService
+from app.errors import ProviderError
+from app.schemas import CommunicateRequest, ConversationMessage
+from app.translation_service import TranslationResult, TranslationServiceError
+
+
+class StubAgent:
+    def __init__(self, plan=None, ready=True, error=None):
+        self.ready = ready
+        self.plan_result = plan
+        self.error = error
+        self.calls = []
+
+    async def plan(self, **kwargs):
+        self.calls.append(kwargs)
+        if self.error:
+            raise self.error
+        return self.plan_result
+
+
+class StubTranslator:
+    def __init__(self):
+        self.calls = []
+
+    async def translate(self, text, source_language, target_language):
+        self.calls.append((text, source_language, target_language))
+        return TranslationResult(
+            translation="Yes, it is in stock.",
+            detected_language="zh-CN",
+            language_confidence=1.0,
+            glossary_terms=[{"source": "现货", "translation": "in stock"}],
+            warnings=["review_failed"],
+            needs_human=True,
+            review={"passed": False, "issues": []},
+        )
+
+
+def _request():
+    return CommunicateRequest(
+        sales_input="跟她说黑色有现货",
+        target_language="en",
+        conversation_context=[
+            ConversationMessage(sender="customer", text="Do you have black?", sent_at="10:01")
+        ],
+    )
+
+
+def test_ready_plan_runs_existing_translation_on_canonical_zh():
+    agent = StubAgent(CommunicationPlan(status="ready", canonical_zh="有的，黑色有现货。"))
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+
+    outcome = asyncio.run(service.communicate(_request()))
+
+    assert translator.calls == [("有的，黑色有现货。", "zh-CN", "en")]
+    assert outcome.status == "ready"
+    assert outcome.canonical_zh == "有的，黑色有现货。"
+    assert outcome.translation == "Yes, it is in stock."
+    assert outcome.needs_human is True
+    assert outcome.warnings == ["review_failed"]
+    assert agent.calls[0]["conversation_context"] == [
+        {"sender": "customer", "text": "Do you have black?", "sent_at": "10:01"}
+    ]
+
+
+def test_need_sales_input_never_calls_hy_translation():
+    agent = StubAgent(
+        CommunicationPlan(status="need_sales_input", questions=("请问是哪一单？",))
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+
+    outcome = asyncio.run(service.communicate(_request()))
+
+    assert translator.calls == []
+    assert outcome.status == "need_sales_input"
+    assert outcome.questions == ["请问是哪一单？"]
+    assert outcome.translation == ""
+
+
+def test_agent_provider_error_is_mapped_to_service_error():
+    agent = StubAgent(error=ProviderError("communication_timeout", "超时", 504))
+    service = CommunicationService(agent, StubTranslator())
+
+    with pytest.raises(TranslationServiceError) as exc_info:
+        asyncio.run(service.communicate(_request()))
+
+    assert exc_info.value.code == "communication_timeout"
+    assert exc_info.value.status_code == 504
+
+
+def test_unconfigured_agent_is_503():
+    agent = StubAgent(ready=False)
+    service = CommunicationService(agent, StubTranslator())
+
+    with pytest.raises(TranslationServiceError) as exc_info:
+        asyncio.run(service.communicate(_request()))
+
+    assert exc_info.value.code == "communication_provider_not_configured"
+    assert exc_info.value.status_code == 503

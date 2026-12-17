@@ -1,3 +1,5 @@
+import sqlite3
+
 from app.feedback_store import FeedbackStore, is_edited
 
 
@@ -90,3 +92,45 @@ def test_recent_can_filter_bad_and_edited(tmp_path):
     assert [item["request_id"] for item in bad] == ["req-00000006"]
     assert bad[0]["feedback_reasons"] == ["meaning"]
     assert [item["request_id"] for item in store.recent(only_edited=True)] == ["req-00000006"]
+
+
+def test_diagnostic_is_kept_only_for_bad_feedback_and_expires(tmp_path):
+    db_path = tmp_path / "feedback.db"
+    store = FeedbackStore(db_path)
+    _record(store, request_id="req-diag-0001")
+    _record(store, request_id="req-diag-0002")
+
+    payload = {
+        "sales_input": "跟她说黑色有货",
+        "canonical_zh": "黑色有现货。",
+        "conversation_context": [
+            {"sender": "customer", "text": "Black?", "sent_at": "10:01"}
+        ],
+    }
+    store.record_feedback(
+        request_id="req-diag-0001", verdict="bad", diagnostic=payload, caller="ops1"
+    )
+    store.record_feedback(
+        request_id="req-diag-0002", verdict="good", diagnostic=payload, caller="ops1"
+    )
+
+    items = {item["request_id"]: item for item in store.recent(limit=5)}
+    assert items["req-diag-0001"]["diagnostic"]["sales_input"] == "跟她说黑色有货"
+    assert items["req-diag-0002"]["diagnostic"] is None
+
+    with sqlite3.connect(db_path) as conn:
+        conn.execute(
+            "UPDATE feedback_diagnostics SET created_at = ? WHERE request_id = ?",
+            ("2000-01-01T00:00:00+00:00", "req-diag-0001"),
+        )
+    store.record_feedback(
+        request_id="req-diag-0002",
+        verdict="bad",
+        diagnostic={"sales_input": "新反馈", "conversation_context": []},
+        caller="ops1",
+    )
+    with sqlite3.connect(db_path) as conn:
+        remaining = conn.execute(
+            "SELECT request_id FROM feedback_diagnostics ORDER BY request_id"
+        ).fetchall()
+    assert remaining == [("req-diag-0002",)]

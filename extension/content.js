@@ -21,6 +21,21 @@
     { value: 'other', label: '其他' }
   ];
 
+  var COMMUNICATE_TARGET_OPTIONS = [
+    { value: 'en', label: 'English' },
+    { value: 'es', label: 'Español' },
+    { value: 'de', label: 'Deutsch' }
+  ];
+
+  // 当前会话最多带给后端的上下文范围；超限时保留最新的消息和文本。
+  var CONTEXT_MAX_MESSAGES = 200;
+  var CONTEXT_MAX_CHARS = 30000;
+  var CONTEXT_MAX_MESSAGE_CHARS = 10000;
+  var CONTEXT_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+  var CONTEXT_SCROLL_ROUNDS = 10;
+  var CONTEXT_SCROLL_DELAY_MS = 220;
+  var COMMUNICATE_INPUT_MAX_CHARS = 4000;
+
   function buildHtml() {
     return [
       '<style>',
@@ -61,6 +76,12 @@
       '.wt-chip{border:1px solid #d0d5dd;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#344054}',
       '.wt-chip.active{background:#fef3f2;border-color:#fda29b;color:#b42318}',
       '.wt-hint{font-size:12px;color:#667085;margin:8px 0}',
+      '.wt-mode-tabs{display:flex;background:#f2f4f7;border-radius:8px;padding:3px;margin-bottom:8px}',
+      '.wt-mode-tab{flex:1;border:0;background:transparent;border-radius:6px;padding:7px 8px;font:600 13px/1.2 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#475467;cursor:pointer}',
+      '.wt-mode-tab.active{background:#fff;color:#101828;box-shadow:0 1px 3px rgba(16,24,40,.12)}',
+      '.wt-canonical{white-space:pre-wrap;word-break:break-word;background:#f9fafb;border:1px solid #e4e7ec;border-radius:8px;padding:8px 10px;color:#344054;font-size:13px;line-height:1.55}',
+      '.wt-questions{background:#fffaeb;border:1px solid #fec84b;border-radius:8px;padding:8px 10px;color:#93370d;font-size:13px;line-height:1.55;margin-top:10px;white-space:pre-wrap}',
+      '.wt-revise{border-top:1px solid #eaecf0;margin-top:12px;padding-top:10px}',
       '.wt-toast{position:sticky;bottom:0;margin-top:10px;background:#101828;color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;text-align:center}',
       '.wt-toast-error{background:#b42318}',
       '[hidden]{display:none !important}',
@@ -83,21 +104,39 @@
       '    <button class="wt-primary" id="wt-save-settings">保存</button>',
       '  </div>',
       '  <div id="wt-main">',
-      '    <label class="wt-label" for="wt-direction">方向</label>',
+      '    <div class="wt-mode-tabs" id="wt-mode-tabs">',
+      '      <button type="button" class="wt-mode-tab active" id="wt-mode-faithful" data-mode="faithful">忠实翻译</button>',
+      '      <button type="button" class="wt-mode-tab" id="wt-mode-communicate" data-mode="communicate">沟通翻译</button>',
+      '    </div>',
+      '    <label class="wt-label" id="wt-dir-label" for="wt-direction">方向</label>',
       '    <select class="wt-input" id="wt-direction"></select>',
+      '    <label class="wt-label" id="wt-comm-target-label" for="wt-comm-target" hidden>目标语言</label>',
+      '    <select class="wt-input" id="wt-comm-target" hidden></select>',
       '    <textarea class="wt-textarea" id="wt-input" rows="3" placeholder="输入要发送的中文…"></textarea>',
       '    <div class="wt-row">',
       '      <button class="wt-primary" id="wt-translate">翻译</button>',
       '      <span class="wt-status" id="wt-status"></span>',
       '    </div>',
+      '    <div class="wt-questions" id="wt-questions" hidden></div>',
       '    <div id="wt-output-wrap" hidden>',
-      '      <label class="wt-label" for="wt-output">译文（可以直接改）</label>',
+      '      <div id="wt-canonical-wrap" hidden>',
+      '        <label class="wt-label" for="wt-canonical">中文定稿</label>',
+      '        <div class="wt-canonical" id="wt-canonical"></div>',
+      '      </div>',
+      '      <label class="wt-label" for="wt-output" id="wt-output-label">译文（可以直接改）</label>',
       '      <textarea class="wt-textarea" id="wt-output" rows="4"></textarea>',
       '      <div class="wt-terms" id="wt-terms"></div>',
       '      <div class="wt-review" id="wt-review"></div>',
       '      <div class="wt-actions">',
       '        <button class="wt-primary" id="wt-insert">插入输入框</button>',
       '        <button class="wt-ghost" id="wt-copy">复制</button>',
+      '      </div>',
+      '      <div class="wt-revise" id="wt-revise-wrap" hidden>',
+      '        <label class="wt-label" for="wt-revise-input">继续修改</label>',
+      '        <textarea class="wt-textarea wt-small" id="wt-revise-input" rows="2" placeholder="例如：删掉第二句、别承诺周四、语气缓和一点"></textarea>',
+      '        <div class="wt-row">',
+      '          <button class="wt-primary" id="wt-revise">按这个改</button>',
+      '        </div>',
       '      </div>',
       '      <div class="wt-feedback">',
       '        <div class="wt-row">',
@@ -138,6 +177,14 @@
     dirEl.appendChild(option);
   });
 
+  var commTargetEl = $('wt-comm-target');
+  COMMUNICATE_TARGET_OPTIONS.forEach(function (opt) {
+    var option = document.createElement('option');
+    option.value = opt.value;
+    option.textContent = opt.label;
+    commTargetEl.appendChild(option);
+  });
+
   REASON_OPTIONS.forEach(function (reason) {
     var chip = document.createElement('button');
     chip.type = 'button';
@@ -151,6 +198,8 @@
   });
 
   var current = null;
+  var currentMode = 'faithful';
+  var communicationState = null;
   var lastSettings = { apiKey: '', baseUrl: '' };
   var toastTimer = null;
   var translating = false;
@@ -194,6 +243,580 @@
       if (res && res.ok && res.settings) lastSettings = res.settings;
       return lastSettings;
     });
+  }
+
+  function delay(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function currentChatFingerprint() {
+    var main = document.querySelector('#main');
+    if (!main) return '';
+    var header = main.querySelector('header');
+    if (!header) return '';
+    var titleEl = header.querySelector('[data-testid="conversation-info-header-chat-title"]') ||
+      header.querySelector('span[title]') || header;
+    var title = '';
+    if (titleEl && titleEl.getAttribute) title = titleEl.getAttribute('title') || '';
+    if (!title) title = (titleEl && (titleEl.innerText || titleEl.textContent)) || '';
+    return String(title).replace(/\s+/g, ' ').trim().slice(0, 160);
+  }
+
+  function clearQuestions() {
+    var box = $('wt-questions');
+    box.textContent = '';
+    box.hidden = true;
+  }
+
+  function showQuestions(questions) {
+    var list = (questions || []).map(function (item) {
+      return String(item || '').trim();
+    }).filter(Boolean).slice(0, 3);
+    var box = $('wt-questions');
+    box.textContent = '';
+    if (!list.length) {
+      box.hidden = true;
+      return;
+    }
+    var title = document.createElement('div');
+    title.style.fontWeight = '600';
+    title.textContent = '需要你补充：';
+    box.appendChild(title);
+    list.forEach(function (question) {
+      var line = document.createElement('div');
+      line.textContent = '• ' + question;
+      box.appendChild(line);
+    });
+    box.hidden = false;
+  }
+
+  function clearGeneratedResult() {
+    current = null;
+    communicationState = null;
+    $('wt-output-wrap').hidden = true;
+    $('wt-output').value = '';
+    $('wt-canonical').textContent = '';
+    $('wt-canonical-wrap').hidden = true;
+    $('wt-revise-wrap').hidden = true;
+    $('wt-revise-input').value = '';
+    $('wt-terms').textContent = '';
+    $('wt-review').textContent = '';
+    $('wt-review').className = 'wt-review';
+    clearQuestions();
+    resetFeedbackUI();
+  }
+
+  function setBusy(busy, statusText) {
+    translating = busy;
+    $('wt-translate').disabled = busy;
+    $('wt-revise').disabled = busy;
+    $('wt-status').textContent = busy ? (statusText || '') : '';
+  }
+
+  function renderModeUI() {
+    var communicate = currentMode === 'communicate';
+    $('wt-mode-faithful').classList.toggle('active', !communicate);
+    $('wt-mode-communicate').classList.toggle('active', communicate);
+    $('wt-dir-label').hidden = communicate;
+    $('wt-direction').hidden = communicate;
+    $('wt-comm-target-label').hidden = !communicate;
+    $('wt-comm-target').hidden = !communicate;
+    $('wt-input').placeholder = communicate
+      ? '输入这次想跟客户说的要点，或修改要求…'
+      : '输入要发送的中文…';
+    $('wt-translate').textContent = communicate ? '沟通翻译' : '翻译';
+    $('wt-output-label').textContent = communicate
+      ? '外语结果（可以直接改）'
+      : '译文（可以直接改）';
+  }
+
+  function setMode(mode) {
+    if (mode !== 'faithful' && mode !== 'communicate') return;
+    if (translating) {
+      toast('正在生成，稍等一下再切换', true);
+      return;
+    }
+    if (currentMode === mode) return;
+    currentMode = mode;
+    clearGeneratedResult();
+    $('wt-input').value = '';
+    renderModeUI();
+  }
+
+  function prePlainText(el) {
+    if (!el) return '';
+    var node = el.getAttribute && el.getAttribute('data-pre-plain-text') !== null
+      ? el
+      : (el.closest && el.closest('[data-pre-plain-text]')) || el.querySelector('[data-pre-plain-text]');
+    return node ? String(node.getAttribute('data-pre-plain-text') || '') : '';
+  }
+
+  function senderNameFromPre(pre) {
+    var end = pre.lastIndexOf(']');
+    if (end < 0) return '';
+    return pre.slice(end + 1).replace(/:\s*$/, '').trim().slice(0, 120);
+  }
+
+  function buildMessageTimestamp(y, m, d, hour, minute, second) {
+    if (!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var value = new Date(y, m - 1, d, hour, minute, second).getTime();
+    if (!Number.isFinite(value)) return null;
+    var check = new Date(value);
+    if (check.getFullYear() !== y || check.getMonth() !== m - 1 || check.getDate() !== d) {
+      return null;
+    }
+    return value;
+  }
+
+  function parseWhatsAppTimestamp(pre) {
+    if (!pre) return null;
+    var inside = pre.match(/\[([^\]]+)\]/);
+    var raw = inside ? inside[1] : pre;
+    var timeMatch = raw.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?/);
+    if (!timeMatch) return null;
+    var hour = Number(timeMatch[1]);
+    var minute = Number(timeMatch[2]);
+    var secondPart = timeMatch[3] ? Number(timeMatch[3]) : 0;
+    var ampm = timeMatch[4] ? timeMatch[4].toLowerCase() : '';
+    if (ampm === 'pm' && hour < 12) hour += 12;
+    if (ampm === 'am' && hour === 12) hour = 0;
+
+    var dateMatch = raw.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
+    if (dateMatch) {
+      return buildMessageTimestamp(
+        Number(dateMatch[1]), Number(dateMatch[2]), Number(dateMatch[3]),
+        hour, minute, secondPart
+      );
+    }
+    dateMatch = raw.match(/(\d{4})\u5e74(\d{1,2})\u6708(\d{1,2})\u65e5/);
+    if (dateMatch) {
+      return buildMessageTimestamp(
+        Number(dateMatch[1]), Number(dateMatch[2]), Number(dateMatch[3]),
+        hour, minute, secondPart
+      );
+    }
+    dateMatch = raw.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+    if (!dateMatch) return null;
+    var first = Number(dateMatch[1]);
+    var second = Number(dateMatch[2]);
+    var y = Number(dateMatch[3]);
+    if (String(dateMatch[3]).length === 2) y += y >= 70 ? 1900 : 2000;
+
+    if (first > 12) {
+      return buildMessageTimestamp(y, second, first, hour, minute, secondPart);
+    }
+    if (second > 12) {
+      return buildMessageTimestamp(y, first, second, hour, minute, secondPart);
+    }
+
+    // 月和日都可能合法时，选最接近当前时间、且不落在未来的解释，避免
+    // 浏览器区域设置与 WhatsApp 日期顺序不同，把最近消息误判成几个月前。
+    var monthFirst = buildMessageTimestamp(y, first, second, hour, minute, secondPart);
+    var dayFirst = buildMessageTimestamp(y, second, first, hour, minute, secondPart);
+    if (monthFirst === null) return dayFirst;
+    if (dayFirst === null) return monthFirst;
+    var now = Date.now();
+    var candidates = [monthFirst, dayFirst].filter(function (value) {
+      return value <= now + 12 * 60 * 60 * 1000;
+    });
+    if (candidates.length) return Math.max.apply(null, candidates);
+    return Math.abs(monthFirst - now) <= Math.abs(dayFirst - now) ? monthFirst : dayFirst;
+  }
+
+  function extractMessageText(el) {
+    var parts = [];
+    var spans = el.querySelectorAll('.selectable-text');
+    for (var i = 0; i < spans.length; i++) {
+      var value = String(spans[i].innerText || spans[i].textContent || '').trim();
+      if (value && parts[parts.length - 1] !== value) parts.push(value);
+    }
+    if (parts.length) {
+      return parts.join('\n').slice(0, CONTEXT_MAX_MESSAGE_CHARS);
+    }
+    var iconNames = [];
+    var icons = el.querySelectorAll('[data-icon]');
+    for (var j = 0; j < icons.length; j++) {
+      iconNames.push(String(icons[j].getAttribute('data-icon') || '').toLowerCase());
+    }
+    var iconText = iconNames.join(' ');
+    if (/audio|ptt|voice/.test(iconText) || el.querySelector('audio')) return '[\u8bed\u97f3]';
+    if (/video/.test(iconText) || el.querySelector('video')) return '[\u89c6\u9891]';
+    if (/document|doc/.test(iconText)) return '[\u6587\u4ef6]';
+    if (/image|media|sticker/.test(iconText) || el.querySelector('img')) return '[\u56fe\u7247]';
+    return '';
+  }
+
+  function messageSender(el) {
+    var out = el.closest('.message-out, [data-testid="msg-out"], .message-out');
+    return out ? 'sales' : 'customer';
+  }
+
+  function extractMessageItem(el) {
+    var text = extractMessageText(el);
+    if (!text) return null;
+    var pre = prePlainText(el);
+    var timeMs = parseWhatsAppTimestamp(pre);
+    return {
+      sender: messageSender(el),
+      text: text,
+      timeMs: timeMs,
+      sentAt: timeMs ? new Date(timeMs).toISOString() : '',
+      senderName: senderNameFromPre(pre)
+    };
+  }
+
+  function messageKey(el, item) {
+    var id = el.getAttribute('data-id') || el.getAttribute('data-message-id') || '';
+    if (id) return 'id:' + id;
+    return [item.sender, item.sentAt, item.senderName, item.text].join('|').slice(0, 800);
+  }
+
+  function queryMessageNodes() {
+    var selectors = [
+      '#main div.message-in',
+      '#main div.message-out',
+      '#main [data-testid="msg-in"]',
+      '#main [data-testid="msg-out"]',
+      '#main .message-in',
+      '#main .message-out'
+    ];
+    var nodes = [];
+    var seen = new Set();
+    selectors.forEach(function (selector) {
+      var found = document.querySelectorAll(selector);
+      for (var i = 0; i < found.length; i++) {
+        if (!seen.has(found[i])) {
+          seen.add(found[i]);
+          nodes.push(found[i]);
+        }
+      }
+    });
+    nodes.sort(function (a, b) {
+      if (a === b) return 0;
+      var pos = a.compareDocumentPosition(b);
+      return (pos & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+    });
+    return nodes;
+  }
+
+  function findChatScroller() {
+    var main = document.querySelector('#main');
+    if (!main) return null;
+    function scrollable(el) {
+      if (!el || el.scrollHeight <= el.clientHeight + 12 || el.clientHeight < 120) return false;
+      var style = window.getComputedStyle(el);
+      return /(auto|scroll)/.test(style.overflowY || style.overflow || '');
+    }
+    if (scrollable(main) && main.querySelector('div.message-in, div.message-out, [data-testid="msg-in"], [data-testid="msg-out"]')) {
+      return main;
+    }
+    var candidates = main.querySelectorAll('div');
+    var fallback = null;
+    for (var i = 0; i < candidates.length; i++) {
+      if (!scrollable(candidates[i])) continue;
+      if (!fallback) fallback = candidates[i];
+      if (candidates[i].querySelector('div.message-in, div.message-out, [data-testid="msg-in"], [data-testid="msg-out"]')) {
+        return candidates[i];
+      }
+    }
+    return fallback;
+  }
+
+  function contextError(code, message) {
+    var error = new Error(message);
+    error.code = code;
+    return error;
+  }
+
+  async function readCurrentConversationContext() {
+    var fingerprint = currentChatFingerprint();
+    if (!fingerprint) {
+      throw contextError('chat_not_open', '请先打开一个 WhatsApp 客户聊天');
+    }
+    var scroller = findChatScroller();
+    var savedBottomDistance = scroller
+      ? Math.max(0, scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight)
+      : 0;
+    var entries = new Map();
+
+    function scanNow() {
+      var nodes = queryMessageNodes();
+      for (var i = 0; i < nodes.length; i++) {
+        var item = extractMessageItem(nodes[i]);
+        if (!item) continue;
+        var key = messageKey(nodes[i], item);
+        var existing = entries.get(key);
+        if (existing) {
+          existing.lastDomIndex = i;
+        } else {
+          item.lastDomIndex = i;
+          entries.set(key, item);
+        }
+      }
+      return nodes.length;
+    }
+
+    function totalChars() {
+      var total = 0;
+      entries.forEach(function (entry) { total += entry.text.length; });
+      return total;
+    }
+
+    function oldestKnownTime() {
+      var oldest = null;
+      entries.forEach(function (entry) {
+        if (entry.timeMs && (oldest === null || entry.timeMs < oldest)) oldest = entry.timeMs;
+      });
+      return oldest;
+    }
+
+    try {
+      scanNow();
+      if (!entries.size && scroller) {
+        await delay(220);
+        scanNow();
+      }
+
+      var cutoff = Date.now() - CONTEXT_MAX_AGE_MS;
+      var rounds = 0;
+      while (scroller && rounds < CONTEXT_SCROLL_ROUNDS) {
+        if (entries.size >= CONTEXT_MAX_MESSAGES || totalChars() >= CONTEXT_MAX_CHARS) break;
+        var oldest = oldestKnownTime();
+        if (oldest !== null && oldest < cutoff) break;
+        var beforeTop = scroller.scrollTop;
+        var beforeCount = entries.size;
+        var step = Math.max(420, Math.floor((scroller.clientHeight || 600) * 0.85));
+        scroller.scrollTop = Math.max(0, beforeTop - step);
+        scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
+        rounds += 1;
+        await delay(CONTEXT_SCROLL_DELAY_MS);
+        if (currentChatFingerprint() !== fingerprint) {
+          throw contextError('chat_changed', '读取过程中切换了聊天，请重新生成');
+        }
+        scanNow();
+        if (entries.size === beforeCount && scroller.scrollTop >= beforeTop - 1) break;
+      }
+    } finally {
+      if (scroller && currentChatFingerprint() === fingerprint) {
+        var restoredTop = scroller.scrollHeight - scroller.clientHeight - savedBottomDistance;
+        scroller.scrollTop = Math.max(0, restoredTop);
+        scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
+      }
+    }
+
+    if (currentChatFingerprint() !== fingerprint) {
+      throw contextError('chat_changed', '读取过程中切换了聊天，请重新生成');
+    }
+
+    var customerNames = new Set();
+    entries.forEach(function (entry) {
+      if (entry.sender === 'customer' && entry.senderName) customerNames.add(entry.senderName);
+    });
+    if (customerNames.size > 1) {
+      throw contextError('group_chat_unsupported', '目前只支持一对一聊天，请在客户单聊中使用');
+    }
+
+    var cutoffTime = Date.now() - CONTEXT_MAX_AGE_MS;
+    var candidates = [];
+    entries.forEach(function (entry) {
+      if (entry.timeMs && entry.timeMs < cutoffTime) return;
+      candidates.push(entry);
+    });
+    if (!candidates.length) {
+      throw contextError('context_empty', '当前对话最近没有可读取的消息');
+    }
+
+    var allHaveTime = candidates.every(function (entry) { return !!entry.timeMs; });
+    candidates.sort(function (a, b) {
+      if (allHaveTime) {
+        return a.timeMs - b.timeMs || a.lastDomIndex - b.lastDomIndex;
+      }
+      return a.lastDomIndex - b.lastDomIndex;
+    });
+
+    var recent = candidates.slice(-CONTEXT_MAX_MESSAGES);
+    var kept = [];
+    var total = 0;
+    for (var i = recent.length - 1; i >= 0; i--) {
+      var entry = recent[i];
+      var text = String(entry.text || '').slice(0, CONTEXT_MAX_MESSAGE_CHARS);
+      var remaining = CONTEXT_MAX_CHARS - total;
+      if (remaining <= 0) break;
+      if (text.length > remaining) {
+        if (kept.length) break;
+        text = text.slice(0, remaining);
+      }
+      if (!text) continue;
+      var payload = { sender: entry.sender, text: text };
+      if (entry.sentAt) payload.sent_at = entry.sentAt;
+      kept.unshift(payload);
+      total += text.length;
+    }
+    if (!kept.length) {
+      throw contextError('context_empty', '当前对话最近没有可读取的消息');
+    }
+    return { messages: kept, fingerprint: fingerprint };
+  }
+
+  function showAuthOrError(res, fallbackMessage) {
+    if (res && res.status === 401) {
+      setSettingsVisible(true);
+      toast('API Key 不对或没填，请先在设置里填写', true);
+      return;
+    }
+    toast((res && res.error) || fallbackMessage, true);
+  }
+
+  function renderCommunicationResult(res, requestMeta) {
+    var data = res.data || {};
+    if (data.status === 'need_sales_input') {
+      showQuestions(data.questions);
+      return false;
+    }
+    if (data.status !== 'ready' || !data.canonical_zh || !data.translation) {
+      toast('沟通整理结果不完整，请再试一次', true);
+      return false;
+    }
+    var target = data.target_language || requestMeta.target;
+    var state = {
+      requestId: res.requestId || '',
+      targetLanguage: target,
+      salesInput: requestMeta.salesInput,
+      canonicalZh: data.canonical_zh,
+      translation: data.translation,
+      previousCanonicalZh: requestMeta.previousCanonicalZh || '',
+      previousTranslation: requestMeta.previousTranslation || '',
+      contextMessages: requestMeta.contextMessages || []
+    };
+    communicationState = state;
+    current = {
+      requestId: state.requestId,
+      modelOutput: state.translation,
+      direction: { value: 'zh-' + target, source: 'zh-CN', target: target },
+      mode: 'communicate',
+      diagnostic: {
+        sales_input: state.salesInput,
+        canonical_zh: state.canonicalZh,
+        previous_canonical_zh: state.previousCanonicalZh,
+        previous_translation: state.previousTranslation,
+        conversation_context: state.contextMessages
+      }
+    };
+    clearQuestions();
+    $('wt-canonical').textContent = data.canonical_zh;
+    $('wt-canonical-wrap').hidden = false;
+    $('wt-output').value = data.translation;
+    $('wt-output-wrap').hidden = false;
+    $('wt-revise-wrap').hidden = false;
+    $('wt-revise-input').value = '';
+    renderTerms(data.glossary_terms);
+    renderReview(data);
+    resetFeedbackUI();
+    return true;
+  }
+
+  async function sendCommunicationRequest(payload, requestMeta) {
+    setBusy(true, '正在生成…');
+    try {
+      var res = await askBackground({
+        type: 'communicate',
+        sales_input: payload.sales_input,
+        target_language: payload.target_language,
+        conversation_context: payload.conversation_context,
+        previous_canonical_zh: payload.previous_canonical_zh || '',
+        previous_translation: payload.previous_translation || ''
+      });
+      if (!res || !res.ok) {
+        showAuthOrError(res, '沟通翻译失败');
+        return;
+      }
+      if (requestMeta.chatFingerprint && currentChatFingerprint() !== requestMeta.chatFingerprint) {
+        toast('生成过程中切换了聊天，结果已丢弃', true);
+        return;
+      }
+      renderCommunicationResult(res, requestMeta);
+    } finally {
+      setBusy(false, '');
+    }
+  }
+
+  async function doCommunicate() {
+    if (translating) return;
+    var notes = $('wt-input').value.trim();
+    if (!notes) {
+      toast('先输入想跟客户说的要点', true);
+      return;
+    }
+    if (notes.length > COMMUNICATE_INPUT_MAX_CHARS) {
+      toast('要点太长了，请压到 4000 字以内', true);
+      return;
+    }
+    var target = commTargetEl.value || 'en';
+    clearGeneratedResult();
+    setBusy(true, '正在读取当前对话…');
+    try {
+      var snapshot = await readCurrentConversationContext();
+      if (currentMode !== 'communicate') return;
+      await sendCommunicationRequest({
+        sales_input: notes,
+        target_language: target,
+        conversation_context: snapshot.messages,
+        previous_canonical_zh: '',
+        previous_translation: ''
+      }, {
+        target: target,
+        salesInput: notes,
+        previousCanonicalZh: '',
+        previousTranslation: '',
+        contextMessages: snapshot.messages,
+        chatFingerprint: snapshot.fingerprint
+      });
+    } catch (error) {
+      toast((error && error.message) || '读取当前对话失败', true);
+    } finally {
+      if (translating) setBusy(false, '');
+    }
+  }
+
+  async function doRevise() {
+    if (translating) return;
+    if (!communicationState || !communicationState.requestId) {
+      toast('先完成一条沟通翻译', true);
+      return;
+    }
+    var instruction = $('wt-revise-input').value.trim();
+    if (!instruction) {
+      toast('先写要怎么改', true);
+      return;
+    }
+    if (instruction.length > COMMUNICATE_INPUT_MAX_CHARS) {
+      toast('修改要求太长了，请压到 4000 字以内', true);
+      return;
+    }
+    var previous = communicationState;
+    setBusy(true, '正在读取当前对话…');
+    try {
+      var snapshot = await readCurrentConversationContext();
+      if (currentMode !== 'communicate') return;
+      await sendCommunicationRequest({
+        sales_input: instruction,
+        target_language: previous.targetLanguage,
+        conversation_context: snapshot.messages,
+        previous_canonical_zh: previous.canonicalZh,
+        previous_translation: previous.translation
+      }, {
+        target: previous.targetLanguage,
+        salesInput: instruction,
+        previousCanonicalZh: previous.canonicalZh,
+        previousTranslation: previous.translation,
+        contextMessages: snapshot.messages,
+        chatFingerprint: snapshot.fingerprint
+      });
+    } catch (error) {
+      toast((error && error.message) || '读取当前对话失败', true);
+    } finally {
+      if (translating) setBusy(false, '');
+    }
   }
 
   $('wt-fab').addEventListener('click', function () {
@@ -279,9 +902,7 @@
       return;
     }
     var selected = DIRECTION_OPTIONS.filter(function (opt) { return opt.value === dirEl.value; })[0] || DIRECTION_OPTIONS[0];
-    translating = true;
-    $('wt-translate').disabled = true;
-    $('wt-status').textContent = '翻译中…';
+    setBusy(true, '翻译中…');
     $('wt-feedback-status').textContent = '';
     askBackground({
       type: 'translate',
@@ -289,24 +910,25 @@
       source_language: selected.source,
       target_language: selected.target
     }).then(function (res) {
-      translating = false;
-      $('wt-translate').disabled = false;
-      $('wt-status').textContent = '';
+      setBusy(false, '');
       if (!res || !res.ok) {
-        if (res && res.status === 401) {
-          setSettingsVisible(true);
-          toast('API Key 不对或没填，请先在设置里填写', true);
-        } else {
-          toast((res && res.error) || '翻译失败', true);
-        }
+        showAuthOrError(res, '翻译失败');
         return;
       }
       var data = res.data || {};
+      clearQuestions();
+      $('wt-canonical').textContent = '';
+      $('wt-canonical-wrap').hidden = true;
+      $('wt-revise-wrap').hidden = true;
+      $('wt-revise-input').value = '';
       current = {
         requestId: res.requestId || '',
         modelOutput: data.translation || '',
-        direction: selected
+        direction: selected,
+        mode: 'faithful',
+        diagnostic: null
       };
+      communicationState = null;
       $('wt-output').value = current.modelOutput;
       $('wt-output-wrap').hidden = false;
       renderTerms(data.glossary_terms);
@@ -315,9 +937,23 @@
     });
   }
 
-  $('wt-translate').addEventListener('click', doTranslate);
+  function doPrimaryAction() {
+    if (currentMode === 'communicate') {
+      doCommunicate();
+    } else {
+      doTranslate();
+    }
+  }
+
+  $('wt-mode-faithful').addEventListener('click', function () { setMode('faithful'); });
+  $('wt-mode-communicate').addEventListener('click', function () { setMode('communicate'); });
+  $('wt-translate').addEventListener('click', doPrimaryAction);
   $('wt-input').addEventListener('keydown', function (event) {
-    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') doTranslate();
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') doPrimaryAction();
+  });
+  $('wt-revise').addEventListener('click', doRevise);
+  $('wt-revise-input').addEventListener('keydown', function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') doRevise();
   });
 
   function normalizeText(text) {
@@ -381,6 +1017,8 @@
       requestId: current.requestId,
       modelOutput: normalizeText(current.modelOutput),
       reference: normalizeText(reference),
+      mode: current.mode || 'faithful',
+      chatFingerprint: currentChatFingerprint(),
       createdAt: Date.now()
     });
     if (pendingSent.length > 10) pendingSent.pop();
@@ -467,6 +1105,7 @@
       toast('先翻译一条再反馈', true);
       return;
     }
+    var feedbackCurrent = current;
     var reasons = [];
     if (verdict === 'bad') {
       shadow.querySelectorAll('.wt-chip.active').forEach(function (el) {
@@ -475,12 +1114,15 @@
     }
     var payload = {
       type: 'feedback',
-      requestId: current.requestId,
+      requestId: feedbackCurrent.requestId,
       verdict: verdict,
       reasons: reasons,
       comment: $('wt-comment').value.trim(),
       corrected_text: verdict === 'bad' ? $('wt-corrected').value.trim() : ''
     };
+    if (verdict === 'bad' && feedbackCurrent.mode === 'communicate' && feedbackCurrent.diagnostic) {
+      payload.diagnostic = feedbackCurrent.diagnostic;
+    }
     askBackground(payload).then(function (res) {
       if (!res || !res.ok) {
         toast((res && res.error) || '反馈提交失败', true);
@@ -546,9 +1188,11 @@
     if (!sent) return false;
     var normalizedSent = normalizeText(sent);
     var now = Date.now();
+    var activeChat = currentChatFingerprint();
     for (var i = 0; i < pendingSent.length; i++) {
       var item = pendingSent[i];
       if (now - item.createdAt > 15 * 60 * 1000) continue;
+      if (item.chatFingerprint !== activeChat) continue;
       var exact = normalizedSent === item.reference;
       if (!exact && similarity(normalizedSent, item.reference) < 0.75) continue;
       var edited = normalizedSent !== item.modelOutput;
@@ -611,6 +1255,29 @@
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
+
+  var lastKnownChatFingerprint = currentChatFingerprint();
+
+  setInterval(function () {
+    var fingerprint = currentChatFingerprint();
+    if (!fingerprint) return;
+    if (!lastKnownChatFingerprint) {
+      lastKnownChatFingerprint = fingerprint;
+      return;
+    }
+    if (fingerprint === lastKnownChatFingerprint) return;
+    lastKnownChatFingerprint = fingerprint;
+    pendingSent = pendingSent.filter(function (item) {
+      return item.chatFingerprint === fingerprint;
+    });
+    if (currentMode === 'communicate') {
+      clearGeneratedResult();
+      $('wt-input').value = '';
+      toast('已切换聊天，沟通翻译结果已清空');
+    }
+  }, 800);
+
+  renderModeUI();
 
   // 页面刚加载时聊天区还没渲染，先记下现有消息，再等新的。
   setTimeout(startObserver, 1500);

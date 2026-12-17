@@ -11,6 +11,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from app.aliyun_mt import AliyunMTProvider
+from app.communication_agent import CommunicationAgent
+from app.communication_service import CommunicationService
 from app.compare_service import CompareService
 from app.config import settings
 from app.feedback_store import FeedbackStore
@@ -27,6 +29,8 @@ from app.polish_agent import PolishAgent
 from app.protected_entities import load_protected_names
 from app.review_agent import ReviewAgent
 from app.schemas import (
+    CommunicateRequest,
+    CommunicateResponse,
     CompareRequest,
     FeedbackRequest,
     HealthResponse,
@@ -68,6 +72,20 @@ translation_service = TranslationService(
     reviewer=review_agent,
     protected_names=load_protected_names(settings.protected_entities_path),
 )
+communication_agent = CommunicationAgent(
+    OpenAICompatibleChatClient(
+        api_url=settings.communication_api_url,
+        api_key=settings.communication_api_key,
+        model=settings.communication_model,
+        timeout_seconds=settings.communication_timeout_seconds,
+        temperature=settings.communication_temperature,
+        error_prefix="communication",
+        reasoning_effort=settings.communication_reasoning_effort,
+    ),
+    timeout_seconds=settings.communication_timeout_seconds,
+    temperature=settings.communication_temperature,
+)
+communication_service = CommunicationService(communication_agent, translation_service)
 feedback_store = FeedbackStore(settings.feedback_db_path)
 
 
@@ -243,6 +261,8 @@ async def health() -> HealthResponse:
         polish_enabled=settings.polish_enabled,
         polish_ready=translation_service.polish_ready,
         review_enabled=translation_service.review_enabled,
+        communication_provider_ready=communication_service.ready,
+        communication_ready=communication_service.ready and translation_ready,
     )
 
 
@@ -313,6 +333,55 @@ async def translate(payload: TranslateRequest, request: Request) -> TranslateRes
         polish_applied=result.polish_applied,
         needs_human=result.needs_human,
         review=result.review,
+    )
+
+
+@app.post(
+    "/v1/communicate",
+    response_model=CommunicateResponse,
+    dependencies=[Depends(require_api_key)],
+)
+async def communicate(
+    payload: CommunicateRequest, request: Request
+) -> CommunicateResponse:
+    """把销售要点整理成中文定稿，再走现有 Hy 翻译与术语 review 链路。"""
+    started = time.perf_counter()
+    reset_usage()
+    outcome = await communication_service.communicate(payload)
+    if outcome.status == "ready":
+        latency_ms = int((time.perf_counter() - started) * 1000)
+        usage = read_usage()
+        feedback_store.record_translation(
+            request_id=_request_id(request),
+            caller=_caller(request),
+            endpoint="/v1/communicate",
+            source_language="zh-CN",
+            target_language=payload.target_language,
+            source_text=outcome.canonical_zh,
+            translated_text=outcome.translation,
+            detected_language="zh-CN",
+            glossary_terms=outcome.glossary_terms,
+            warnings=outcome.warnings,
+            review=outcome.review,
+            needs_human=outcome.needs_human,
+            model=f"{settings.communication_model}+{settings.translation_model}",
+            latency_ms=latency_ms,
+            # 通用整理模型和 Hy 的 token 混在一次用量快照里，不能拿 Hy
+            # 单价冒充总花费；先只保存原始 token 数，成本另接价目后再算。
+            cost_cny=0.0,
+            tokens_in=usage["in"],
+            tokens_out=usage["out"],
+        )
+    return CommunicateResponse(
+        status=outcome.status,
+        questions=outcome.questions,
+        canonical_zh=outcome.canonical_zh,
+        translation=outcome.translation,
+        target_language=outcome.target_language,
+        glossary_terms=outcome.glossary_terms,
+        warnings=outcome.warnings,
+        needs_human=outcome.needs_human,
+        review=outcome.review,
     )
 
 
@@ -397,6 +466,11 @@ async def submit_feedback(payload: FeedbackRequest, request: Request) -> dict:
         comment=payload.comment,
         corrected_text=payload.corrected_text,
         caller=_caller(request),
+        diagnostic=(
+            payload.diagnostic.model_dump()
+            if payload.diagnostic is not None
+            else None
+        ),
     )
     return {"ok": True, "request_id": payload.request_id}
 

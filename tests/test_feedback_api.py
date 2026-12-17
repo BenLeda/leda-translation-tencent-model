@@ -121,3 +121,28 @@ def test_feedback_reader_requires_admin_caller(store):
     response = client.get("/v1/feedback/items", headers={"X-API-Key": "key-ops1"})
     assert response.status_code == 403
     assert response.json()["error"]["code"] == "forbidden"
+
+
+def test_feedback_accepts_and_returns_bad_diagnostic(store):
+    _translate("req-diag-api-01")
+    diagnostic = {
+        "sales_input": "跟她说黑色有货",
+        "canonical_zh": "黑色有现货。",
+        "conversation_context": [
+            {"sender": "customer", "text": "Do you have black?", "sent_at": "10:01"}
+        ],
+    }
+    response = client.post(
+        "/v1/feedback",
+        json={
+            "request_id": "req-diag-api-01",
+            "verdict": "bad",
+            "reasons": ["meaning"],
+            "diagnostic": diagnostic,
+        },
+        headers={"X-API-Key": "key-ops1"},
+    )
+    assert response.status_code == 200
+    item = store.recent(limit=1)[0]
+    assert item["diagnostic"]["sales_input"] == "跟她说黑色有货"
+    assert item["diagnostic"]["conversation_context"][0]["sender"] == "customer"
