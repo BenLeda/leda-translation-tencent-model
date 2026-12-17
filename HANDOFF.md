@@ -7,7 +7,7 @@
 - 这是一条**中文 → 英/西/德**的客服话术翻译链路：术语占位符硬锁 → 腾讯 Hy-MT3 一次出译文 → 出稿后处理 → 规则 review（不调模型）。
 - 线上页面：<https://104.223.73.3.sslip.io/>，接口文档：<https://104.223.73.3.sslip.io/docs>，访问要口令（服务器 `.env` 的 `API_KEYS` / `API_KEY`，**仓库是公开的，口令不进库**）。
 - 代码仓库：<https://github.com/BenLeda/leda-translation-tencent-model>，分支 `main`。
-- **当前状态：后端、忠实翻译、运营反馈和沟通翻译接口在线正常；本地完成 WhatsApp API 上下文适配和插件 1.3.2，自动化 `253 passed`，尚未部署到线上或配置 WAHA / Evolution 实例**。TokenHub 已开按量后付费，`hy-mt3-pro` 已恢复；公网 `/health` 显示 `communication_ready=true`。沟通翻译为白灰 Codex 式连续对话抽屉：普通聊天直接回答、不自动收回，点击左侧「收」把手才收起；1.3.2 起语气调整先看上一轮是 AI 回答还是客户话术，改动无效果时明确解释；还差真实模型冒烟与部署后的 WhatsApp API / 插件实机验收；其余待办见第 7 节。
+- **当前状态：后端（`e2ab0b7`）、忠实翻译、运营反馈和沟通翻译接口在线正常；插件 1.3.2 已同步到本地安装目录，自动化 `253 passed`；线上 `/v1/communicate` 真实模型冒烟通过（普通聊天直接回答、上一轮是回答时“语气温柔点”改写回答且不翻译、出稿后语气调整重出定稿与译文），尚未配置 WAHA / Evolution 实例**。TokenHub 已开按量后付费，`hy-mt3-pro` 已恢复；公网 `/health` 显示 `communication_ready=true`。沟通翻译为白灰 Codex 式连续对话抽屉：普通聊天直接回答、不自动收回，点击左侧「收」把手才收起；1.3.2 起语气调整先看上一轮是 AI 回答还是客户话术，改动无效果时明确解释；还差 WhatsApp Web 重载插件后的实机验收与 WhatsApp API 上下文实测；其余待办见第 7 节。
 
 ## 1. 链路与模块
 
@@ -167,7 +167,7 @@ curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?
 4. **口令按人签发 + 额度告警**：按人 Key 已上线（`ben`、`libra`，Key 在服务器 `.env` 和本机忽略目录 `.local/`，不入库）；旧共享 `API_KEY` 仍作 `default`，全量迁移后可删掉。TokenHub 的消费告警/预算仍需去控制台设置。
 5. 润色 agent：不启用、不删除。接口层已摘掉 `tone` / `scene`，prompt 不写语气段；代码与配置留在仓库里，默认关闭。
 6. **部署 WhatsApp API 上下文并做真实单聊验收**：线上 `.env` 配 `WHATSAPP_PROVIDER`、`WHATSAPP_API_URL / KEY / INSTANCE` 和独立的 `WHATSAPP_WEBHOOK_TOKEN`；在 WAHA 配 `message.any` 或 Evolution 配 `messages.upsert` Webhook 指向 `/v1/whatsapp/webhook`。先验证回调只收单聊、重复事件按消息 ID 去重、上下文 30 天后清理，再用真实客户会话验证插件优先走 `/v1/whatsapp/context`、断网时回退 DOM。未配 API 时插件仍按 1.1.1 的 DOM 路径工作。
-7. **沟通翻译 v1.3.2 上线后验收**：本地自动化 `253 passed`，已覆盖 WAHA / Evolution 消息归一化、历史接口鉴权与脱敏、消息 ID 下划线与 participant、媒体 caption、反编造和禁用译法，以及统一沟通接口的 `answer / ready / need_sales_input`、历史与空上下文场景、语气调整区分上一轮、定稿或译文未变化时给出解释。仍在真实 WhatsApp Web 重载插件后复测。上线后必须验证：普通聊天（含“你能看到聊天记录吗”“我在问你”）直接回答、上一轮是回答时说“语气温柔点”改写回答且不翻译成外语、真实单聊从 API 读取 200 条/30k 字上下文、连续追问回答不串单、出稿时中文定稿后术语/实体不丢、信息不足追问、跨轮修改使用上一版、切换聊天清空对话、不自动收回且只由左侧「收」把手收起、差评诊断入库，以及旧的忠实翻译和实发文本抓取不回归。`COMMUNICATION_*` 留空会回退服务器已有 `POLISH_API_URL/KEY`。
+7. **沟通翻译 v1.3.2 上线后验收**：本地自动化 `253 passed`，已覆盖 WAHA / Evolution 消息归一化、历史接口鉴权与脱敏、消息 ID 下划线与 participant、媒体 caption、反编造和禁用译法，以及统一沟通接口的 `answer / ready / need_sales_input`、历史与空上下文场景、语气调整区分上一轮、定稿或译文未变化时给出解释。2026-12-17 线上 `/v1/communicate` 真实模型冒烟已通过：看到聊天记录问题直接回答；上一轮是回答时说“语气温柔点”会改写回答、不翻译成外语；出稿后“语气温柔点”重出中文定稿和外语译文。仍需在真实 WhatsApp Web 重载插件 1.3.2 后复测：普通聊天直接回答、真实单聊从 API 读取 200 条/30k 字上下文、连续追问回答不串单、出稿术语/实体不丢、信息不足追问、跨轮修改使用上一版、切换聊天清空对话、不自动收回且只由左侧「收」把手收起、差评诊断入库，以及旧的忠实翻译和实发文本抓取不回归。`COMMUNICATION_*` 留空会回退服务器已有 `POLISH_API_URL/KEY`。
 
 ## 8. 交接注意
 
