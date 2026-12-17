@@ -16,6 +16,9 @@ MediaTypeCode = Literal["image", "video", "audio", "document"]
 MAX_CONTEXT_MESSAGES = 200
 MAX_CONTEXT_CHARS = 30_000
 MAX_CONTEXT_MESSAGE_CHARS = 10_000
+MAX_ASSISTANT_HISTORY_MESSAGES = 8
+MAX_ASSISTANT_HISTORY_CHARS = 12_000
+MAX_ASSISTANT_TURN_CHARS = 2_000
 
 
 class TranslateRequest(BaseModel):
@@ -128,6 +131,53 @@ class CommunicateResponse(BaseModel):
     review: dict | None = None
 
 
+class AssistantTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=MAX_ASSISTANT_TURN_CHARS)
+
+    @field_validator("content")
+    @classmethod
+    def content_must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("assistant history content must not be blank")
+        return value
+
+
+class AssistantRequest(BaseModel):
+    """A question to the internal AI assistant, separate from translation."""
+
+    message: str = Field(min_length=1, max_length=4000)
+    conversation_context: list[ConversationMessage] = Field(
+        default_factory=list, max_length=MAX_CONTEXT_MESSAGES
+    )
+    history: list[AssistantTurn] = Field(
+        default_factory=list, max_length=MAX_ASSISTANT_HISTORY_MESSAGES
+    )
+    context_note: str = Field(default="", max_length=300)
+
+    @field_validator("message")
+    @classmethod
+    def message_must_not_be_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("assistant message must not be blank")
+        return value
+
+    @model_validator(mode="after")
+    def context_within_budget(self):
+        _validate_context_budget(self.conversation_context)
+        if sum(len(turn.content) for turn in self.history) > MAX_ASSISTANT_HISTORY_CHARS:
+            raise ValueError(
+                f"assistant history exceeds {MAX_ASSISTANT_HISTORY_CHARS} characters"
+            )
+        return self
+
+
+class AssistantResponse(BaseModel):
+    reply: str = Field(min_length=1, max_length=12_000)
+
+
 class WhatsAppContextResponse(BaseModel):
     source: Literal["provider", "store"]
     provider: str = ""
@@ -148,6 +198,8 @@ class HealthResponse(BaseModel):
     review_enabled: bool = True
     communication_provider_ready: bool = False
     communication_ready: bool = False
+    assistant_provider_ready: bool = False
+    assistant_ready: bool = False
     whatsapp_context_ready: bool = False
     whatsapp_history_provider: str = ""
 

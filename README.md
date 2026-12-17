@@ -4,6 +4,8 @@
 
 2026-12-16 新增的「沟通翻译」只在翻译前多一次通用模型调用：把销售要点和当前 WhatsApp 对话整理成中文定稿，再走下面同一条 Hy-MT3 术语硬锁链路；原有「忠实翻译」不经过整理模型。
 
+沟通翻译内部另有一个「问 AI」子工具，用来分析当前聊天、回答问题或给回复建议；它走独立的 `POST /v1/assistant`，不会自动改写客户回复，也不调用 Hy-MT3 翻译链路。
+
 | | 阿里线（参照） | 腾讯线（生产） |
 | --- | --- | --- |
 | 步骤 | 机翻 → 占位符还原 → 评审 | 一次出译文 → 占位符还原 → 评审 |
@@ -78,8 +80,9 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 - `POST /v1/quick`：页面用，只跑生产链路，返回译文、耗时、花费、命中术语和 review
 - `POST /v1/compare`：`{text, source_language, target_language}`，返回两条链路各自的译文、耗时、花费、review 结果、失败原因
 - `POST /v1/communicate`：沟通翻译入口，先整理中文定稿再翻译；详见下面「沟通翻译」一节
+- `POST /v1/assistant`：沟通翻译内「问 AI」子工具，只讨论/回答/给建议，不自动改写成客户回复，不写翻译日志
 
-三个接口里除语种清单外都要带 `X-API-Key`，没配 `API_KEYS` / `API_KEY` 时服务端会放行（只适合本机调试）。频控还在：每 IP 每小时 60 次、单条 1500 字。线上入口请用前述 HTTPS 地址，HTTP 只留给旧链接。
+除语种清单外都要带 `X-API-Key`，没配 `API_KEYS` / `API_KEY` 时服务端会放行（只适合本机调试）。页面试用接口 `/v1/quick` 另有限制：每 IP 每小时 60 次、单条 1,500 字；其他接口长度上限见请求模型（如 `/v1/communicate` 的 `sales_input` 最多 4,000 字，`/v1/assistant` 的问题最多 4,000 字）。线上入口请用前述 HTTPS 地址，HTTP 只留给旧链接。
 
 ## 运营翻译日志与反馈（2026-12-14）
 
@@ -109,7 +112,20 @@ curl -X POST "https://104.223.73.3.sslip.io/v1/communicate" \
 - 继续修改时带 `previous_canonical_zh` / `previous_translation`，后端返回新的完整中文定稿和重新锁术语后的译文。
 - 上下文最多 200 条、总 30,000 字、单条 10,000 字。默认整理模型 `azure/gpt-5.6-luna@eastus2`，`COMMUNICATION_*` 凭据留空时回退现有 `POLISH_API_URL/KEY`；不启用润色/语气判断。
 - 普通成功请求不保存完整聊天上下文；只有运营在沟通翻译结果上提交差评时，诊断数据（要点、定稿、上一版和当次上下文）才写入 `feedback_diagnostics`，约保留 30 天。
-- WhatsApp Web 扩展 `1.1.2` 同时保留原「忠实翻译」并加入「沟通翻译」；上下文优先从后端 WhatsApp API 上下文读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
+- WhatsApp Web 扩展 `1.2.0` 只保留「忠实翻译 / 沟通翻译」两个主模式；沟通翻译内再分「生成回复 / 问 AI」。面板默认收在右侧，点击才展开，12 秒无操作自动收回；上下文优先从后端 WhatsApp API 读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
+
+### 沟通翻译内问 AI（`POST /v1/assistant`）
+
+`/v1/assistant` 只回答业务问题或提供建议。除非用户明确要求起草回复，它不会把用户的问题当成客户消息来改写；返回结构只有 `reply`。它可接收当前单聊上下文和最多 8 条历史消息（约 4 轮问答），不调用 Hy-MT，也不写入翻译日志或反馈库。
+
+```bash
+curl -X POST "https://104.223.73.3.sslip.io/v1/assistant" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: <你的 Key>" \
+  -d '{"message":"结合聊天记录，下一步怎么回复？","conversation_context":[{"sender":"customer","text":"Do you have black?"}]}'
+```
+
+单条问题最多 4,000 字，历史最多 8 条、共 12,000 字；当前上下文沿用 200 条、30,000 字限制。`ASSISTANT_*` 未单独配置时回退 `COMMUNICATION_*`，再回退 `POLISH_*`。
 
 ### WhatsApp API 上下文（2026-12-16）
 
@@ -519,6 +535,12 @@ Invoke-RestMethod `
 | `COMMUNICATION_TIMEOUT_SECONDS` | `12` | 沟通整理调用超时秒数 |
 | `COMMUNICATION_TEMPERATURE` | `0.2` | 沟通整理采样温度 |
 | `COMMUNICATION_REASONING_EFFORT` | `none` | 沟通整理推理档位 |
+| `ASSISTANT_API_URL` | 回退 `COMMUNICATION_API_URL` | 沟通模式内「问 AI」的通用模型地址 |
+| `ASSISTANT_API_KEY` | 回退 `COMMUNICATION_API_KEY` | 「问 AI」模型 Key |
+| `ASSISTANT_MODEL` | 回退 `COMMUNICATION_MODEL` | 「问 AI」模型；不负责最终翻译 |
+| `ASSISTANT_TIMEOUT_SECONDS` | 回退 `COMMUNICATION_TIMEOUT_SECONDS` | 「问 AI」超时秒数 |
+| `ASSISTANT_TEMPERATURE` | 回退 `COMMUNICATION_TEMPERATURE` | 「问 AI」采样温度 |
+| `ASSISTANT_REASONING_EFFORT` | 回退 `COMMUNICATION_REASONING_EFFORT` | 「问 AI」推理档位 |
 | `WHATSAPP_PROVIDER` | 空 | 可选 `waha` / `evolution`，仅控制历史消息读取入口 |
 | `WHATSAPP_API_URL` | 空 | WAHA 或 Evolution API 基础地址 |
 | `WHATSAPP_API_KEY` | 空 | WhatsApp API 服务端 Key，只读历史，不写仓库 |

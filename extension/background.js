@@ -168,6 +168,26 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         });
         return;
       }
+      if (message.type === 'assistant') {
+        var assistantRequestId = message.requestId || newRequestId();
+        var assistantResult = await apiPost('/v1/assistant', {
+          message: message.message,
+          conversation_context: message.conversation_context || [],
+          history: message.history || [],
+          context_note: message.context_note || ''
+        }, assistantRequestId);
+        if (!assistantResult.ok) {
+          sendResponse(assistantResult);
+          return;
+        }
+        sendResponse({
+          ok: true,
+          status: assistantResult.status,
+          requestId: assistantRequestId,
+          data: assistantResult.payload || {}
+        });
+        return;
+      }
       if (message.type === 'whatsappContext') {
         var contextResult = await apiGet(
           '/v1/whatsapp/context',

@@ -12,6 +12,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 
 from app.aliyun_mt import AliyunMTProvider
+from app.assistant_agent import AssistantAgent
+from app.assistant_service import AssistantService
 from app.communication_agent import CommunicationAgent
 from app.communication_service import CommunicationService
 from app.compare_service import CompareService
@@ -30,6 +32,8 @@ from app.polish_agent import PolishAgent
 from app.protected_entities import load_protected_names
 from app.review_agent import ReviewAgent
 from app.schemas import (
+    AssistantRequest,
+    AssistantResponse,
     CommunicateRequest,
     CommunicateResponse,
     CompareRequest,
@@ -94,6 +98,20 @@ communication_agent = CommunicationAgent(
     temperature=settings.communication_temperature,
 )
 communication_service = CommunicationService(communication_agent, translation_service)
+assistant_agent = AssistantAgent(
+    OpenAICompatibleChatClient(
+        api_url=settings.assistant_api_url,
+        api_key=settings.assistant_api_key,
+        model=settings.assistant_model,
+        timeout_seconds=settings.assistant_timeout_seconds,
+        temperature=settings.assistant_temperature,
+        error_prefix="assistant",
+        reasoning_effort=settings.assistant_reasoning_effort,
+    ),
+    timeout_seconds=settings.assistant_timeout_seconds,
+    temperature=settings.assistant_temperature,
+)
+assistant_service = AssistantService(assistant_agent)
 feedback_store = FeedbackStore(settings.feedback_db_path)
 whatsapp_context_store = WhatsAppContextStore(
     settings.whatsapp_context_db_path,
@@ -309,6 +327,8 @@ async def health() -> HealthResponse:
         review_enabled=translation_service.review_enabled,
         communication_provider_ready=communication_service.ready,
         communication_ready=communication_service.ready and translation_ready,
+        assistant_provider_ready=assistant_agent.ready,
+        assistant_ready=assistant_service.ready,
         whatsapp_context_ready=bool(whatsapp_context_service.history_client),
         whatsapp_history_provider=settings.whatsapp_provider,
     )
@@ -431,6 +451,20 @@ async def communicate(
         needs_human=outcome.needs_human,
         review=outcome.review,
     )
+
+
+@app.post(
+    "/v1/assistant",
+    response_model=AssistantResponse,
+    dependencies=[Depends(require_api_key)],
+)
+async def assistant(payload: AssistantRequest) -> AssistantResponse:
+    """回答业务人员关于当前聊天的问题；不自动改写，也不调用翻译链路。
+
+    对话内容与上下文只用于本次模型请求，不写入反馈库或翻译日志。
+    """
+    reply = await assistant_service.reply(payload)
+    return AssistantResponse(reply=reply)
 
 
 @app.get("/", include_in_schema=False)

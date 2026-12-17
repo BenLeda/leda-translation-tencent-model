@@ -165,6 +165,33 @@ class Settings:
     communication_reasoning_effort: str = os.getenv(
         "COMMUNICATION_REASONING_EFFORT", "none"
     ).strip()
+    # 插件沟通模式内的“问 AI”独立于翻译：可单独指向豆包/Codex 等模型网关；
+    # 未单独配置时沿用沟通整理模型，不调用 Hy-MT 翻译。
+    assistant_api_url: str = (
+        os.getenv("ASSISTANT_API_URL", "").strip()
+        or os.getenv("COMMUNICATION_API_URL", "").strip()
+        or os.getenv("POLISH_API_URL", "").strip()
+    )
+    assistant_api_key: str = (
+        os.getenv("ASSISTANT_API_KEY", "").strip()
+        or os.getenv("COMMUNICATION_API_KEY", "").strip()
+        or os.getenv("POLISH_API_KEY", "").strip()
+    )
+    assistant_model: str = (
+        os.getenv("ASSISTANT_MODEL", "").strip()
+        or os.getenv("COMMUNICATION_MODEL", "azure/gpt-5.6-luna@eastus2").strip()
+    )
+    assistant_timeout_seconds: float = _as_float(
+        "ASSISTANT_TIMEOUT_SECONDS", communication_timeout_seconds
+    )
+    assistant_temperature: float | None = (
+        _as_optional_float("ASSISTANT_TEMPERATURE")
+        if os.getenv("ASSISTANT_TEMPERATURE", "").strip()
+        else communication_temperature
+    )
+    assistant_reasoning_effort: str = os.getenv(
+        "ASSISTANT_REASONING_EFFORT", communication_reasoning_effort
+    ).strip()
     # 短句润色和机翻几乎一样，跳过它省一次调用。
     polish_min_chars: int = _as_int("POLISH_MIN_CHARS", 0)
     # 客服话术重复率高，同样的输入直接复用上次结果。

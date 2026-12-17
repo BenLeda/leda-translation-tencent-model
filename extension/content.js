@@ -36,64 +36,111 @@
   var CONTEXT_SCROLL_ROUNDS = 10;
   var CONTEXT_SCROLL_DELAY_MS = 220;
   var COMMUNICATE_INPUT_MAX_CHARS = 4000;
+  var ASSISTANT_INPUT_MAX_CHARS = 4000;
+  var ASSISTANT_HISTORY_MAX_MESSAGES = 8;
+  var ASSISTANT_HISTORY_MAX_CHARS = 12000;
+  var ASSISTANT_TURN_MAX_CHARS = 2000;
+  var ASSISTANT_DISPLAY_MAX_MESSAGES = 20;
+  var PANEL_IDLE_COLLAPSE_MS = 12000;
 
   function buildHtml() {
     return [
       '<style>',
-      '.wt-fab{position:fixed;right:18px;bottom:96px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:0;background:#1f6feb;color:#fff;font:700 17px/1 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(16,24,40,.28);display:flex;align-items:center;justify-content:center;padding:0}',
-      '.wt-fab:hover{background:#175cd3}',
-      '.wt-panel{position:fixed;right:18px;bottom:152px;z-index:2147483001;width:min(390px,calc(100vw - 32px));max-height:min(78vh,780px);overflow:auto;background:#fff;color:#101828;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 12px 40px rgba(16,24,40,.22);font:14px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:14px;box-sizing:border-box}',
+      '.wt-fab{position:fixed;right:0;top:42%;transform:translateY(-50%);z-index:2147483000;width:36px;height:96px;border:0;border-radius:12px 0 0 12px;background:#1f6feb;color:#fff;font:700 13px/1.1 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:-3px 4px 14px rgba(16,24,40,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:width .15s ease,background .15s ease}',
+      '.wt-fab:hover{width:40px}',
+      '.wt-fab[data-mode="communicate"]{background:#079455}',
+      '.wt-fab-arrow{font-size:16px;line-height:.7;opacity:.85}',
+      '@keyframes wt-drawer-in{from{opacity:0;transform:translate(14px,-50%)}to{opacity:1;transform:translate(0,-50%)}}',
+      '.wt-panel{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:2147483001;width:min(306px,calc(100vw - 48px));max-height:min(68vh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fff;color:#101828;border:1px solid #e4e7ec;border-top:3px solid #1f6feb;border-radius:12px;box-shadow:0 10px 28px rgba(16,24,40,.18);font:13px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:9px 11px 11px;animation:wt-drawer-in .16s ease-out}',
+      '.wt-panel[data-mode="communicate"]{border-top-color:#079455}',
       '.wt-panel *{box-sizing:border-box}',
-      '.wt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}',
-      '.wt-head strong{font-size:15px}',
+      '.wt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}',
+      '.wt-head strong{font-size:13.5px}',
       '.wt-head-actions{display:flex;gap:4px}',
-      '.wt-icon{border:0;background:none;color:#667085;font-size:17px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}',
+      '.wt-icon{border:0;background:none;color:#667085;font-size:15px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}',
       '.wt-icon:hover{background:#f2f4f7;color:#101828}',
-      '.wt-label{display:block;font-size:12px;color:#667085;margin:10px 0 4px}',
-      '.wt-input,.wt-textarea{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:8px 10px;font:inherit;color:inherit;background:#fff}',
+      '.wt-icon.active{background:#fff7e6;color:#b54708}',
+      '.wt-label{display:block;font-size:11.5px;color:#667085;margin:6px 0 3px}',
+      '.wt-input,.wt-textarea{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:7px 9px;font:inherit;color:inherit;background:#fff}',
       '.wt-textarea{resize:vertical;line-height:1.55}',
       '.wt-textarea:focus,.wt-input:focus{outline:2px solid #cfe0ff;outline-offset:0}',
-      '.wt-small{font-size:13px}',
-      '.wt-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}',
-      '.wt-primary{border:0;border-radius:8px;padding:8px 16px;background:#1f6feb;color:#fff;font:600 14px/1.2 inherit;cursor:pointer}',
+      '.wt-small{font-size:12px}',
+      '.wt-row{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}',
+      '.wt-primary{border:0;border-radius:8px;padding:7px 12px;background:#1f6feb;color:#fff;font:600 13px/1.2 inherit;cursor:pointer}',
       '.wt-primary:hover{background:#175cd3}',
+      '#wt-translate[data-mode="communicate"]{background:#079455}',
+      '#wt-translate[data-mode="communicate"]:hover{background:#067647}',
+      '#wt-translate[data-mode="communicate"][data-subtool="ask"]{background:#6938ef}',
+      '#wt-translate[data-mode="communicate"][data-subtool="ask"]:hover{background:#5925dc}',
       '.wt-primary:disabled{opacity:.55;cursor:default}',
-      '.wt-ghost{border:1px solid #d0d5dd;border-radius:8px;padding:8px 14px;background:#fff;color:#344054;font:inherit;cursor:pointer}',
+      '.wt-ghost{border:1px solid #d0d5dd;border-radius:8px;padding:7px 11px;background:#fff;color:#344054;font:inherit;cursor:pointer}',
       '.wt-ghost:hover{background:#f9fafb}',
       '.wt-good,.wt-bad{border:1px solid #d0d5dd;border-radius:8px;padding:6px 12px;background:#fff;font:inherit;cursor:pointer}',
       '.wt-good:hover{background:#ecfdf3;border-color:#abefc6}',
       '.wt-bad:hover{background:#fef3f2;border-color:#fecdca}',
       '.wt-good:disabled,.wt-bad:disabled{opacity:.5;cursor:default}',
       '.wt-status{font-size:12px;color:#667085}',
-      '.wt-terms{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-size:12px;color:#344054}',
+      '.wt-terms{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;font-size:11.5px;color:#344054}',
       '.wt-term{background:#f2f4f7;border-radius:999px;padding:2px 8px}',
       '.wt-terms-label{align-self:center;color:#667085}',
-      '.wt-review{font-size:12px;margin-top:8px;border-radius:8px;padding:6px 8px}',
+      '.wt-review{font-size:11.5px;margin-top:7px;border-radius:8px;padding:5px 8px}',
       '.wt-review-ok{background:#ecfdf3;color:#067647}',
       '.wt-review-bad{background:#fef3f2;color:#b42318}',
-      '.wt-actions{display:flex;gap:8px;margin-top:10px}',
-      '.wt-feedback{border-top:1px solid #eaecf0;margin-top:12px;padding-top:10px}',
-      '.wt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}',
+      '.wt-actions{display:flex;gap:7px;margin-top:8px}',
+      '.wt-details{border-top:1px solid #eaecf0;margin-top:9px;padding-top:7px}',
+      '.wt-details summary{cursor:pointer;font-size:12px;color:#475467;font-weight:600;list-style:none}',
+      '.wt-details summary::-webkit-details-marker{display:none}',
+      '.wt-details summary:before{content:"＋ ";color:#98a2b3}',
+      '.wt-details[open] summary:before{content:"－ "}',
+      '.wt-details[open] summary{margin-bottom:6px}',
+      '.wt-feedback{margin-top:0;padding-top:0}',
+      '.wt-chips{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}',
       '.wt-chip{border:1px solid #d0d5dd;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#344054}',
       '.wt-chip.active{background:#fef3f2;border-color:#fda29b;color:#b42318}',
-      '.wt-hint{font-size:12px;color:#667085;margin:8px 0}',
-      '.wt-mode-tabs{display:flex;background:#f2f4f7;border-radius:8px;padding:3px;margin-bottom:8px}',
-      '.wt-mode-tab{flex:1;border:0;background:transparent;border-radius:6px;padding:7px 8px;font:600 13px/1.2 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#475467;cursor:pointer}',
-      '.wt-mode-tab.active{background:#fff;color:#101828;box-shadow:0 1px 3px rgba(16,24,40,.12)}',
-      '.wt-canonical{white-space:pre-wrap;word-break:break-word;background:#f9fafb;border:1px solid #e4e7ec;border-radius:8px;padding:8px 10px;color:#344054;font-size:13px;line-height:1.55}',
-      '.wt-questions{background:#fffaeb;border:1px solid #fec84b;border-radius:8px;padding:8px 10px;color:#93370d;font-size:13px;line-height:1.55;margin-top:10px;white-space:pre-wrap}',
-      '.wt-revise{border-top:1px solid #eaecf0;margin-top:12px;padding-top:10px}',
-      '.wt-toast{position:sticky;bottom:0;margin-top:10px;background:#101828;color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;text-align:center}',
+      '.wt-hint{font-size:11.5px;color:#667085;margin:6px 0}',
+      '.wt-mode-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:#f2f4f7;border-radius:10px;padding:3px;margin-bottom:6px}',
+      '.wt-mode-tab{border:0;background:transparent;border-radius:7px;padding:6px 2px;font:600 12px/1.2 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#475467;cursor:pointer}',
+      '.wt-mode-tab:hover{color:#101828}',
+      '#wt-mode-faithful.active{background:#1f6feb;color:#fff}',
+      '#wt-mode-communicate.active{background:#079455;color:#fff}',
+      '.wt-mode-hint{border-radius:8px;padding:5px 8px;margin-bottom:6px;font-size:11.5px;line-height:1.45}',
+      '.wt-mode-hint[data-mode="faithful"]{background:#eff6ff;color:#1849a9}',
+      '.wt-mode-hint[data-mode="communicate"]{background:#ecfdf3;color:#086a3d}',
+      '.wt-mode-hint[data-mode="communicate"][data-subtool="ask"]{background:#f4f1ff;color:#4a24b8}',
+      '.wt-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}',
+      '.wt-subtab{border:1px solid #d0d5dd;background:#fff;border-radius:8px;padding:5px 6px;font:600 11.5px/1.25 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#475467;cursor:pointer}',
+      '.wt-subtab:hover{background:#f9fafb}',
+      '#wt-comm-generate.active{background:#079455;border-color:#079455;color:#fff}',
+      '#wt-comm-ask.active{background:#6938ef;border-color:#6938ef;color:#fff}',
+      '.wt-assistant{border:1px solid #ddd6fe;background:#faf9ff;border-radius:10px;padding:7px;margin:6px 0}',
+      '.wt-ai-badge{display:inline-block;border-radius:999px;background:#ede9fe;color:#4a24b8;padding:1px 6px;font-weight:600}',
+      '.wt-chat-meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0 5px;font-size:11px;color:#667085}',
+      '.wt-chat-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}',
+      '.wt-chat-clear{border:0;background:none;padding:0;color:#175cd3;cursor:pointer;font:inherit}',
+      '.wt-chat-clear:hover{text-decoration:underline}',
+      '.wt-chat-log{min-height:48px;max-height:170px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fff;border:1px solid #e4e7ec;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px}',
+      '.wt-chat-empty{font-size:11.5px;color:#98a2b3;text-align:center;padding:12px 4px}',
+      '.wt-chat-msg{max-width:95%;padding:6px 8px;border-radius:10px;font-size:12.5px;line-height:1.48;word-break:break-word}',
+      '.wt-chat-user{align-self:flex-end;background:#eaf2ff;color:#123b7a;border-bottom-right-radius:3px;white-space:pre-wrap}',
+      '.wt-chat-ai{align-self:flex-start;background:#fff;color:#344054;border:1px solid #e4e7ec;border-bottom-left-radius:3px}',
+      '.wt-chat-meta{font-size:10.5px;color:#98a2b3;margin-bottom:2px;display:flex;justify-content:space-between;align-items:center;gap:8px}',
+      '.wt-chat-text{white-space:pre-wrap}',
+      '.wt-chat-copy{border:0;background:none;color:#175cd3;cursor:pointer;padding:0;font:inherit}',
+      '.wt-canonical{white-space:pre-wrap;word-break:break-word;background:#f9fafb;border:1px solid #e4e7ec;border-radius:8px;padding:7px 9px;color:#344054;font-size:12.5px;line-height:1.5}',
+      '.wt-questions{background:#fffaeb;border:1px solid #fec84b;border-radius:8px;padding:7px 9px;color:#93370d;font-size:12.5px;line-height:1.5;margin-top:8px;white-space:pre-wrap}',
+      '.wt-revise{border-top:1px solid #eaecf0;margin-top:10px;padding-top:8px}',
+      '.wt-toast{position:sticky;bottom:0;margin-top:8px;background:#101828;color:#fff;border-radius:8px;padding:7px 9px;font-size:12px;text-align:center}',
       '.wt-toast-error{background:#b42318}',
       '[hidden]{display:none !important}',
       '</style>',
-      '<button class="wt-fab" id="wt-fab" title="假发客服翻译">译</button>',
+      '<button class="wt-fab" id="wt-fab" data-mode="faithful" title="展开假发客服翻译（默认收在右侧，不挡聊天）" aria-label="展开假发客服翻译" aria-expanded="false"><span>译</span><span class="wt-fab-arrow">‹</span></button>',
       '<section class="wt-panel" id="wt-panel" hidden>',
       '  <header class="wt-head">',
       '    <strong>假发客服翻译</strong>',
       '    <span class="wt-head-actions">',
-      '      <button class="wt-icon" id="wt-settings-btn" title="设置">⚙</button>',
-      '      <button class="wt-icon" id="wt-close-btn" title="收起">×</button>',
+      '      <button class="wt-icon" id="wt-pin-btn" type="button" title="固定展开，不自动收边" aria-pressed="false">📌</button>',
+      '      <button class="wt-icon" id="wt-settings-btn" type="button" title="设置">⚙</button>',
+      '      <button class="wt-icon" id="wt-close-btn" type="button" title="收起到右侧">›</button>',
       '    </span>',
       '  </header>',
       '  <div id="wt-settings" hidden>',
@@ -109,10 +156,26 @@
       '      <button type="button" class="wt-mode-tab active" id="wt-mode-faithful" data-mode="faithful">忠实翻译</button>',
       '      <button type="button" class="wt-mode-tab" id="wt-mode-communicate" data-mode="communicate">沟通翻译</button>',
       '    </div>',
+      '    <div class="wt-mode-hint" id="wt-mode-hint" data-mode="faithful"></div>',
+      '    <div class="wt-subtabs" id="wt-comm-subtabs" hidden>',
+      '      <button type="button" class="wt-subtab active" id="wt-comm-generate" data-subtool="generate">生成回复</button>',
+      '      <button type="button" class="wt-subtab" id="wt-comm-ask" data-subtool="ask">问 AI</button>',
+      '    </div>',
+      '    <div class="wt-assistant" id="wt-assistant-wrap" hidden>',
+      '      <div class="wt-chat-meta-row">',
+      '        <span><span class="wt-ai-badge">AI 回答记录</span></span>',
+      '        <span class="wt-chat-tools">',
+      '          <span class="wt-status" id="wt-chat-status"></span>',
+      '          <button type="button" class="wt-chat-clear" id="wt-chat-clear">清空</button>',
+      '        </span>',
+      '      </div>',
+      '      <div class="wt-chat-log" id="wt-chat-log"></div>',
+      '    </div>',
       '    <label class="wt-label" id="wt-dir-label" for="wt-direction">方向</label>',
       '    <select class="wt-input" id="wt-direction"></select>',
       '    <label class="wt-label" id="wt-comm-target-label" for="wt-comm-target" hidden>目标语言</label>',
       '    <select class="wt-input" id="wt-comm-target" hidden></select>',
+      '    <label class="wt-label" id="wt-input-label" for="wt-input">输入内容</label>',
       '    <textarea class="wt-textarea" id="wt-input" rows="3" placeholder="输入要发送的中文…"></textarea>',
       '    <div class="wt-row">',
       '      <button class="wt-primary" id="wt-translate">翻译</button>',
@@ -132,14 +195,16 @@
       '        <button class="wt-primary" id="wt-insert">插入输入框</button>',
       '        <button class="wt-ghost" id="wt-copy">复制</button>',
       '      </div>',
-      '      <div class="wt-revise" id="wt-revise-wrap" hidden>',
-      '        <label class="wt-label" for="wt-revise-input">继续修改</label>',
+      '      <details class="wt-details" id="wt-revise-wrap" hidden>',
+      '        <summary>继续修改</summary>',
       '        <textarea class="wt-textarea wt-small" id="wt-revise-input" rows="2" placeholder="例如：删掉第二句、别承诺周四、语气缓和一点"></textarea>',
       '        <div class="wt-row">',
       '          <button class="wt-primary" id="wt-revise">按这个改</button>',
       '        </div>',
-      '      </div>',
-      '      <div class="wt-feedback">',
+      '      </details>',
+      '      <details class="wt-details" id="wt-feedback-wrap" hidden>',
+      '        <summary>反馈这篇译文</summary>',
+      '        <div class="wt-feedback">',
       '        <div class="wt-row">',
       '          <button class="wt-good" id="wt-good">👍 可以发</button>',
       '          <button class="wt-bad" id="wt-bad">👎 有问题</button>',
@@ -151,7 +216,8 @@
       '          <input class="wt-input wt-small" id="wt-comment" type="text" placeholder="补充说明（可选）">',
       '          <button class="wt-primary" id="wt-submit-feedback" style="margin-top:8px">提交反馈</button>',
       '        </div>',
-      '      </div>',
+      '        </div>',
+      '      </details>',
       '    </div>',
       '  </div>',
       '  <div class="wt-toast" id="wt-toast" hidden></div>',
@@ -200,10 +266,14 @@
 
   var current = null;
   var currentMode = 'faithful';
+  var communicateSubtool = 'generate';
   var communicationState = null;
+  var assistantMessages = [];
   var lastSettings = { apiKey: '', baseUrl: '' };
   var toastTimer = null;
   var translating = false;
+  var panelIdleTimer = null;
+  var panelPinned = false;
 
   function askBackground(payload) {
     return new Promise(function (resolve) {
@@ -230,9 +300,55 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, isError ? 3500 : 1800);
   }
 
+  function stopPanelIdleTimer() {
+    if (panelIdleTimer) {
+      clearTimeout(panelIdleTimer);
+      panelIdleTimer = null;
+    }
+  }
+
+  function resetPanelIdleTimer() {
+    stopPanelIdleTimer();
+    if (panelPinned || $('wt-panel').hidden || translating) return;
+    if (!$('wt-settings').hidden) return;
+    panelIdleTimer = setTimeout(function () {
+      panelIdleTimer = null;
+      if (!$('wt-panel').hidden && !translating) closePanel();
+    }, PANEL_IDLE_COLLAPSE_MS);
+  }
+
+  function openPanel() {
+    $('wt-panel').hidden = false;
+    $('wt-fab').hidden = true;
+    $('wt-fab').setAttribute('aria-expanded', 'true');
+    loadSettings();
+    resetPanelIdleTimer();
+  }
+
+  function closePanel() {
+    stopPanelIdleTimer();
+    $('wt-panel').hidden = true;
+    $('wt-fab').hidden = false;
+    $('wt-fab').setAttribute('aria-expanded', 'false');
+  }
+
+  function setPanelPinned(pinned) {
+    panelPinned = !!pinned;
+    var button = $('wt-pin-btn');
+    button.classList.toggle('active', panelPinned);
+    button.setAttribute('aria-pressed', panelPinned ? 'true' : 'false');
+    button.title = panelPinned
+      ? '已固定展开（点击恢复自动收边）'
+      : '固定展开，不自动收边';
+    if (panelPinned) stopPanelIdleTimer();
+    else resetPanelIdleTimer();
+  }
+
   function setSettingsVisible(show) {
     $('wt-settings').hidden = !show;
     $('wt-main').hidden = show;
+    if (show) stopPanelIdleTimer();
+    else resetPanelIdleTimer();
     if (show) {
       $('wt-key').value = lastSettings.apiKey || '';
       $('wt-base').value = lastSettings.baseUrl || '';
@@ -315,7 +431,10 @@
     $('wt-canonical').textContent = '';
     $('wt-canonical-wrap').hidden = true;
     $('wt-revise-wrap').hidden = true;
+    $('wt-revise-wrap').open = false;
     $('wt-revise-input').value = '';
+    $('wt-feedback-wrap').hidden = true;
+    $('wt-feedback-wrap').open = false;
     $('wt-terms').textContent = '';
     $('wt-review').textContent = '';
     $('wt-review').className = 'wt-review';
@@ -327,24 +446,56 @@
     translating = busy;
     $('wt-translate').disabled = busy;
     $('wt-revise').disabled = busy;
+    $('wt-input').disabled = busy;
+    $('wt-chat-clear').disabled = busy;
     $('wt-status').textContent = busy ? (statusText || '') : '';
+    if (busy) stopPanelIdleTimer();
+    else resetPanelIdleTimer();
   }
 
   function renderModeUI() {
+    var faithful = currentMode === 'faithful';
     var communicate = currentMode === 'communicate';
-    $('wt-mode-faithful').classList.toggle('active', !communicate);
+    var asking = communicate && communicateSubtool === 'ask';
+    var generating = communicate && communicateSubtool === 'generate';
+    var hint = asking
+      ? '问 AI：只分析聊天、回答问题或给建议，不设目标语言，也不生成客户回复。'
+      : (communicate
+        ? '沟通翻译：结合当前聊天生成回复；也可切到“问 AI”先讨论。'
+        : '忠实翻译：只翻译原文，不补上下文、不改写话术。');
+    $('wt-mode-faithful').classList.toggle('active', faithful);
     $('wt-mode-communicate').classList.toggle('active', communicate);
-    $('wt-dir-label').hidden = communicate;
-    $('wt-direction').hidden = communicate;
-    $('wt-comm-target-label').hidden = !communicate;
-    $('wt-comm-target').hidden = !communicate;
-    $('wt-input').placeholder = communicate
-      ? '输入这次想跟客户说的要点，或修改要求…'
-      : '输入要发送的中文…';
-    $('wt-translate').textContent = communicate ? '沟通翻译' : '翻译';
+    $('wt-fab').dataset.mode = currentMode;
+    $('wt-panel').dataset.mode = currentMode;
+    $('wt-mode-hint').dataset.mode = currentMode;
+    $('wt-mode-hint').dataset.subtool = asking ? 'ask' : '';
+    $('wt-mode-hint').textContent = hint;
+    $('wt-comm-subtabs').hidden = !communicate;
+    $('wt-comm-generate').classList.toggle('active', generating);
+    $('wt-comm-ask').classList.toggle('active', asking);
+    $('wt-assistant-wrap').hidden = !asking;
+    $('wt-dir-label').hidden = !faithful;
+    $('wt-direction').hidden = !faithful;
+    $('wt-comm-target-label').hidden = !generating;
+    $('wt-comm-target').hidden = !generating;
+    $('wt-input-label').textContent = asking
+      ? '你的问题'
+      : (communicate ? '销售要点 / 修改要求' : '要发送的中文');
+    $('wt-input').placeholder = asking
+      ? '例如：结合聊天记录，下一步怎么回复？'
+      : (communicate
+        ? '输入这次想跟客户说的要点，或修改要求…'
+        : '输入要发送的中文…');
+    $('wt-translate').textContent = asking
+      ? '发送问题'
+      : (communicate ? '生成沟通译文' : '翻译');
+    $('wt-translate').dataset.mode = currentMode;
+    $('wt-translate').dataset.subtool = asking ? 'ask' : '';
     $('wt-output-label').textContent = communicate
       ? '外语结果（可以直接改）'
       : '译文（可以直接改）';
+    if (asking) $('wt-output-wrap').hidden = true;
+    else if (current) $('wt-output-wrap').hidden = false;
   }
 
   function setMode(mode) {
@@ -355,9 +506,27 @@
     }
     if (currentMode === mode) return;
     currentMode = mode;
+    if (mode === 'communicate') communicateSubtool = 'generate';
     clearGeneratedResult();
     $('wt-input').value = '';
+    $('wt-questions').hidden = true;
     renderModeUI();
+    resetPanelIdleTimer();
+  }
+
+
+  function setCommunicateSubtool(subtool) {
+    if (subtool !== 'generate' && subtool !== 'ask') return;
+    if (currentMode !== 'communicate' || communicateSubtool === subtool) return;
+    if (translating) {
+      toast('正在处理，稍等一下再切换', true);
+      return;
+    }
+    communicateSubtool = subtool;
+    $('wt-input').value = '';
+    clearQuestions();
+    renderModeUI();
+    resetPanelIdleTimer();
   }
 
   function prePlainText(el) {
@@ -981,6 +1150,9 @@
     $('wt-output').value = data.translation;
     $('wt-output-wrap').hidden = false;
     $('wt-revise-wrap').hidden = false;
+    $('wt-revise-wrap').open = false;
+    $('wt-feedback-wrap').hidden = false;
+    $('wt-feedback-wrap').open = false;
     $('wt-revise-input').value = '';
     renderTerms(data.glossary_terms);
     renderReview(data);
@@ -1092,14 +1264,13 @@
     }
   }
 
-  $('wt-fab').addEventListener('click', function () {
-    var panel = $('wt-panel');
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) loadSettings();
-  });
+  $('wt-fab').addEventListener('click', openPanel);
 
-  $('wt-close-btn').addEventListener('click', function () {
-    $('wt-panel').hidden = true;
+  $('wt-close-btn').addEventListener('click', closePanel);
+
+  $('wt-pin-btn').addEventListener('click', function () {
+    setPanelPinned(!panelPinned);
+    if (!panelPinned) resetPanelIdleTimer();
   });
 
   $('wt-settings-btn').addEventListener('click', function () {
@@ -1121,6 +1292,16 @@
       setSettingsVisible(false);
     });
   });
+
+  ['pointermove', 'pointerdown', 'keydown', 'input', 'change', 'focusin', 'scroll'].forEach(function (type) {
+    $('wt-panel').addEventListener(type, resetPanelIdleTimer, true);
+  });
+
+  document.addEventListener('pointerdown', function (event) {
+    if ($('wt-panel').hidden) return;
+    if (event.composedPath && event.composedPath().indexOf(host) >= 0) return;
+    closePanel();
+  }, true);
 
   function resetFeedbackUI() {
     $('wt-bad-box').hidden = true;
@@ -1193,6 +1374,9 @@
       $('wt-canonical').textContent = '';
       $('wt-canonical-wrap').hidden = true;
       $('wt-revise-wrap').hidden = true;
+      $('wt-revise-wrap').open = false;
+      $('wt-feedback-wrap').hidden = false;
+      $('wt-feedback-wrap').open = false;
       $('wt-revise-input').value = '';
       current = {
         requestId: res.requestId || '',
@@ -1210,8 +1394,144 @@
     });
   }
 
+  function assistantHistoryPayload() {
+    var payload = [];
+    var totalChars = 0;
+    for (var i = assistantMessages.length - 1; i >= 0; i--) {
+      if (payload.length >= ASSISTANT_HISTORY_MAX_MESSAGES) break;
+      var item = assistantMessages[i];
+      var content = String(item.content || '').slice(0, ASSISTANT_TURN_MAX_CHARS);
+      if (!content) continue;
+      if (totalChars + content.length > ASSISTANT_HISTORY_MAX_CHARS) break;
+      payload.unshift({ role: item.role, content: content });
+      totalChars += content.length;
+    }
+    return payload;
+  }
+
+  function renderAssistantChat() {
+    var log = $('wt-chat-log');
+    log.textContent = '';
+    if (!assistantMessages.length) {
+      var empty = document.createElement('div');
+      empty.className = 'wt-chat-empty';
+      empty.textContent = '还没有对话。问一个问题，回答会显示在这里。';
+      log.appendChild(empty);
+      return;
+    }
+    assistantMessages.forEach(function (item) {
+      var bubble = document.createElement('div');
+      bubble.className = 'wt-chat-msg ' +
+        (item.role === 'user' ? 'wt-chat-user' : 'wt-chat-ai');
+      var meta = document.createElement('div');
+      meta.className = 'wt-chat-meta';
+      var label = document.createElement('span');
+      if (item.role === 'user') {
+        label.textContent = '你';
+      } else {
+        label.textContent = item.contextCount
+          ? 'AI · 当前聊天 ' + item.contextCount + ' 条'
+          : 'AI · 未读取当前聊天';
+      }
+      meta.appendChild(label);
+      if (item.role === 'assistant') {
+        var copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'wt-chat-copy';
+        copy.textContent = '复制';
+        copy.addEventListener('click', function () {
+          copyText(item.content);
+          toast('已复制');
+        });
+        meta.appendChild(copy);
+      }
+      bubble.appendChild(meta);
+      var body = document.createElement('div');
+      body.textContent = item.content;
+      bubble.appendChild(body);
+      log.appendChild(bubble);
+    });
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function clearAssistantChat() {
+    assistantMessages = [];
+    $('wt-chat-status').textContent = '';
+    renderAssistantChat();
+  }
+
+  async function doAssistant() {
+    if (translating) return;
+    if (currentMode !== 'communicate' || communicateSubtool !== 'ask') return;
+    var message = $('wt-input').value.trim();
+    if (!message) {
+      toast('先输入想问 AI 的话', true);
+      return;
+    }
+    if (message.length > ASSISTANT_INPUT_MAX_CHARS) {
+      toast('问题太长了，请压到 4000 字以内', true);
+      return;
+    }
+    var history = assistantHistoryPayload();
+    var fingerprint = currentChatIdentity();
+    var conversation = [];
+    var contextNote = '';
+    setBusy(true, '正在读取当前聊天…');
+    try {
+      try {
+        var snapshot = await readCurrentConversationContext();
+        conversation = snapshot.messages || [];
+        fingerprint = snapshot.fingerprint || fingerprint;
+      } catch (error) {
+        contextNote = String((error && error.message) || '当前对话无法读取').slice(0, 300);
+      }
+      if (currentMode !== 'communicate' || communicateSubtool !== 'ask') return;
+      setBusy(true, 'AI 正在思考…');
+      var res = await askBackground({
+        type: 'assistant',
+        message: message,
+        conversation_context: conversation,
+        history: history,
+        context_note: contextNote
+      });
+      if (!res || !res.ok) {
+        showAuthOrError(res, '问 AI 失败');
+        return;
+      }
+      if (fingerprint && currentChatIdentity() !== fingerprint) {
+        toast('对话过程中切换了聊天，回答已丢弃', true);
+        return;
+      }
+      var reply = res.data && res.data.reply ? String(res.data.reply).trim() : '';
+      if (!reply) {
+        toast('AI 没有返回内容', true);
+        return;
+      }
+      assistantMessages.push({ role: 'user', content: message });
+      assistantMessages.push({
+        role: 'assistant',
+        content: reply,
+        contextCount: conversation.length
+      });
+      if (assistantMessages.length > ASSISTANT_DISPLAY_MAX_MESSAGES) {
+        assistantMessages = assistantMessages.slice(-ASSISTANT_DISPLAY_MAX_MESSAGES);
+      }
+      $('wt-input').value = '';
+      renderAssistantChat();
+      $('wt-chat-status').textContent = conversation.length
+        ? '已读取当前聊天 ' + conversation.length + ' 条'
+        : '未读取到当前聊天';
+    } catch (error) {
+      toast((error && error.message) || '问 AI 失败', true);
+    } finally {
+      if (translating) setBusy(false, '');
+    }
+  }
+
   function doPrimaryAction() {
-    if (currentMode === 'communicate') {
+    if (currentMode === 'communicate' && communicateSubtool === 'ask') {
+      doAssistant();
+    } else if (currentMode === 'communicate') {
       doCommunicate();
     } else {
       doTranslate();
@@ -1220,6 +1540,13 @@
 
   $('wt-mode-faithful').addEventListener('click', function () { setMode('faithful'); });
   $('wt-mode-communicate').addEventListener('click', function () { setMode('communicate'); });
+  $('wt-comm-generate').addEventListener('click', function () { setCommunicateSubtool('generate'); });
+  $('wt-comm-ask').addEventListener('click', function () { setCommunicateSubtool('ask'); });
+  $('wt-chat-clear').addEventListener('click', function () {
+    if (translating) return;
+    clearAssistantChat();
+    toast('已清空问 AI 记录');
+  });
   $('wt-translate').addEventListener('click', doPrimaryAction);
   $('wt-input').addEventListener('keydown', function (event) {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') doPrimaryAction();
@@ -1533,14 +1860,18 @@
     pendingSent = pendingSent.filter(function (item) {
       return item.chatFingerprint === fingerprint;
     });
-    if (currentMode === 'communicate') {
-      clearGeneratedResult();
-      $('wt-input').value = '';
-      toast('已切换聊天，沟通翻译结果已清空');
+    clearGeneratedResult();
+    $('wt-input').value = '';
+    clearAssistantChat();
+    if (!$('wt-panel').hidden) {
+      toast(currentMode === 'communicate'
+        ? '已切换聊天，沟通记录和结果已清空'
+        : '已切换聊天，翻译结果已清空');
     }
   }, 800);
 
   renderModeUI();
+  renderAssistantChat();
 
   // 页面刚加载时聊天区还没渲染，先记下现有消息，再等新的。
   setTimeout(startObserver, 1500);
