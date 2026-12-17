@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "假发客服翻译（WhatsApp Web）",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "在 WhatsApp Web 里提供忠实翻译与结合上下文的沟通翻译，并可先问 AI 讨论，再生成客户回复。",
   "permissions": ["storage"],
   "host_permissions": [
