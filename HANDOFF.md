@@ -7,7 +7,7 @@
 - 这是一条**中文 → 英/西/德**的客服话术翻译链路：术语占位符硬锁 → 腾讯 Hy-MT3 一次出译文 → 出稿后处理 → 规则 review（不调模型）。
 - 线上页面：<https://104.223.73.3.sslip.io/>，接口文档：<https://104.223.73.3.sslip.io/docs>，访问要口令（服务器 `.env` 的 `API_KEYS` / `API_KEY`，**仓库是公开的，口令不进库**）。
 - 代码仓库：<https://github.com/BenLeda/leda-translation-tencent-model>，分支 `main`。
-- **当前状态：忠实翻译与运营反馈链路正常；沟通翻译 1.3.4 已改为自然 AI 对话并在本轮验证后部署。自动化 `272 passed`；沟通输入默认直接自然回答，只有明确出稿/翻译才调用 Hy-MT，客户语言默认自动而非英语。插件恢复用户灰色气泡和 AI 回复气泡，不再显示“额外提示”。TokenHub 已开按量后付费，`hy-mt3-pro` 已恢复；上线后 `/health` 应继续保持 `communication_ready=true`。尚未配置 WAHA / Evolution 实例，还差 WhatsApp Web 重载 1.3.4 后的实机验收；其余待办见第 7 节。
+- **当前状态：忠实翻译与运营反馈链路正常；沟通翻译 1.3.4 已部署到线上。自动化 `272 passed`；沟通输入默认直接自然回答，只有明确出稿/翻译才调用 Hy-MT，客户语言默认自动而非英语。插件恢复用户灰色气泡和 AI 回复气泡，不再显示“额外提示”。TokenHub 已开按量后付费，`hy-mt3-pro` 已恢复；线上 `/health` 已确认 `communication_ready=true`。线上烟测：“你好啊”（带西语客户上下文）返回 `answer`、无译文；“帮我回她，说黑色有现货。”返回 `ready`、`es` 译文并命中 2 个术语。尚未配置 WAHA / Evolution 实例，还差 WhatsApp Web 重载 1.3.4 后的实机验收；其余待办见第 7 节。
 
 ## 1. 链路与模块
 
@@ -143,7 +143,7 @@ $env:PYTHONUTF8=1
 $env:NO_PROXY='127.0.0.1,localhost'   # 不加这条 test_llm_client 会被本机代理搞挂
 
 # 测试
-..\wig-translation-api\.venv\Scripts\python.exe -m pytest -q        # 248 passed
+..\wig-translation-api\.venv\Scripts\python.exe -m pytest -q        # 272 passed
 
 # 查看线上反馈汇总（用 ben 的独立 Key）
 curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?days=7"
@@ -170,7 +170,7 @@ curl -H "X-API-Key: <ben-key>" "https://104.223.73.3.sslip.io/v1/feedback/stats?
 4. **口令按人签发 + 额度告警**：按人 Key 已上线（`ben`、`libra`，Key 在服务器 `.env` 和本机忽略目录 `.local/`，不入库）；旧共享 `API_KEY` 仍作 `default`，全量迁移后可删掉。TokenHub 的消费告警/预算仍需去控制台设置。
 5. 润色 agent：不启用、不删除。接口层已摘掉 `tone` / `scene`，prompt 不写语气段；代码与配置留在仓库里，默认关闭。
 6. **部署 WhatsApp API 上下文并做真实单聊验收**：线上 `.env` 配 `WHATSAPP_PROVIDER`、`WHATSAPP_API_URL / KEY / INSTANCE` 和独立的 `WHATSAPP_WEBHOOK_TOKEN`；在 WAHA 配 `message.any` 或 Evolution 配 `messages.upsert` Webhook 指向 `/v1/whatsapp/webhook`。先验证回调只收单聊、重复事件按消息 ID 去重、上下文 30 天后清理，再用真实客户会话验证插件优先走 `/v1/whatsapp/context`、断网时回退 DOM。未配 API 时插件仍按 1.1.1 的 DOM 路径工作。
-7. **沟通翻译 v1.3.4 上线后验收**：本地自动化 `272 passed`；`communication-regression` 已扩到 18 条（自然问候、历史查询、建议、明确出稿、明确翻译、自动目标语言、改稿、术语、缺信息、投诉、提示注入），本轮不把旧 12 条真实付费报告冒充新版本评测。部署后需先做公开接口烟测（“你好啊”只返回自然中文，不带翻译；“帮我回她黑色有现货”才出草稿并跟随客户西语），再在真实 WhatsApp Web 重载插件 1.3.4 后复测：用户/AI 气泡、普通聊天不自动翻译、客户语言默认自动、明确出稿/改稿、真实单聊上下文、缺信息追问、切换聊天清空、不自动收回且只由左侧「收」把手收起、差评诊断、忠实翻译和实发文本抓取不回归。`COMMUNICATION_*` 留空会回退服务器已有 `POLISH_API_URL/KEY`。
+7. **沟通翻译 v1.3.4 上线后验收**：本地自动化 `272 passed`；`communication-regression` 已扩到 18 条（自然问候、历史查询、建议、明确出稿、明确翻译、自动目标语言、改稿、术语、缺信息、投诉、提示注入），本轮不把旧 12 条真实付费报告冒充新版本评测。线上已完成两条烟测：“你好啊”（带西语客户上下文）只返回自然中文 `answer`，不带译文；“帮我回她，说黑色有现货。”返回 `ready`、西语译文并命中术语。剩余验收是在真实 WhatsApp Web 重载插件 1.3.4 后复测：用户/AI 气泡、普通聊天不自动翻译、客户语言默认自动、明确出稿/改稿、真实单聊上下文、缺信息追问、切换聊天清空、不自动收回且只由左侧「收」把手收起、差评诊断、忠实翻译和实发文本抓取不回归。`COMMUNICATION_*` 留空会回退服务器已有 `POLISH_API_URL/KEY`。
 
 ## 8. 交接注意
 
