@@ -2,9 +2,9 @@
 
 翻译链路只有一条：腾讯混元 Hy-MT3 一次出译文。阿里云机翻留在对照页里当参照，用来回答「换引擎到底有没有变好」。
 
-「沟通翻译」只做客户回复生成：通用模型按当前聊天上下文和可选的「给 AI 的额外提示」生成完整中文定稿，再交给下面同一条 Hy-MT3 术语硬锁链路。原有「忠实翻译」不经过通用模型。
+「沟通翻译」是能读取当前单聊上下文的自然 AI 助手：问候、追问历史、分析客户意思、讨论回复思路都直接用中文回答。只有用户明确要求生成或修改客户回复、或明确要求翻译时，通用模型才产出中文定稿/原句，再交给下面同一条 Hy-MT3 术语硬锁链路。原有「忠实翻译」不经过通用模型。
 
-插件沟通模式只有一个动作「生成回复」：下方输入框是可选的额外提示，留空也能按当前上下文生成；需要补事实或改上一版时，把要求写进同一条提示再生成。后端先把当前上下文里命中的术语按中/英/西/德概念行注入回复模型；信息不足时返回 `need_sales_input` 追问，正常出稿返回 `ready`。`answer` 与 `POST /v1/assistant` 仅保留作旧接入兼容，1.3.3 插件不再把它们当成普通聊天入口。
+插件沟通模式像 ChatGPT / 豆包一样连续聊天：显示用户和 AI 气泡，默认用中文自然回答；客户语言默认「自动」，不再默认英语。明确说“帮我回她……”“生成一句客户回复”或“翻译成西班牙语：……”时，才出现可编辑的外语译文卡片；普通聊天不调用 Hy-MT。后端把当前上下文里命中的术语按中/英/西/德概念行注入模型，只有信息确实不足时才追问。旧请求字段 `sales_input` 与 `POST /v1/assistant` 仍兼容。
 
 | | 阿里线（参照） | 腾讯线（生产） |
 | --- | --- | --- |
@@ -79,10 +79,10 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 - `GET /v1/compare/auth`：只校验口令，不调模型，页面用它做输错提示
 - `POST /v1/quick`：页面用，只跑生产链路，返回译文、耗时、花费、命中术语和 review
 - `POST /v1/compare`：`{text, source_language, target_language}`，返回两条链路各自的译文、耗时、花费、review 结果、失败原因
-- `POST /v1/communicate`：沟通翻译入口，正常返回中文定稿 + 外语译文；信息不足时返回追问；详见下面「沟通翻译」一节
+- `POST /v1/communicate`：沟通翻译入口，默认返回自然中文对话；明确出稿/翻译时返回中文定稿 + 外语译文；详见下面「沟通翻译」一节
 - `POST /v1/assistant`：兼容的独立问答接口，只讨论/回答/给建议，不自动改写成客户回复，不写翻译日志
 
-除语种清单外都要带 `X-API-Key`，没配 `API_KEYS` / `API_KEY` 时服务端会放行（只适合本机调试）。页面试用接口 `/v1/quick` 另有限制：每 IP 每小时 60 次、单条 1,500 字；其他接口长度上限见请求模型（如 `/v1/communicate` 的 `sales_input` 最多 4,000 字，`/v1/assistant` 的问题最多 4,000 字）。线上入口请用前述 HTTPS 地址，HTTP 只留给旧链接。
+除语种清单外都要带 `X-API-Key`，没配 `API_KEYS` / `API_KEY` 时服务端会放行（只适合本机调试）。页面试用接口 `/v1/quick` 另有限制：每 IP 每小时 60 次、单条 1,500 字；其他接口长度上限见请求模型（如 `/v1/communicate` 的 `message` 最多 4,000 字，兼容旧 `sales_input`；`/v1/assistant` 的问题最多 4,000 字）。线上入口请用前述 HTTPS 地址，HTTP 只留给旧链接。
 
 ## 运营翻译日志与反馈（2026-12-14）
 
@@ -99,22 +99,23 @@ cd ~/wig-compare/repo && git pull && bash scripts/restart-compare.sh
 
 ## 沟通翻译（2026-12-17）
 
-面向 WhatsApp Web 的「可选额外提示 → 自动带当前单聊上下文 → 生成中文定稿 → 外语译文」。整理用通用模型，最终翻译仍固定走 `hy-mt3-pro` 的术语占位符硬锁、后处理和规则 review。
+面向 WhatsApp Web 的自然 AI 对话：自动带当前单聊上下文，普通聊天直接回答；只有明确要求出稿或翻译时，才把中文定稿/原句交给 `hy-mt3-pro` 的术语占位符硬锁、后处理和规则 review。
 
 ```bash
 curl -X POST "https://104.223.73.3.sslip.io/v1/communicate" \
   -H "Content-Type: application/json" \
   -H "X-API-Key: <你的 Key>" \
-  -d '{"sales_input":"跟她说黑色有现货","target_language":"en","conversation_context":[{"sender":"customer","text":"Do you have black?","sent_at":"10:01"}]}'
+  -d '{"message":"帮我回她黑色有现货","target_language":"auto","conversation_context":[{"sender":"customer","text":"¿Tienen negro en stock?","sent_at":"10:01"}]}'
 ```
 
-- `status=ready` 是正常结果，返回 `canonical_zh`（中文定稿）、`translation`（外语结果）和术语/review 信息；`status=need_sales_input` 时 `questions` 给最多 3 个需要销售补充的问题，不调用 Hy 翻译；`status=answer` 仅保留给旧的自由问答接入，不用于 1.3.3 插件的生成回复流程。
-- 后端会从 `sales_input`、最近的当前单聊上下文、历史和上一版中提取最多 24 条相关术语，按 `{zh-CN,en,es,de}` 概念行作为 `glossary_hints` 交给回复模型，让它选对概念；最终术语仍由 Hy-MT 占位符硬锁执行。
-- 连续对话可带 `history`（最多 8 条、共 12,000 字、单条 2,000 字）和 `context_note`（上下文为空或不可用时最多 300 字的说明）；请求仍按当前 `sales_input` 优先。
+- `status=answer` 是普通聊天的正常结果，只返回自然中文 `answer`，不调用 Hy 翻译，也不写翻译日志；`status=ready` 只用于明确出稿或翻译，返回 `canonical_zh`（中文定稿/待译原句）、`translation`（外语结果）和术语/review 信息；`status=need_sales_input` 时 `questions` 给最多 3 个需要销售补充的问题，不调用 Hy 翻译。
+- `target_language` 支持 `auto`（默认）、`en`、`es`、`de`。自动模式优先跟随用户当前明确指定、模型识别到的客户语言或当前客户消息；判断不出来会自然追问，不擅自默认英语。
+- 后端会从 `message`、最近的当前单聊上下文、历史和上一版中提取最多 24 条相关术语，按 `{zh-CN,en,es,de}` 概念行作为 `glossary_hints` 交给沟通模型，让它选对概念；最终术语仍由 Hy-MT 占位符硬锁执行。
+- 连续对话可带 `history`（最多 8 条、共 12,000 字、单条 2,000 字）和 `context_note`（上下文为空或不可用时最多 300 字的说明）；当前 `message` 优先于更早要求。
 - 继续修改时带 `previous_canonical_zh` / `previous_translation`，后端返回新的完整中文定稿和重新锁术语后的译文。
 - 上下文最多 200 条、总 30,000 字、单条 10,000 字。默认整理模型 `azure/gpt-5.6-luna@eastus2`，`COMMUNICATION_*` 凭据留空时回退现有 `POLISH_API_URL/KEY`；不启用润色/语气判断。
 - 普通成功请求不保存完整聊天上下文；只有运营在沟通翻译结果上提交差评时，诊断数据（要点、定稿、上一版和当次上下文）才写入 `feedback_diagnostics`，约保留 30 天。
-- WhatsApp Web 扩展 `1.3.3` 使用白灰配色的右侧抽屉：上方是生成结果，下方是「给 AI 的额外提示（可选）」输入框和唯一的「生成回复」按钮；留空即可直接按当前单聊上下文生成。只保留「忠实翻译 / 沟通翻译」两个主模式，不再把普通聊天和生成回复混在同一个自由输入里。面板默认收在右侧，点击才展开，不会自动收回；点击面板左侧中间的「收」把手才收起。上下文优先从后端 WhatsApp API 读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
+- WhatsApp Web 扩展 `1.3.4` 使用白灰配色的右侧抽屉：沟通翻译恢复为自然 AI 对话，上方保留用户灰色气泡和 AI 回复，下方输入框为「和 AI 聊当前对话…」，客户语言默认「自动」。普通问候、提问、总结历史和要建议只做中文自然回答；只有明确出稿/翻译时才出现可编辑译文卡片。只保留「忠实翻译 / 沟通翻译」两个主模式；面板默认收在右侧，点击才展开，不会自动收回，只能点左侧中间的「收」把手收起。上下文优先从后端 WhatsApp API 读取，未配置或不可用时才回退到消息 DOM。安装和使用见 [`extension/README.md`](extension/README.md)。
 
 ### 兼容接口：独立问 AI（`POST /v1/assistant`）
 

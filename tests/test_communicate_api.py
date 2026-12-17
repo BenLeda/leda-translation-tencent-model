@@ -48,7 +48,7 @@ def _install(monkeypatch, outcome=None, error=None):
 
 def _body(**overrides):
     body = {
-        "sales_input": "跟她说黑色有现货",
+        "message": "跟她说黑色有现货",
         "target_language": "en",
         "conversation_context": [
             {"sender": "customer", "text": "Do you have black?", "sent_at": "10:01"}
@@ -86,7 +86,7 @@ def test_communicate_ready_returns_draft_and_records_translation(monkeypatch, st
     assert body["canonical_zh"] == "有的，黑色有现货。"
     assert body["translation"] == "Yes, it is in stock."
     assert body["glossary_terms"] == [{"source": "现货", "translation": "in stock"}]
-    assert service.calls[0].sales_input == "跟她说黑色有现货"
+    assert service.calls[0].message == "跟她说黑色有现货"
 
     item = store.recent(limit=1)[0]
     assert item["request_id"] == "req-comm-0001"
@@ -200,7 +200,7 @@ def test_communicate_accepts_revision_fields_and_forwards_them(monkeypatch, stor
     )
 
     response = _post(
-        sales_input="把第二句删掉",
+        message="把第二句删掉",
         previous_canonical_zh="好的，第二句。",
         previous_translation="OK, second sentence.",
     )
@@ -248,3 +248,49 @@ def test_communicate_surfaces_not_configured_as_503(monkeypatch, store):
     response = _post()
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "communication_provider_not_configured"
+
+
+def test_communicate_accepts_legacy_sales_input_alias(monkeypatch, store):
+    service = _install(
+        monkeypatch,
+        outcome=CommunicationOutcome(
+            status="answer",
+            answer="你好呀！",
+            target_language="auto",
+        ),
+    )
+    response = client.post(
+        "/v1/communicate",
+        headers={"X-API-Key": "key-ops1"},
+        json={"sales_input": "你好啊", "target_language": "auto"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["answer"] == "你好呀！"
+    assert response.json()["target_language"] == "auto"
+    assert service.calls[0].message == "你好啊"
+    assert store.recent(limit=5) == []
+
+
+def test_communicate_logs_resolved_target_language_for_auto(monkeypatch, store):
+    outcome = CommunicationOutcome(
+        status="ready",
+        canonical_zh="黑色有现货。",
+        translation="Hay negro en stock.",
+        target_language="es",
+    )
+    _install(monkeypatch, outcome=outcome)
+
+    response = _post(target_language="auto")
+
+    assert response.status_code == 200
+    assert response.json()["target_language"] == "es"
+    assert store.recent(limit=1)[0]["target_language"] == "es"
+
+
+def test_openapi_exposes_message_not_sales_input():
+    schema = client.get("/openapi.json").json()
+    communicate_schema = schema["components"]["schemas"]["CommunicateRequest"]
+
+    assert "message" in communicate_schema["properties"]
+    assert "sales_input" not in communicate_schema["properties"]

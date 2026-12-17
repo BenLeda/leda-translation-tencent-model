@@ -1,14 +1,24 @@
-"""沟通翻译编排：先整理中文定稿，再走现有 Hy 翻译链路。"""
+"""沟通模式编排：自然对话，明确出稿/翻译时才走现有 Hy 链路。"""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
 from app.communication_agent import CommunicationAgent
 from app.errors import ProviderError
 from app.glossary_service import GlossaryService
+from app.language_detector import LanguageDetector
 from app.schemas import CommunicateRequest
 from app.translation_service import TranslationService, TranslationServiceError
+
+
+_TARGET_LANGUAGE_PATTERNS = (
+    ("en", re.compile(r"(?:翻译|译|回复|翻|用|改)[^，,。！？；;：:\n]{0,12}(?:英语|英文|english)", re.I)),
+    ("es", re.compile(r"(?:翻译|译|回复|翻|用|改)[^，,。！？；;：:\n]{0,12}(?:西班牙语|西语|español|spanish)", re.I)),
+    ("de", re.compile(r"(?:翻译|译|回复|翻|用|改)[^，,。！？；;：:\n]{0,12}(?:德语|德文|deutsch|german)", re.I)),
+)
+_NEGATED_BEFORE = re.compile(r"(?:不要|别|不用|无需|不是|不想)[^，,。！？；;：:\n]{0,6}$")
 
 
 @dataclass(frozen=True)
@@ -35,10 +45,51 @@ class CommunicationService:
         self.agent = agent
         self.translator = translator
         self.glossary = glossary
+        self.detector = LanguageDetector()
 
     @property
     def ready(self) -> bool:
         return self.agent.ready
+
+    @staticmethod
+    def _join_answer(*parts: str) -> str:
+        return "\n\n".join(part.strip() for part in parts if part and part.strip())
+
+    def _infer_target_language(
+        self,
+        *,
+        requested: str,
+        plan_target: str,
+        message: str,
+        context: list[dict[str, Any]],
+        previous_translation: str,
+    ) -> str:
+        supported = {"en", "es", "de"}
+        if requested in supported:
+            return requested
+        if plan_target in supported:
+            return plan_target
+        explicit_matches: list[tuple[int, str]] = []
+        for language, pattern in _TARGET_LANGUAGE_PATTERNS:
+            for match in pattern.finditer(message):
+                if _NEGATED_BEFORE.search(message[max(0, match.start() - 10) : match.start()]):
+                    continue
+                explicit_matches.append((match.start(), language))
+        if explicit_matches:
+            return max(explicit_matches)[1]
+        candidates = [
+            str(item.get("text") or "")
+            for item in reversed(context)
+            if item.get("sender") == "customer"
+        ]
+        candidates.append(previous_translation)
+        for text in candidates:
+            if not text.strip():
+                continue
+            detected = self.detector.detect(text)
+            if detected.language in supported and detected.confidence >= 0.62:
+                return detected.language
+        return ""
 
     async def communicate(self, payload: CommunicateRequest) -> CommunicationOutcome:
         if not self.ready:
@@ -64,7 +115,7 @@ class CommunicationService:
         glossary_source = "\n".join(
             part
             for part in [
-                payload.sales_input,
+                payload.message,
                 payload.previous_canonical_zh,
                 *[str(item.get("text") or "") for item in context[-40:]],
                 *[str(turn.get("content") or "") for turn in history[-4:]],
@@ -79,7 +130,7 @@ class CommunicationService:
 
         try:
             plan = await self.agent.plan(
-                sales_input=payload.sales_input,
+                message=payload.message,
                 target_language=payload.target_language,
                 conversation_context=context,
                 glossary_hints=glossary_hints,
@@ -106,12 +157,30 @@ class CommunicationService:
                 target_language=payload.target_language,
             )
 
+        target_language = self._infer_target_language(
+            requested=payload.target_language,
+            plan_target=plan.target_language,
+            message=payload.message,
+            context=context,
+            previous_translation=payload.previous_translation,
+        )
+        if not target_language:
+            notice = (
+                "我还判断不出客户使用哪种语言，所以先不擅自翻成英语。"
+                "请在下方选一下客户语言，或直接告诉我翻译成西班牙语、英语还是德语。"
+            )
+            return CommunicationOutcome(
+                status="answer",
+                answer=self._join_answer(plan.answer, notice),
+                target_language="auto",
+            )
+
         # Hy only sees the finalized Chinese reply. The raw WhatsApp context and
-        # the salesperson's working notes never enter the translation prompt.
+        # the salesperson's discussion never enter the translation prompt.
         result = await self.translator.translate(
             plan.canonical_zh,
             "zh-CN",
-            payload.target_language,
+            target_language,
         )
         answer = plan.answer
         if (
@@ -128,7 +197,7 @@ class CommunicationService:
             canonical_zh=plan.canonical_zh,
             translation=result.translation,
             answer=answer,
-            target_language=payload.target_language,
+            target_language=target_language,
             glossary_terms=list(result.glossary_terms),
             warnings=list(result.warnings),
             needs_human=bool(result.needs_human),

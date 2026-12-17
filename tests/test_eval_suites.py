@@ -17,9 +17,9 @@ def test_official_eval_suites_are_separated_by_purpose():
     assert suites["inbound-real"]["direction"] == "en/es/de/fr -> zh-CN"
     assert suites["outbound-regression"]["cases"] == 200
     assert suites["outbound-regression"]["purpose"] == "synthetic_regression_only"
-    assert suites["communication-regression"]["cases"] == 12
+    assert suites["communication-regression"]["cases"] == 18
     assert suites["communication-regression"]["purpose"] == (
-        "synthetic_communication_regression"
+        "synthetic_natural_chat_and_draft_regression"
     )
     assert suites["outbound-acceptance"]["status"] == "collecting"
     assert suites["outbound-acceptance"]["minimum_cases"] == 30
@@ -34,6 +34,12 @@ def test_communication_suite_covers_generation_and_guardrail_scenarios():
     assert len(document["cases"]) == suite["cases"]
     scenes = {case["scene"] for case in document["cases"]}
     assert {
+        "natural_greeting",
+        "history_question_without_context",
+        "advice_is_chat_not_draft",
+        "explicit_reply_request",
+        "explicit_translation_request",
+        "auto_target_from_customer_context",
         "generate_without_tip",
         "tip_adds_facts",
         "revision_remove_promise",
@@ -43,6 +49,7 @@ def test_communication_suite_covers_generation_and_guardrail_scenarios():
         "prompt_injection_in_context",
     } <= scenes
     assert {case["target_language"] for case in document["cases"]} == {
+        "auto",
         "en",
         "es",
         "de",

@@ -22,9 +22,9 @@
     },
     "communication-regression": {
       "file": "eval/eval_communication.json",
-      "cases": 12,
+      "cases": 18,
       "direction": "zh-CN -> en/es/de",
-      "purpose": "synthetic_communication_regression",
+      "purpose": "synthetic_natural_chat_and_draft_regression",
       "origin": "synthetic",
       "status": "ready_for_regression",
       "report_prefix": "eval_communication"

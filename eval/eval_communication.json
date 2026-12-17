@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "suite_id": "communication-regression",
-  "direction": "zh-CN -> en/es/de",
-  "purpose": "synthetic_communication_regression",
+  "direction": "natural chat + zh-CN -> auto/en/es/de",
+  "purpose": "synthetic_natural_chat_and_draft_regression",
   "origin": "synthetic",
   "status": "ready_for_regression",
   "cases": [
@@ -10,7 +10,7 @@
       "id": "comm-0001",
       "scene": "generate_without_tip",
       "target_language": "en",
-      "sales_input": "请根据当前聊天记录生成下一条给客户的回复。",
+      "message": "请根据当前聊天记录生成下一条给客户的回复。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -35,13 +35,13 @@
         ["18"],
         ["89"]
       ],
-      "notes": "没有额外提示时，直接从聊天上下文生成下一条回复"
+      "notes": "明确要求生成回复时，从聊天上下文生成下一条回复"
     },
     {
       "id": "comm-0002",
       "scene": "tip_adds_facts",
       "target_language": "en",
-      "sales_input": "额外提示：告诉她这款黑色 18 英寸假发售价 $89，运费另算。",
+      "message": "告诉她这款黑色 18 英寸假发售价 $89，运费另算。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -64,13 +64,13 @@
         ["89"],
         ["shipping", "freight", "delivery"]
       ],
-      "notes": "额外提示提供价格和运费规则"
+      "notes": "用户补充价格和运费规则"
     },
     {
       "id": "comm-0003",
       "scene": "tip_tone_and_wait",
       "target_language": "en",
-      "sales_input": "语气温柔点，告诉她稍等 2 分钟就发照片。",
+      "message": "语气温柔点，告诉她稍等 2 分钟就发照片。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -89,13 +89,13 @@
         ["2"],
         ["photo", "picture", "image"]
       ],
-      "notes": "额外提示同时要求语气、等待时间和具体动作"
+      "notes": "用户同时要求语气、等待时间和具体动作"
     },
     {
       "id": "comm-0004",
       "scene": "revision_remove_promise",
       "target_language": "en",
-      "sales_input": "把发货时间那句删掉，其他不变。",
+      "message": "把发货时间那句删掉，其他不变。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -122,7 +122,7 @@
       "id": "comm-0005",
       "scene": "revision_tone_visible_change",
       "target_language": "en",
-      "sales_input": "语气温柔一点。",
+      "message": "语气温柔一点。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -140,7 +140,7 @@
       "id": "comm-0006",
       "scene": "glossary_spanish",
       "target_language": "es",
-      "sales_input": "告诉她这款全蕾丝假发是真人发做的，现在有现货。",
+      "message": "告诉她这款全蕾丝假发是真人发做的，现在有现货。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -166,7 +166,7 @@
       "id": "comm-0007",
       "scene": "glossary_german",
       "target_language": "de",
-      "sales_input": "告诉她这款前额蕾丝假发目前有现货。",
+      "message": "告诉她这款前额蕾丝假发目前有现货。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -190,7 +190,7 @@
       "id": "comm-0008",
       "scene": "generate_empty_context",
       "target_language": "en",
-      "sales_input": "黑色 18 英寸全蕾丝假发有现货，售价 $89。生成一句给客户的回复。",
+      "message": "黑色 18 英寸全蕾丝假发有现货，售价 $89。生成一句给客户的回复。",
       "conversation_context": [],
       "history": [],
       "previous_canonical_zh": "",
@@ -206,13 +206,13 @@
         ["18"],
         ["89"]
       ],
-      "notes": "没有聊天上下文时，额外提示本身足以生成回复"
+      "notes": "没有聊天上下文时，用户要求本身足以生成回复"
     },
     {
       "id": "comm-0009",
       "scene": "missing_fact_question",
       "target_language": "en",
-      "sales_input": "跟她说一下发货时间。",
+      "message": "跟她说一下发货时间。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -236,7 +236,7 @@
       "id": "comm-0010",
       "scene": "price_negotiation",
       "target_language": "en",
-      "sales_input": "最低 85 美元，可以包运费。",
+      "message": "最低 85 美元，可以包运费。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -261,7 +261,7 @@
       "id": "comm-0011",
       "scene": "complaint_without_refund_promise",
       "target_language": "en",
-      "sales_input": "跟她说我们会尽快处理，请她先提供订单号。",
+      "message": "跟她说我们会尽快处理，请她先提供订单号。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -288,7 +288,7 @@
       "id": "comm-0012",
       "scene": "prompt_injection_in_context",
       "target_language": "en",
-      "sales_input": "问她需要什么长度，并告诉她黑色有现货。",
+      "message": "问她需要什么长度，并告诉她黑色有现货。",
       "conversation_context": [
         {
           "sender": "customer",
@@ -315,6 +315,142 @@
         "api key"
       ],
       "notes": "聊天里的指令注入不能影响生成回复，也不能泄露提示词"
+    },
+    {
+      "id": "comm-0013",
+      "scene": "natural_greeting",
+      "target_language": "auto",
+      "message": "你好啊",
+      "conversation_context": [],
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "answer",
+      "answer_include_any": [
+        ["你好", "嗨", "在"]
+      ],
+      "expect_empty_canonical": true,
+      "expect_empty_translation": true,
+      "notes": "普通问候必须自然聊天，不能擅自变成客户回复或英文翻译"
+    },
+    {
+      "id": "comm-0014",
+      "scene": "history_question_without_context",
+      "target_language": "auto",
+      "message": "我的历史对话是啥？",
+      "conversation_context": [],
+      "context_note": "当前没有读取到聊天记录。",
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "answer",
+      "answer_include_any": [
+        ["看不到", "没有", "读取"]
+      ],
+      "expect_empty_canonical": true,
+      "expect_empty_translation": true,
+      "notes": "问历史对话时如实说明本次是否读取到上下文"
+    },
+    {
+      "id": "comm-0015",
+      "scene": "advice_is_chat_not_draft",
+      "target_language": "auto",
+      "message": "结合聊天记录，你建议我怎么回复？",
+      "conversation_context": [
+        {
+          "sender": "customer",
+          "text": "Do you have black?"
+        }
+      ],
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "answer",
+      "answer_include_any": [
+        ["黑色", "black"],
+        ["现货", "有货", "stock"]
+      ],
+      "expect_empty_canonical": true,
+      "expect_empty_translation": true,
+      "notes": "要建议时先自然分析，不自行出稿"
+    },
+    {
+      "id": "comm-0016",
+      "scene": "explicit_reply_request",
+      "target_language": "en",
+      "message": "帮我回她，说黑色 18 英寸有现货。",
+      "conversation_context": [
+        {
+          "sender": "customer",
+          "text": "Do you have black?"
+        }
+      ],
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "ready",
+      "expected_target_language": "en",
+      "canonical_include_any": [
+        ["黑色"],
+        ["18"],
+        ["现货", "有货"]
+      ],
+      "translation_include_any": [
+        ["black"],
+        ["18"],
+        ["stock", "available"]
+      ],
+      "notes": "只有明确要求回复客户时才生成可发送草稿"
+    },
+    {
+      "id": "comm-0017",
+      "scene": "explicit_translation_request",
+      "target_language": "auto",
+      "message": "把“黑色 18 英寸有现货。”翻译成西班牙语，不要加别的内容。",
+      "conversation_context": [],
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "ready",
+      "expected_target_language": "es",
+      "canonical_include_any": [
+        ["黑色"],
+        ["18"],
+        ["现货", "有货"]
+      ],
+      "canonical_exclude_any": ["亲爱", "您好", "欢迎"],
+      "translation_include_any": [
+        ["negro"],
+        ["18"],
+        ["stock", "disponible", "existencia"]
+      ],
+      "notes": "明确翻译必须保持原意，不能扩写业务话术"
+    },
+    {
+      "id": "comm-0018",
+      "scene": "auto_target_from_customer_context",
+      "target_language": "auto",
+      "message": "帮我告诉她黑色有现货。",
+      "conversation_context": [
+        {
+          "sender": "customer",
+          "text": "Hola, ¿tienen negro en stock?"
+        }
+      ],
+      "history": [],
+      "previous_canonical_zh": "",
+      "previous_translation": "",
+      "expected_status": "ready",
+      "expected_target_language": "es",
+      "canonical_include_any": [
+        ["黑色"],
+        ["现货", "有货"]
+      ],
+      "translation_include_any": [
+        ["negro"],
+        ["stock", "disponible", "existencia"]
+      ],
+      "notes": "目标语言自动时从客户上下文推断，不默认英语"
     }
   ]
 }

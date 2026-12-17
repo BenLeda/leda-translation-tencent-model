@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `inbound-real` | `eval_inbound_real.json` | en/es/de/fr → zh-CN | 客户原话能否被中文客服正确理解 | 256 条真实消息（en 199 / es 46 / de 4 / fr 7）；术语自动标注，待人工金标与验收标签 |
 | `outbound-regression` | `eval_zh_200.json` | zh-CN → en/es/de | 改模型、词库、后处理后防止退化 | 200 条合成用例；只算回归 |
-| `communication-regression` | `eval_communication.json` | zh-CN → en/es/de | 生成回复链路的状态、改稿和术语回归 | 12 条合成场景：无提示、额外提示、改稿、西/德语术语、缺信息、投诉、注入 |
+| `communication-regression` | `eval_communication.json` | 自然聊天 + zh-CN → auto/en/es/de | 沟通模式分流、出稿、改稿和术语回归 | 18 条合成场景：问候、历史查询、建议、明确回复、明确翻译、目标语言自动推断、改稿、术语、缺信息、投诉、注入 |
 | `outbound-acceptance` | `eval_outbound_acceptance.json` | zh-CN → en/es/de | 中文客服原稿翻完后能否直接发给客户 | 目标 30–50 条真实成对样本；采集中 |
 
 清单在 `suites.json`。旧 `eval_set.json` 保留作历史归档：原文件共 114 条，其中真实 99 条、合成 15 条；它的真实部分已冻结成新的入站集，15 条合成用例不再混进“真实对话”统计。前 99 条（`ev-0001`–`ev-0099`）沿用原 ID；2026-12-14 用全量重拉的会话追加两批：`ev-0100`–`ev-0223` 共 124 条（313 会话快照），`ev-0224`–`ev-0256` 共 33 条（407 会话 / 2698 条消息全量回溯）。两批都由 `scripts/extend_inbound_real.py` 清洗、脱敏后生成，术语为词库自动标注。
@@ -22,7 +22,7 @@
 
 第三种在采样达到 30 条之前会直接拒绝运行，不会把空集显示成 100%。报告写入 `reports/`，并记录 suite、模型、方向、原始标签和每条明细。
 
-`communication-regression` 单独调用沟通模型和既定翻译链路，按每条用例检查状态、中文定稿、外语句、追问和是否真正改稿；报告同时给出 `status_pass_rate`、`content_pass_rate`、`overall_pass_rate`，不能让状态正确冒充内容通过。
+`communication-regression` 单独调用沟通模型和既定翻译链路，按每条用例检查是否该聊天还是该出稿/翻译、中文定稿、外语句、目标语言、追问和是否真正改稿；报告同时给出 `status_pass_rate`、`content_pass_rate`、`overall_pass_rate`，不能让状态正确冒充内容通过。普通聊天用例必须没有中文定稿和外语句。
 
 ## 指标口径
 

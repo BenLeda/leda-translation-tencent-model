@@ -23,6 +23,7 @@
   ];
 
   var COMMUNICATE_TARGET_OPTIONS = [
+    { value: 'auto', label: '客户语言：自动' },
     { value: 'en', label: 'English' },
     { value: 'es', label: 'Español' },
     { value: 'de', label: 'Deutsch' }
@@ -113,9 +114,6 @@
       '.wt-send-btn:hover{background:#374151}',
       '.wt-send-btn:disabled{background:#9ca3af;cursor:default}',
       '.wt-send-btn svg{width:15px;height:15px;display:block}',
-      '.wt-send-btn.wt-generate{width:auto;min-width:84px;flex:0 0 auto;gap:6px;padding:0 11px;font:600 12px/1 inherit}',
-      '.wt-send-btn.wt-generate .wt-send-icon{display:none}',
-      '.wt-ai-tip{font-size:11.5px;color:#6b7280;margin-bottom:6px;white-space:pre-wrap;word-break:break-word}',
       '.wt-settings{padding:12px 14px;overflow:auto;background:#fff}',
       '.wt-field{margin-bottom:10px}',
       '.wt-field label{display:block;font-size:11.5px;color:#6b7280;margin-bottom:4px}',
@@ -146,9 +144,9 @@
       '        <div class="wt-compose-tools">',
       '          <div class="wt-compose-options">',
       '            <select class="wt-tool-select" id="wt-direction" title="翻译方向" aria-label="翻译方向"></select>',
-      '            <select class="wt-tool-select" id="wt-comm-target" title="目标语言" aria-label="目标语言" hidden></select>',
+      '            <select class="wt-tool-select" id="wt-comm-target" title="客户语言" aria-label="客户语言" hidden></select>',
       '          </div>',
-      '          <button class="wt-send-btn" id="wt-send-btn" type="button" title="翻译" aria-label="翻译"><span class="wt-send-icon" id="wt-send-icon">' + ICON_SEND + '</span><span id="wt-send-label" hidden>生成回复</span></button>',
+      '          <button class="wt-send-btn" id="wt-send-btn" type="button" title="翻译" aria-label="翻译"><span class="wt-send-icon" id="wt-send-icon">' + ICON_SEND + '</span></button>',
       '        </div>',
       '      </div>',
       '    </div>',
@@ -189,6 +187,7 @@
     option.textContent = opt.label;
     commTargetEl.appendChild(option);
   });
+  commTargetEl.value = 'auto';
 
   var currentMode = 'faithful';
   var faithfulMessages = [];
@@ -329,13 +328,10 @@
     $('wt-panel').dataset.mode = currentMode;
     $('wt-direction').hidden = communicate;
     $('wt-comm-target').hidden = !communicate;
-    $('wt-input').placeholder = communicate ? '给 AI 的额外提示（可选）' : '输入要翻译的内容';
-    $('wt-input').setAttribute('aria-label', communicate ? '给 AI 的额外提示（可选）' : '输入要翻译的内容');
-    $('wt-send-btn').classList.toggle('wt-generate', communicate);
-    $('wt-send-btn').title = communicate ? '生成回复' : '翻译';
-    $('wt-send-btn').setAttribute('aria-label', communicate ? '生成回复' : '翻译');
-    $('wt-send-icon').hidden = communicate;
-    $('wt-send-label').hidden = !communicate;
+    $('wt-input').placeholder = communicate ? '和 AI 聊当前对话…' : '输入要翻译的内容';
+    $('wt-input').setAttribute('aria-label', communicate ? '和 AI 对话' : '输入要翻译的内容');
+    $('wt-send-btn').title = communicate ? '发送' : '翻译';
+    $('wt-send-btn').setAttribute('aria-label', communicate ? '发送' : '翻译');
   }
 
   function setMode(mode) {
@@ -1141,18 +1137,14 @@
   function renderMessage(msg) {
     var row = makeEl('div', 'wt-msg ' + msg.role);
     if (msg.role === 'user') {
-      if (currentMode === 'communicate') return null;
       row.appendChild(makeEl('div', 'wt-user-bubble', msg.content || ''));
       return row;
     }
     var block = makeEl('div', 'wt-ai-block');
     if (msg.pending) {
-      block.appendChild(makeEl('div', 'wt-ai-text wt-ai-pending', currentMode === 'communicate' ? '正在生成回复…' : '…'));
+      block.appendChild(makeEl('div', 'wt-ai-text wt-ai-pending', currentMode === 'communicate' ? '正在思考…' : '…'));
       row.appendChild(block);
       return row;
-    }
-    if (currentMode === 'communicate' && msg.tip) {
-      block.appendChild(makeEl('div', 'wt-ai-tip', '额外提示：' + msg.tip));
     }
     var text = messageText(msg);
     if (text) {
@@ -1209,7 +1201,6 @@
     if (msg.role === 'user') return msg.content || '';
     if (msg.pending || msg.error) return '';
     var parts = [];
-    if (msg.tip) parts.push('额外提示：' + msg.tip);
     if (msg.answer) parts.push(msg.answer);
     if (msg.canonicalZh) parts.push('中文定稿：' + msg.canonicalZh);
     if (msg.translation) parts.push('客户话术译文：' + msg.translation);
@@ -1248,18 +1239,26 @@
 
   async function doCommunicate() {
     if (translating) return;
-    var tip = $('wt-input').value.trim();
-    if (tip.length > COMMUNICATE_INPUT_MAX_CHARS) {
+    var text = $('wt-input').value.trim();
+    if (!text) {
+      toast('先输入想聊的内容', true);
+      return;
+    }
+    if (text.length > COMMUNICATE_INPUT_MAX_CHARS) {
       toast('内容太长了，请压到 4000 字以内', true);
       return;
     }
-    var text = tip || '请根据当前聊天记录，生成下一条发给客户的回复。';
-    var target = commTargetEl.value || 'en';
+    var target = commTargetEl.value || 'auto';
     var history = communicationHistoryPayload();
     var previous = latestCommunicationResult();
     var previousCanonical = previous ? previous.canonicalZh : '';
     var previousTranslation = previous ? previous.translation : '';
     var startFingerprint = currentChatIdentity();
+    var userMsg = {
+      id: nextMessageId(),
+      role: 'user',
+      content: text
+    };
     var pendingMsg = {
       id: nextMessageId(),
       role: 'assistant',
@@ -1273,7 +1272,6 @@
       modelOutput: '',
       targetLanguage: target,
       requestId: '',
-      tip: tip,
       sourceInput: text,
       previousCanonicalZh: previousCanonical,
       previousTranslation: previousTranslation,
@@ -1284,7 +1282,7 @@
       needsHuman: false,
       error: ''
     };
-    communicationMessages.push(pendingMsg);
+    communicationMessages.push(userMsg, pendingMsg);
     if (communicationMessages.length > THREAD_DISPLAY_MAX_MESSAGES) {
       communicationMessages = communicationMessages.slice(-THREAD_DISPLAY_MAX_MESSAGES);
     }
@@ -1317,7 +1315,7 @@
       }
       var res = await askBackground({
         type: 'communicate',
-        sales_input: text,
+        message: text,
         target_language: target,
         conversation_context: conversation,
         history: history,
@@ -1348,7 +1346,7 @@
       pendingMsg.needsHuman = !!data.needs_human;
       pendingMsg.diagnostic = {
         sales_input: text,
-        tip: tip,
+        tip: '',
         canonical_zh: pendingMsg.canonicalZh,
         previous_canonical_zh: previousCanonical,
         previous_translation: previousTranslation,

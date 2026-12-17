@@ -150,7 +150,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
       if (message.type === 'communicate') {
         var communicateRequestId = message.requestId || newRequestId();
         var communicateResult = await apiPost('/v1/communicate', {
-          sales_input: message.sales_input,
+          message: message.message || message.sales_input || '',
           target_language: message.target_language,
           conversation_context: message.conversation_context || [],
           history: message.history || [],

@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 
 
 LanguageCode = Literal["zh-CN", "en", "es", "de"]
 SourceLanguageCode = Literal["auto", "zh-CN", "en", "es", "de"]
-CommunicationLanguageCode = Literal["en", "es", "de"]
+CommunicationLanguageCode = Literal["auto", "en", "es", "de"]
 SceneCode = Literal["sales", "maintenance", "expansion"]
 ToneCode = Literal["direct", "neutral-business", "apologetic"]
 ReportedToneCode = Literal["plain", "direct", "neutral-business", "apologetic"]
@@ -110,8 +110,12 @@ class AssistantTurn(BaseModel):
 
 
 class CommunicateRequest(BaseModel):
-    sales_input: str = Field(min_length=1, max_length=4000)
-    target_language: CommunicationLanguageCode
+    message: str = Field(
+        min_length=1,
+        max_length=4000,
+        validation_alias=AliasChoices("message", "sales_input"),
+    )
+    target_language: CommunicationLanguageCode = "auto"
     conversation_context: list[ConversationMessage] = Field(
         default_factory=list, max_length=MAX_CONTEXT_MESSAGES
     )
@@ -122,12 +126,12 @@ class CommunicateRequest(BaseModel):
     previous_canonical_zh: str = Field(default="", max_length=4000)
     previous_translation: str = Field(default="", max_length=8000)
 
-    @field_validator("sales_input")
+    @field_validator("message")
     @classmethod
-    def sales_input_must_not_be_blank(cls, value: str) -> str:
+    def message_must_not_be_blank(cls, value: str) -> str:
         value = value.strip()
         if not value:
-            raise ValueError("sales_input must not be blank")
+            raise ValueError("message must not be blank")
         return value
 
     @model_validator(mode="after")

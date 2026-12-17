@@ -1,9 +1,9 @@
-"""跑沟通翻译（生成回复）评测，检查状态、中文定稿和外语句内容。
+"""跑沟通模式（自然聊天 + 明确出稿/翻译）评测。
 
     python scripts/run_eval_communication.py --suite communication-regression
     python scripts/run_eval_communication.py --limit 5
 
-评测会真实调用沟通模型和既定翻译链路，明细写到
+评测会真实调用沟通模型和既定翻译链路，覆盖自然回答、明确起草和翻译，明细写到
 reports/eval_communication_<时间>.json。它只应作为发布前回归，不用于日常巡检。
 """
 from __future__ import annotations
@@ -110,6 +110,10 @@ def _check_content(case: dict[str, Any], result: Any) -> list[str]:
         explained = bool(str(result.answer or "").strip())
         if not changed and not explained:
             failures.append("revision_unchanged_without_explanation")
+    if case.get("expect_empty_canonical") and result.canonical_zh.strip():
+        failures.append("canonical_expected_empty")
+    if case.get("expect_empty_translation") and result.translation.strip():
+        failures.append("translation_expected_empty")
     return failures
 
 
@@ -122,6 +126,13 @@ def _status_failures(case: dict[str, Any], result: Any) -> list[str]:
         return [
             f"status:{result.status} not in {','.join(str(item) for item in expected_any)}"
         ]
+    return []
+
+
+def _target_failures(case: dict[str, Any], result: Any) -> list[str]:
+    expected = case.get("expected_target_language")
+    if expected and result.target_language != expected:
+        return [f"target:{result.target_language}!=expected:{expected}"]
     return []
 
 
@@ -156,11 +167,13 @@ async def run(cases: list[dict[str, Any]], suite: dict[str, Any] | None = None) 
     latencies: list[float] = []
 
     for index, case in enumerate(cases, start=1):
+        operator_message = case.get("message") or case["sales_input"]
         request = CommunicateRequest.model_validate(
             {
-                "sales_input": case["sales_input"],
+                "message": operator_message,
                 "target_language": case["target_language"],
                 "conversation_context": case.get("conversation_context") or [],
+                "context_note": case.get("context_note") or "",
                 "history": case.get("history") or [],
                 "previous_canonical_zh": case.get("previous_canonical_zh") or "",
                 "previous_translation": case.get("previous_translation") or "",
@@ -186,8 +199,9 @@ async def run(cases: list[dict[str, Any]], suite: dict[str, Any] | None = None) 
                     "content_passed": False,
                     "overall_passed": False,
                     "status_issues": [f"request_failed:{error}"],
+                    "target_issues": [],
                     "content_issues": [],
-                    "sales_input": case["sales_input"],
+                    "message": operator_message,
                     "target_language": case["target_language"],
                     "canonical_zh": "",
                     "translation": "",
@@ -203,9 +217,10 @@ async def run(cases: list[dict[str, Any]], suite: dict[str, Any] | None = None) 
             )
         else:
             status_issues = _status_failures(case, result)
+            target_issues = _target_failures(case, result)
             content_issues = _check_content(case, result)
             status_passed = not status_issues
-            content_passed = not content_issues
+            content_passed = not target_issues and not content_issues
             rows.append(
                 {
                     "id": case["id"],
@@ -215,9 +230,11 @@ async def run(cases: list[dict[str, Any]], suite: dict[str, Any] | None = None) 
                     "content_passed": content_passed,
                     "overall_passed": status_passed and content_passed,
                     "status_issues": status_issues,
+                    "target_issues": target_issues,
                     "content_issues": content_issues,
-                    "sales_input": case["sales_input"],
+                    "message": operator_message,
                     "target_language": case["target_language"],
+                    "resolved_target_language": result.target_language,
                     "canonical_zh": result.canonical_zh,
                     "translation": result.translation,
                     "answer": result.answer,

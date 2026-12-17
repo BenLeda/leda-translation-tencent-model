@@ -414,7 +414,7 @@ async def translate(payload: TranslateRequest, request: Request) -> TranslateRes
 async def communicate(
     payload: CommunicateRequest, request: Request
 ) -> CommunicateResponse:
-    """沟通模式统一对话：回答/建议，或整理中文定稿后走 Hy 翻译与 review。"""
+    """沟通模式自然对话：普通聊天直接回答，明确出稿/翻译时走 Hy 链路。"""
     started = time.perf_counter()
     reset_usage()
     outcome = await communication_service.communicate(payload)
@@ -426,7 +426,7 @@ async def communicate(
             caller=_caller(request),
             endpoint="/v1/communicate",
             source_language="zh-CN",
-            target_language=payload.target_language,
+            target_language=outcome.target_language,
             source_text=outcome.canonical_zh,
             translated_text=outcome.translation,
             detected_language="zh-CN",

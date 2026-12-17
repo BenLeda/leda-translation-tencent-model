@@ -44,7 +44,7 @@ class StubTranslator:
 
 def _request():
     return CommunicateRequest(
-        sales_input="跟她说黑色有现货",
+        message="跟她说黑色有现货",
         target_language="en",
         conversation_context=[
             ConversationMessage(sender="customer", text="Do you have black?", sent_at="10:01")
@@ -111,7 +111,7 @@ def test_media_type_survives_context_normalization():
     agent = StubAgent(CommunicationPlan(status="ready", canonical_zh="图片里是黑色。"))
     service = CommunicationService(agent, StubTranslator())
     request = CommunicateRequest(
-        sales_input="确认图片颜色",
+        message="确认图片颜色",
         target_language="en",
         conversation_context=[
             ConversationMessage(
@@ -152,7 +152,7 @@ def test_service_passes_concept_level_glossary_hints(tmp_path):
     service = CommunicationService(agent, StubTranslator(), glossary)
     request = CommunicateRequest.model_validate(
         {
-            "sales_input": "告诉客户全蕾丝假发有现货",
+            "message": "告诉客户全蕾丝假发有现货",
             "target_language": "es",
             "conversation_context": [
                 {
@@ -201,7 +201,7 @@ def test_history_is_forwarded_to_agent_as_plain_turns():
     service = CommunicationService(agent, StubTranslator())
     request = CommunicateRequest.model_validate(
         {
-            "sales_input": "她刚才是什么意思？",
+            "message": "她刚才是什么意思？",
             "target_language": "en",
             "conversation_context": [
                 {"sender": "customer", "text": "When will it ship?"}
@@ -248,7 +248,7 @@ def test_unchanged_translation_after_revision_gets_explanation():
     service = CommunicationService(agent, StubTranslator())
     request = CommunicateRequest.model_validate(
         {
-            "sales_input": "语气温柔点",
+            "message": "语气温柔点",
             "target_language": "en",
             "conversation_context": [
                 {"sender": "customer", "text": "Do you have black?"}
@@ -276,7 +276,7 @@ def test_unchanged_translation_keeps_model_note_unreplaced():
     service = CommunicationService(agent, StubTranslator())
     request = CommunicateRequest.model_validate(
         {
-            "sales_input": "语气温柔点",
+            "message": "语气温柔点",
             "target_language": "en",
             "conversation_context": [
                 {"sender": "customer", "text": "Do you have black?"}
@@ -289,3 +289,173 @@ def test_unchanged_translation_keeps_model_note_unreplaced():
     outcome = asyncio.run(service.communicate(request))
 
     assert outcome.answer == "这句已经足够客气，译文不会变。"
+
+
+def test_greeting_answer_does_not_call_translation_even_when_target_is_auto():
+    agent = StubAgent(
+        CommunicationPlan(status="answer", answer="你好呀！有什么想聊的？")
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+    request = CommunicateRequest(
+        message="你好啊",
+        target_language="auto",
+        conversation_context=[],
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert translator.calls == []
+    assert outcome.status == "answer"
+    assert outcome.answer == "你好呀！有什么想聊的？"
+    assert outcome.target_language == "auto"
+    assert agent.calls[0]["message"] == "你好啊"
+
+
+def test_ready_auto_target_uses_model_choice_before_translation():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="黑色有现货。",
+            target_language="es",
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+    request = CommunicateRequest(
+        message="告诉她黑色有现货",
+        target_language="auto",
+        conversation_context=[],
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert translator.calls == [("黑色有现货。", "zh-CN", "es")]
+    assert outcome.status == "ready"
+    assert outcome.target_language == "es"
+
+
+def test_ready_auto_target_falls_back_to_customer_language_in_context():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="黑色有现货。",
+            target_language="",
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+    request = CommunicateRequest(
+        message="告诉她黑色有现货",
+        target_language="auto",
+        conversation_context=[
+            ConversationMessage(
+                sender="customer",
+                text="Hola, ¿tienen negro en stock?",
+            )
+        ],
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert translator.calls == [("黑色有现货。", "zh-CN", "es")]
+    assert outcome.target_language == "es"
+
+
+def test_unknown_target_never_defaults_to_english():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="黑色有现货。",
+            target_language="",
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+    request = CommunicateRequest(
+        message="告诉她黑色有现货",
+        target_language="auto",
+        conversation_context=[],
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert translator.calls == []
+    assert outcome.status == "answer"
+    assert outcome.target_language == "auto"
+    assert "先不擅自翻成英语" in outcome.answer
+    assert "选一下客户语言" in outcome.answer
+
+
+def test_auto_target_can_be_read_from_an_explicit_request_when_model_omits_it():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="黑色有现货。",
+            target_language="",
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+    request = CommunicateRequest(
+        message="不要翻成英语，请翻译成西班牙语：黑色有现货。",
+        target_language="auto",
+        conversation_context=[],
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert translator.calls == [("黑色有现货。", "zh-CN", "es")]
+    assert outcome.target_language == "es"
+
+
+def test_explicit_target_overrides_model_choice():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="黑色有现货。",
+            target_language="es",
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+
+    outcome = asyncio.run(service.communicate(_request()))
+
+    assert translator.calls == [("黑色有现货。", "zh-CN", "en")]
+    assert outcome.target_language == "en"
+
+
+def test_direct_translation_preserves_canonical_source_for_hy_mt():
+    agent = StubAgent(
+        CommunicationPlan(
+            status="ready",
+            canonical_zh="黑色 18 英寸有现货，售价 $89。",
+            target_language="es",
+        )
+    )
+    translator = StubTranslator()
+    service = CommunicationService(agent, translator)
+    request = CommunicateRequest(
+        message="把“黑色 18 英寸有现货，售价 $89。”翻译成西班牙语",
+        target_language="auto",
+        conversation_context=[],
+    )
+
+    outcome = asyncio.run(service.communicate(request))
+
+    assert translator.calls == [(
+        "黑色 18 英寸有现货，售价 $89。",
+        "zh-CN",
+        "es",
+    )]
+    assert outcome.canonical_zh == "黑色 18 英寸有现货，售价 $89。"
+
+
+def test_legacy_sales_input_json_field_maps_to_message():
+    request = CommunicateRequest.model_validate(
+        {"sales_input": "你好啊", "target_language": "auto"}
+    )
+
+    assert request.message == "你好啊"
+    assert request.target_language == "auto"
